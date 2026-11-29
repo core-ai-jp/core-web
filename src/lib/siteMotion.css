@@ -90,3 +90,25 @@
 #nm-boot .nm-wire { position: absolute; border: 1px solid rgba(146,181,238,.55); background: rgba(146,181,238,.06); opacity: 0; animation: nm-wire .8s cubic-bezier(.2,.8,.2,1) forwards; }
 #nm-boot .nm-wire::before { content: attr(data-l); position: absolute; top: -1px; left: -1px; padding: 1px 7px; background: var(--boot-a, #92b5ee); color: #06101f; font: 700 10px/1.6 Inter, sans-serif; letter-spacing: .12em; }
 @keyframes nm-wire { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: 1; transform: none; } }
+
+/* 会社トップ：最初の1画面だけ井出直毅サイトと同じ紺の世界（2026-11-29 オーナー選択）。
+   会社サイトの部品は色を CSS 変数で持つので、ここで変数だけ差し替える。下の本文は白のまま。 */
+.nm-corp .ch-brand-hero, .nm-corp .nm-bands {
+  --corp-surface: #070d1c; --corp-surface-rgb: 7, 13, 28; --corp-surface-soft: #0d1628; --corp-surface-raised: #0d1628;
+  --corp-text: #F3F6FB; --corp-body: #d5deec; --corp-muted: #9fb0c8; --corp-accent: #7fb2ff;
+  --corp-line: rgba(183, 208, 252, .32); --corp-tint-rgb: 255, 255, 255;
+  --corp-cta: linear-gradient(135deg, #FFFFFF 0%, #E8F4FF 55%, #BAE6FD 100%); --corp-cta-text: #0B1220;
+  --corp-cta-shadow: 0 16px 40px -12px rgba(56, 189, 248, .45);
+  --nm-giant: rgba(146, 181, 238, .6); --nm-box: #070d1c;
+  background: #070d1c; color: #F3F6FB;
+}
+.nm-corp .ch-brand-title { color: #F3F6FB; }
+.nm-corp .ch-brand-intro { position: relative; }
+/* 帯の箱から下の白へ、紺を溶かして渡す */
+.nm-corp .nm-bands { padding-bottom: 0; }
+.nm-corp .nm-bands::after { content: ""; display: block; height: 64px; background: linear-gradient(#070d1c, var(--corp-surface-white, #fff)); }
+
+/* 触ると反応する仕掛け（会社=核の波紋／Studio=フィルムの光）。井出サイトの「弦」の代わり */
+.nm-toy { display: block; width: 100%; height: 170px; margin-top: 18px; touch-action: pan-y; cursor: crosshair; }
+.nm-toy-hint { text-align: center; font: 600 10px/1 Inter, sans-serif; letter-spacing: .3em; color: rgba(255, 255, 255, .55); margin: -6px 0 0; padding-bottom: 22px; }
+@media (max-width: 760px) { .nm-toy { height: 140px; } }

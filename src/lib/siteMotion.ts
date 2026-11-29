@@ -36,6 +36,9 @@ export interface SiteMotionConfig {
   tags: [string, string][];
   bootLines: string[];
   bootWires: string[];
+  /** 触ると反応する仕掛け。会社=核の波紋、Studio=フィルムの光 */
+  toy: 'ripple' | 'film';
+  toyHint: string;
 }
 
 export const BOOT_SEEN_KEY = (key: string) => `core-motion-boot-${key}`;
@@ -123,6 +126,80 @@ export function startSiteMotion(cfg: SiteMotionConfig): () => void {
   const bands = [band('', cfg.bands[0]), band('rev', cfg.bands[1])];
   const bandBox = deco(el('div', 'nm-bands'));
   bandBox.append(...bands); hero.after(bandBox);
+
+  // ── 触ると反応する仕掛け（井出サイトの「弦」の代わり）──
+  const toyCv = deco(el('canvas', 'nm-toy'));
+  const toyHint = deco(el('p', 'nm-toy-hint', cfg.toyHint));
+  bandBox.append(toyCv, toyHint);
+  const tg = toyCv.getContext('2d')!;
+  const toyRgb = () => getComputedStyle(root).getPropertyValue('--nm-dot').trim() || '0,100,216';
+  type Ripple = { x: number; y: number; r: number; a: number; v: number };
+  const ripples: Ripple[] = [];
+  const glow: number[] = []; // フィルムの各コマの明るさ
+  let toyPtr: { x: number; y: number } | null = null, lastSpawn = 0, filmOff = 0, lastCenter = 0;
+  const toyMove = (e: PointerEvent) => {
+    const r = toyCv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
+    if (cfg.toy === 'ripple' && (e.type === 'pointerdown' || now - lastSpawn > 70)) {
+      ripples.push({ x, y, r: 2, a: e.type === 'pointerdown' ? 1 : 0.55, v: e.type === 'pointerdown' ? 3.2 : 2 }); lastSpawn = now;
+    }
+    toyPtr = { x, y };
+  };
+  const toyLeave = () => { toyPtr = null; };
+  toyCv.addEventListener('pointermove', toyMove); toyCv.addEventListener('pointerdown', toyMove); toyCv.addEventListener('pointerleave', toyLeave);
+  // 見えた瞬間に一度だけ自分から動く（指で触らない人にも分かるように）
+  const toyIo = new IntersectionObserver(([i], o) => {
+    if (!i.isIntersecting) return; o.disconnect();
+    const w = toyCv.clientWidth, h = toyCv.clientHeight;
+    if (cfg.toy === 'ripple') [0, 1, 2].forEach(k => setTimeout(() => ripples.push({ x: w / 2, y: h / 2, r: 2, a: 1, v: 2.6 }), k * 260));
+    else for (let k = 0; k < 14; k++) setTimeout(() => { glow[k] = 1; }, k * 90);
+  }, { threshold: 0.6 });
+  toyIo.observe(toyCv); offs.push(() => toyIo.disconnect());
+  function drawToy(t: number) {
+    const r = toyCv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    const d = Math.min(2, devicePixelRatio || 1), w = r.width, h = r.height;
+    if (toyCv.width !== Math.round(w * d)) { toyCv.width = Math.round(w * d); toyCv.height = Math.round(h * d); }
+    tg.setTransform(d, 0, 0, d, 0, 0); tg.clearRect(0, 0, w, h);
+    const rgb = toyRgb();
+    if (cfg.toy === 'ripple') {
+      // 中心の「核」：ゆっくり脈打ち、ときどき自分から波を出す
+      const cx = w / 2, cy = h / 2, pulse = 1 + 0.25 * Math.sin(t / 420);
+      if (t - lastCenter > 2600) { ripples.push({ x: cx, y: cy, r: 6, a: 0.45, v: 1.4 }); lastCenter = t; }
+      const gr = tg.createRadialGradient(cx, cy, 0, cx, cy, 34 * pulse);
+      gr.addColorStop(0, `rgba(${rgb},.9)`); gr.addColorStop(0.25, `rgba(${rgb},.35)`); gr.addColorStop(1, `rgba(${rgb},0)`);
+      tg.fillStyle = gr; tg.beginPath(); tg.arc(cx, cy, 34 * pulse, 0, Math.PI * 2); tg.fill();
+      tg.fillStyle = '#fff'; tg.beginPath(); tg.arc(cx, cy, 3.2, 0, Math.PI * 2); tg.fill();
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const p = ripples[i]; p.r += p.v; p.a *= 0.975;
+        if (p.a < 0.02) { ripples.splice(i, 1); continue; }
+        tg.strokeStyle = `rgba(${rgb},${p.a})`; tg.lineWidth = 1.3; tg.beginPath(); tg.arc(p.x, p.y, p.r, 0, Math.PI * 2); tg.stroke();
+        // 波が核に届いたら核が光る
+        if (Math.abs(Math.hypot(p.x - cx, p.y - cy) - p.r) < p.v && p.a > 0.2) lastCenter = t - 2200;
+      }
+      if (ripples.length > 60) ripples.splice(0, ripples.length - 60);
+    } else {
+      // フィルム：穴の列が流れ、指が通ったコマが光る
+      const top = h * 0.16, bot = h * 0.84, fw = 132, gap = 10, step = fw + gap;
+      filmOff = (filmOff + 0.5 + boost * 0.4) % step;
+      tg.fillStyle = 'rgba(255,255,255,.04)'; tg.fillRect(0, top - 20, w, bot - top + 40);
+      tg.fillStyle = 'rgba(255,255,255,.22)';
+      for (let x = -filmOff % 22; x < w; x += 22) { tg.fillRect(x, top - 15, 10, 7); tg.fillRect(x, bot + 8, 10, 7); }
+      const n = Math.ceil(w / step) + 2;
+      for (let k = 0; k < n; k++) {
+        const x = k * step - filmOff;
+        if (toyPtr && toyPtr.x > x && toyPtr.x < x + fw) glow[k] = 1;
+        const g0 = (glow[k] = (glow[k] ?? 0) * 0.965);
+        const grd = tg.createLinearGradient(x, top, x + fw, bot);
+        grd.addColorStop(0, `rgba(${rgb},${0.06 + g0 * 0.55})`); grd.addColorStop(1, `rgba(255,255,255,${0.02 + g0 * 0.25})`);
+        tg.fillStyle = grd; tg.fillRect(x, top, fw, bot - top);
+        tg.strokeStyle = `rgba(${rgb},${0.25 + g0 * 0.6})`; tg.lineWidth = 1; tg.strokeRect(x + 0.5, top + 0.5, fw - 1, bot - top - 1);
+      }
+      if (toyPtr) {
+        const lk = tg.createRadialGradient(toyPtr.x, toyPtr.y, 0, toyPtr.x, toyPtr.y, 140);
+        lk.addColorStop(0, `rgba(${rgb},.35)`); lk.addColorStop(1, `rgba(${rgb},0)`);
+        tg.fillStyle = lk; tg.fillRect(0, 0, w, h);
+      }
+    }
+  }
 
   const giant = deco(el('div', 'nm-giant', [...cfg.giantText].map((c, i) => `<b style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</b>`).join('')));
   const giantInto = $(cfg.giantInto)!;
@@ -226,7 +303,7 @@ export function startSiteMotion(cfg: SiteMotionConfig): () => void {
         n.x += (tx - n.x) * 0.045; n.y += (ty - n.y) * 0.045; n.style.transform = `translate(${n.x}px,${n.y}px)`;
       });
     }
-    if (!document.hidden) drawDots(t);
+    if (!document.hidden) { drawDots(t); drawToy(t); }
     raf = requestAnimationFrame(tick);
   }
   raf = requestAnimationFrame(tick);
@@ -291,6 +368,8 @@ export const CORP_MOTION: SiteMotionConfig = {
   tags: [['人', '#7fb2ff'], ['技術', '#9fe0cf'], ['変革', '#e7c98f']],
   bootLines: ['課題を聴く', '核を見抜く', '仕組みを組み直す', '動かし続ける'],
   bootWires: ['FILM', 'CREED', 'TRANSFORM', 'SERVICES', 'COMPANY'],
+  toy: 'ripple',
+  toyHint: 'TOUCH THE CORE',
 };
 
 export const STUDIO_MOTION: SiteMotionConfig = {
@@ -312,6 +391,8 @@ export const STUDIO_MOTION: SiteMotionConfig = {
   tags: [['映像', '#D4A94F'], ['ウェブ', '#9fe0cf'], ['成果', '#f2f2f2']],
   bootLines: ['企画', '撮影', '編集', '公開'],
   bootWires: ['REEL', 'DIRECTOR', 'WORKS', 'PLANS', 'CONTACT'],
+  toy: 'film',
+  toyHint: 'TOUCH THE FILM',
 };
 
 /**
