@@ -77,7 +77,7 @@ function run() {
   // 流れる帯
   const band = (cls: string, html: string) => { const b = el('div', 'nm-band ' + cls, `<div><span>${html}</span><span>${html}</span><span>${html}</span></div>`); b.setAttribute('aria-hidden', 'true'); return b; };
   const bands = [
-    band('', '会社を、持ち運ぶ。 <em>CARRY YOUR COMPANY</em> — 9つのOS <em>NINE OPERATING SYSTEMS</em> — '),
+    band('', '知識は、資産になる。 <em>KNOWLEDGE AS CAPITAL</em> — 9つのOS <em>NINE OPERATING SYSTEMS</em> — '),
     band('rev', '残す <em>RECORD</em> ・ 型にする <em>DISTILL</em> ・ 確かめる <em>VERIFY</em> ・ 届ける <em>DELIVER</em> ・ '),
   ];
   const bandBox = el('div', 'nm-bands'); bandBox.append(...bands); $('#intel-stage')!.after(bandBox);
@@ -85,8 +85,8 @@ function run() {
   // スクロールで現れる
   const io = new IntersectionObserver(items => items.forEach(i => { if (i.isIntersecting) { i.target.classList.add('nm-in'); io.unobserve(i.target); } }), { threshold: .14 });
   $$<HTMLElement>('main h2').forEach(n => { split(n); io.observe(n); });
-  $$('.section-lead, .voice-example, .comparison > div, .screen-story img, .shot, .principle li, .km-client, .price-grid article, .steps li, .honest, details').forEach(n => { n.classList.add('nm-slide'); io.observe(n); });
-  $$('.os-grid article, .km-steps li, .flow article').forEach(n => {
+  $$('.section-lead, .voice-example, .comparison > div, .shot, .principle li, .km-client, .km-table, .license-grid > div, .trust-card, .price-grid article, .steps li, .honest, details').forEach(n => { n.classList.add('nm-slide'); io.observe(n); });
+  $$('.os-grid article, .km-steps li, .flow article, .asset-card').forEach(n => {
     n.classList.add('nm-frame', 'nm-tilt');
     n.insertAdjacentHTML('beforeend', '<svg class="nm-draw" aria-hidden="true"><rect x="0" y="0" width="100%" height="100%" pathLength="1"/></svg>');
     io.observe(n);

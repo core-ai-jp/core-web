@@ -568,6 +568,10 @@ export default function StudioSite() {
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 10 }}>
           <img src="/core-studio-logo.png" alt="CORE Studio" style={{ height: 24, width: 'auto', display: 'block' }} />
         </div>
+        <a href="/intelligence/#market" style={{ display: 'block', maxWidth: 520, margin: '0 auto 14px', padding: '14px 18px', border: `1px solid ${C.line}`, borderRadius: 12, background: '#fff', color: C.ink, textDecoration: 'none', fontSize: 13.5, lineHeight: 1.7 }}>
+          <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.14em', color: C.mute }}>KNOWLEDGE ASSET（販売準備中）</span>
+          CORE Studioの映像制作の知識を、AIに渡せる形に。AI Video Director の先行案内 →
+        </a>
         <a href={`mailto:${STUDIO.email}`} style={{ fontSize: 12.5, color: C.mute, textDecoration: 'underline', minHeight: 44, display: 'inline-flex', alignItems: 'center', padding: '0 8px' }}>{STUDIO.email}</a>
         <div style={{ fontSize: 12.5, color: C.mute, marginTop: 10, letterSpacing: '0.04em', lineHeight: 1.9 }}>
           株式会社CORE<br />代表 井出直毅
