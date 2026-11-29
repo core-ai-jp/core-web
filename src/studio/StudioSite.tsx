@@ -6,6 +6,7 @@
 // 文言・価格は plans.ts に集約 (ここにはレイアウトだけを書く)
 // ============================================================
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { mountSiteMotion, STUDIO_MOTION } from '../lib/siteMotion';
 import {
   STUDIO, STATS, REASONS, PROCESS, PRODUCTION_PLANS, DEV_LEAD,
   WORKS, COMPANY, SERVICE_LINES, STUDIO_FAQ, thumbOf,
@@ -114,6 +115,8 @@ const SEO: { default: Seo; film: Seo } & Partial<Record<TabId, Seo>> = {
 // ============================================================
 export default function StudioSite() {
   const [tab, setTab] = useState<TabId>(readTab);
+  // 起動演出はホームだけ。別の画面から入ったら閉じる
+  useEffect(() => { if (tab !== 'home') document.getElementById('nm-boot')?.remove(); }, [tab]);
 
   useEffect(() => {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
@@ -760,6 +763,8 @@ function FilmPeek({ w, onOpen }: { w: (typeof FILM_WORKS)[number]; onOpen: () =>
 function HomeTab({ go }: { go: (t: TabId) => void }) {
   const spotRef = useSpotlight<HTMLElement>();
   const wide = useWide();
+  // 動きの層（2026-11-29・井出直毅サイトと同じ文法）。ホームにいる間だけ付ける。
+  useEffect(() => mountSiteMotion(STUDIO_MOTION), []);
   // 動きを減らす設定の端末では自動再生しない (poster が出たままになる)
   const autoplay = useMemo(() => !(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches), []);
   return (

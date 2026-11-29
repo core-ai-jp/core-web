@@ -99,8 +99,38 @@
     </style>
     <!-- Google Analytics 4。計測IDは public/ga.js の GA_ID 1か所だけ。未設定のあいだは何も読み込まない -->
     <script defer src="/ga.js" data-ga-site="studio"></script>
+
+    <!-- 動きの層の起動演出（2026-11-29）。1回の訪問につき1回・押すかキーで飛ばせる。
+         本体のJSが届かなくても5秒で必ず消える（中身が隠れたままにならない）。動きは src/lib/siteMotion.ts -->
+    <style>
+      #nm-boot{position:fixed;inset:0;z-index:2147483000;background:var(--boot-bg);display:grid;place-items:center;cursor:pointer;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.76,0,.18,1);animation:nm-failsafe .6s 5s forwards}
+      #nm-boot.out{clip-path:inset(0 0 100% 0);pointer-events:none}
+      @keyframes nm-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+      #nm-boot .nm-orbit{position:relative;width:150px;height:150px}
+      #nm-boot .nm-orbit i{position:absolute;inset:0;border:1px solid var(--boot-line);border-radius:50%;animation:nm-spin 1.6s linear infinite}
+      #nm-boot .nm-orbit i:after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;border-radius:50%;background:var(--boot-a);box-shadow:0 0 14px 3px var(--boot-a)}
+      #nm-boot .nm-orbit i:nth-child(2){inset:26px;animation-duration:1.1s;animation-direction:reverse}
+      #nm-boot .nm-orbit i:nth-child(3){inset:52px;animation-duration:.7s}
+      #nm-boot .nm-boot-mark{position:absolute;font:700 13px/1 Inter,sans-serif;letter-spacing:.32em;color:var(--boot-fg);margin-left:.32em}
+      #nm-boot .nm-boot-count{position:absolute;bottom:7vh;right:6vw;font:300 clamp(60px,13vw,180px)/1 Inter,sans-serif;color:transparent;-webkit-text-stroke:1px var(--boot-a);font-variant-numeric:tabular-nums}
+      #nm-boot .nm-boot-log{position:absolute;bottom:8vh;left:6vw;font:500 12px/2.2 "Noto Sans JP",sans-serif;letter-spacing:.22em;color:var(--boot-fg);opacity:.7}
+      @keyframes nm-spin{to{transform:rotate(360deg)}}
+      @media (prefers-reduced-motion:reduce){#nm-boot{display:none}}
+    </style>
   </head>
   <body>
+    <script>
+      (function(){try{
+        if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash)return;
+        if(location.pathname.replace(/\/+$/,'')!=='/studio')return;
+        if(sessionStorage.getItem('core-motion-boot-studio'))return;
+        var b=document.createElement('div');b.id='nm-boot';b.setAttribute('role','button');b.setAttribute('aria-label','演出を飛ばす');
+        b.style.setProperty('--boot-bg','#0B0B0C');b.style.setProperty('--boot-a','#FFFFFF');b.style.setProperty('--boot-fg','#FFFFFF');b.style.setProperty('--boot-line','rgba(255,255,255,.16)');
+        b.innerHTML='<div class="nm-orbit"><i></i><i></i><i></i></div><div class="nm-boot-mark">CORE STUDIO</div><div class="nm-boot-log"></div><div class="nm-boot-count" aria-hidden="true">0</div>';
+        b.onclick=function(){b.classList.add('out');setTimeout(function(){b.remove()},900)};
+        document.body.appendChild(b);
+      }catch(e){}})();
+    </script>
     <div id="root">
       <!-- ====================================================================
            静的コンテンツ層（JS を実行しないクローラー・AI検索エンジン向け）

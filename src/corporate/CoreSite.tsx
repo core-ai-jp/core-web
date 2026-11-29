@@ -12,6 +12,7 @@
 // ============================================================
 import { useEffect, useState, useRef, type ReactNode, type MouseEvent as ReactMouseEvent } from 'react';
 import './corpLight.css';
+import { mountSiteMotion, CORP_MOTION } from '../lib/siteMotion';
 import { motion } from 'framer-motion';
 import LegalModal, { type LegalKind } from '../components/LegalModal';
 import { Mail as MailIcon } from 'lucide-react';
@@ -308,6 +309,9 @@ export default function CoreSite() {
   const [tab, setTab] = useState<CoreTabKey>(() => tabFromHash());
   const isNarrow = useIsMobile('(max-width: 640px)');
   const tabBarRef = useRef<HTMLDivElement>(null);
+
+  // 動きの層（2026-11-29・井出直毅サイトと同じ文法）。トップのタブにいる間だけ付ける。
+  useEffect(() => { if (tab === 'home') return mountSiteMotion(CORP_MOTION); document.getElementById('nm-boot')?.remove(); }, [tab]);
 
   /**
    * 選んでいるタブを、タブバーの中でも必ず見える位置へ寄せる。
