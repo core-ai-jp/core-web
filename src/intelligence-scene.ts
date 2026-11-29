@@ -1,6 +1,17 @@
 import * as THREE from 'three';
 import { IntelligenceRig, studio } from './intelligence-rig';
 
+// Progressive enhancement: the public page stays readable without JS or WebGL.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible'); reveal.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px 0px 0px', threshold: .05 });
+  const targets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+  targets.forEach(el => reveal.observe(el));
+  document.documentElement.classList.add('js-reveal');
+}
 const host = document.querySelector<HTMLElement>('#core-scene');
 if (host) {
   try {
@@ -26,6 +37,13 @@ if (host) {
     scene.add(core);
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let visible = true, paused = reduced.matches, frame = 0, last = 0;
+    let targetX = 0, targetY = 0, phase = 0, previous = 0;
+    host.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || paused || reduced.matches) return;
+      const r = host.getBoundingClientRect();
+      if (r.width && r.height) { targetX = ((e.clientX-r.left)/r.width-.5)*.26; targetY = ((e.clientY-r.top)/r.height-.5)*.16; }
+    });
+    host.addEventListener('pointerleave', () => { targetX = targetY = 0; });
     const toggle = document.querySelector<HTMLButtonElement>('#motion-toggle');
     const render = () => renderer.render(scene, camera);
     const resize = () => { const { width, height } = host.getBoundingClientRect(); renderer.setSize(width, height); camera.aspect = width / height; camera.updateProjectionMatrix(); render(); };
@@ -35,10 +53,16 @@ if (host) {
     function tick(now: number) {
       frame = 0;
       if (!visible || paused || document.hidden) return;
-      if (now - last > 32) { core.update(now / 1000); render(); last = now; }
+      if (now - last > 32) {
+        phase += previous ? Math.min((now-previous)/1000,.08) : 0; previous=now;
+        const scroll = Math.max(0, Math.min(1, -host.getBoundingClientRect().top / Math.max(host.clientHeight,1)));
+        core.rotation.y += (.2 + Math.sin(phase*.32)*.14 + targetX + scroll*.16-core.rotation.y)*.08;
+        core.rotation.x += (-.2 + targetY-core.rotation.x)*.08;
+        core.update(phase); render(); last = now;
+      }
       frame = requestAnimationFrame(tick);
     }
-    function sync() { cancelAnimationFrame(frame); if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick); }
+    function sync() { cancelAnimationFrame(frame); previous=0; if (visible && !paused && !document.hidden) frame = requestAnimationFrame(tick); }
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(host);
     document.addEventListener('visibilitychange', sync);
     function label() { if (toggle) { toggle.textContent = paused ? '動きを再生' : '動きを止める'; toggle.setAttribute('aria-pressed', String(paused)); } }
