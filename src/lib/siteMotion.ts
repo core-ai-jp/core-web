@@ -132,7 +132,8 @@ export function startSiteMotion(cfg: SiteMotionConfig): () => void {
   const toyHint = deco(el('p', 'nm-toy-hint', cfg.toyHint));
   bandBox.append(toyCv, toyHint);
   const tg = toyCv.getContext('2d')!;
-  const toyRgb = () => getComputedStyle(root).getPropertyValue('--nm-dot').trim() || '0,100,216';
+  const toyRgb = () => getComputedStyle(root).getPropertyValue('--nm-toy').trim() || '0,100,216';
+  const coreColor = getComputedStyle(root).getPropertyValue('--nm-core').trim() || '#0064D8';
   type Ripple = { x: number; y: number; r: number; a: number; v: number };
   const ripples: Ripple[] = [];
   const glow: number[] = []; // フィルムの各コマの明るさ
@@ -167,7 +168,7 @@ export function startSiteMotion(cfg: SiteMotionConfig): () => void {
       const gr = tg.createRadialGradient(cx, cy, 0, cx, cy, 34 * pulse);
       gr.addColorStop(0, `rgba(${rgb},.9)`); gr.addColorStop(0.25, `rgba(${rgb},.35)`); gr.addColorStop(1, `rgba(${rgb},0)`);
       tg.fillStyle = gr; tg.beginPath(); tg.arc(cx, cy, 34 * pulse, 0, Math.PI * 2); tg.fill();
-      tg.fillStyle = '#fff'; tg.beginPath(); tg.arc(cx, cy, 3.2, 0, Math.PI * 2); tg.fill();
+      tg.fillStyle = coreColor; tg.beginPath(); tg.arc(cx, cy, 3.2, 0, Math.PI * 2); tg.fill();
       for (let i = ripples.length - 1; i >= 0; i--) {
         const p = ripples[i]; p.r += p.v; p.a *= 0.975;
         if (p.a < 0.02) { ripples.splice(i, 1); continue; }
@@ -365,7 +366,7 @@ export const CORP_MOTION: SiteMotionConfig = {
   slide: '.cv-card-intro p, .ch-hero-line',
   tilt: '.cv-card, .ch-card, .cs-neri-card',
   magnet: '.ch-cta-row a, .lp-nav-link',
-  tags: [['人', '#7fb2ff'], ['技術', '#9fe0cf'], ['変革', '#e7c98f']],
+  tags: [['人', '#BAE6FD'], ['技術', '#7DD3FC'], ['変革', '#38BDF8']],
   bootLines: ['課題を聴く', '核を見抜く', '仕組みを組み直す', '動かし続ける'],
   bootWires: ['FILM', 'CREED', 'TRANSFORM', 'SERVICES', 'COMPANY'],
   toy: 'ripple',
@@ -388,7 +389,7 @@ export const STUDIO_MOTION: SiteMotionConfig = {
   slide: '.st-peek, .st-workcard',
   tilt: '.st-svc-card, .st-card',
   magnet: '.st-btn',
-  tags: [['映像', '#D4A94F'], ['ウェブ', '#9fe0cf'], ['成果', '#f2f2f2']],
+  tags: [['映像', '#FFFFFF'], ['ウェブ', '#D8D8DC'], ['成果', '#A0A0A8']],
   bootLines: ['企画', '撮影', '編集', '公開'],
   bootWires: ['REEL', 'DIRECTOR', 'WORKS', 'PLANS', 'CONTACT'],
   toy: 'film',

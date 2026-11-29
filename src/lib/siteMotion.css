@@ -1,9 +1,10 @@
 /* siteMotion — 会社トップと CORE Studio の動きの層（2026-11-29）。
    JS が html.nm を付けた時だけ効く。動きを減らす設定の端末では JS が何もしないので、ここも効かない。 */
-.nm-corp { --nm-a: #0064D8; --nm-a2: #4d9bff; --nm-giant: rgba(0,100,216,.38); --nm-dot: 0,100,216;
-  --nm-b1-bg: #0B1220; --nm-b1-fg: #EAF2FF; --nm-b1-em: #7fb2ff; --nm-b2-bg: #0064D8; --nm-b2-fg: #FFFFFF; --nm-b2-em: #cfe2ff; --nm-box: transparent; }
-.nm-studio { --nm-a: #D4A94F; --nm-a2: #E7C98F; --nm-giant: rgba(212,169,79,.55); --nm-dot: 212,169,79;
-  --nm-b1-bg: #141416; --nm-b1-fg: #FFFFFF; --nm-b1-em: #D4A94F; --nm-b2-bg: #D4A94F; --nm-b2-fg: #0B0B0C; --nm-b2-em: #3a2a0c; --nm-box: #0B0B0C; }
+.nm-corp { --nm-a: #0064D8; --nm-a2: #38BDF8; --nm-giant: rgba(0,100,216,.38); --nm-dot: 0,100,216; --nm-toy: 0,100,216; --nm-core: #0064D8; --nm-hint: #596273;
+  --nm-b1-bg: #0064D8; --nm-b1-fg: #FFFFFF; --nm-b1-em: #BAE6FD; --nm-b2-bg: #E8F4FF; --nm-b2-fg: #0064D8; --nm-b2-em: #0EA5E9; --nm-box: transparent; }
+/* CORE Studio は白黒（金は使わない） */
+.nm-studio { --nm-a: #111827; --nm-a2: #FFFFFF; --nm-giant: rgba(255,255,255,.5); --nm-dot: 140,140,146; --nm-toy: 255,255,255; --nm-core: #FFFFFF; --nm-hint: rgba(255,255,255,.55);
+  --nm-b1-bg: #FFFFFF; --nm-b1-fg: #0B0B0C; --nm-b1-em: #0B0B0C; --nm-b2-bg: #1C1C1F; --nm-b2-fg: #FFFFFF; --nm-b2-em: #FFFFFF; --nm-box: #0B0B0C; }
 
 .nm, .nm body { overflow-x: clip; }
 .nm-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
@@ -53,7 +54,7 @@
 .nm-band > div { display: flex; white-space: nowrap; width: max-content; will-change: transform; }
 .nm-band span { font: 700 clamp(28px, 4.6vw, 64px)/1.9 Inter, "Noto Sans JP", sans-serif; padding-right: .6em; color: var(--nm-b1-fg); }
 .nm-band span em { font-style: normal; color: transparent; -webkit-text-stroke: 1px var(--nm-b1-em); }
-.nm-band.rev { transform: rotate(1.1deg) scale(1.03); margin-top: -14px; background: var(--nm-b2-bg); border-color: var(--nm-b2-bg); }
+.nm-band.rev { transform: rotate(1.1deg) scale(1.03); margin-top: -14px; background: var(--nm-b2-bg); border-color: color-mix(in srgb, var(--nm-b2-fg) 22%, transparent); }
 .nm-band.rev span { color: var(--nm-b2-fg); } .nm-band.rev span em { -webkit-text-stroke-color: var(--nm-b2-em); }
 
 /* 横から滑り込む */
@@ -87,28 +88,11 @@
 }
 
 /* 起動演出の残り（本体は corp.html / studio.html の head に直書き。JSが止まっても5秒で消える） */
-#nm-boot .nm-wire { position: absolute; border: 1px solid rgba(146,181,238,.55); background: rgba(146,181,238,.06); opacity: 0; animation: nm-wire .8s cubic-bezier(.2,.8,.2,1) forwards; }
-#nm-boot .nm-wire::before { content: attr(data-l); position: absolute; top: -1px; left: -1px; padding: 1px 7px; background: var(--boot-a, #92b5ee); color: #06101f; font: 700 10px/1.6 Inter, sans-serif; letter-spacing: .12em; }
+#nm-boot .nm-wire { position: absolute; border: 1px solid color-mix(in srgb, var(--boot-a, #92b5ee) 55%, transparent); background: color-mix(in srgb, var(--boot-a, #92b5ee) 6%, transparent); opacity: 0; animation: nm-wire .8s cubic-bezier(.2,.8,.2,1) forwards; }
+#nm-boot .nm-wire::before { content: attr(data-l); position: absolute; top: -1px; left: -1px; padding: 1px 7px; background: var(--boot-a, #92b5ee); color: var(--boot-bg, #06101f); font: 700 10px/1.6 Inter, sans-serif; letter-spacing: .12em; }
 @keyframes nm-wire { 0% { opacity: 0; transform: scale(.2); } 100% { opacity: 1; transform: none; } }
-
-/* 会社トップ：最初の1画面だけ井出直毅サイトと同じ紺の世界（2026-11-29 オーナー選択）。
-   会社サイトの部品は色を CSS 変数で持つので、ここで変数だけ差し替える。下の本文は白のまま。 */
-.nm-corp .ch-brand-hero, .nm-corp .nm-bands {
-  --corp-surface: #070d1c; --corp-surface-rgb: 7, 13, 28; --corp-surface-soft: #0d1628; --corp-surface-raised: #0d1628;
-  --corp-text: #F3F6FB; --corp-body: #d5deec; --corp-muted: #9fb0c8; --corp-accent: #7fb2ff;
-  --corp-line: rgba(183, 208, 252, .32); --corp-tint-rgb: 255, 255, 255;
-  --corp-cta: linear-gradient(135deg, #FFFFFF 0%, #E8F4FF 55%, #BAE6FD 100%); --corp-cta-text: #0B1220;
-  --corp-cta-shadow: 0 16px 40px -12px rgba(56, 189, 248, .45);
-  --nm-giant: rgba(146, 181, 238, .6); --nm-box: #070d1c;
-  background: #070d1c; color: #F3F6FB;
-}
-.nm-corp .ch-brand-title { color: #F3F6FB; }
-.nm-corp .ch-brand-intro { position: relative; }
-/* 帯の箱から下の白へ、紺を溶かして渡す */
-.nm-corp .nm-bands { padding-bottom: 0; }
-.nm-corp .nm-bands::after { content: ""; display: block; height: 64px; background: linear-gradient(#070d1c, var(--corp-surface-white, #fff)); }
 
 /* 触ると反応する仕掛け（会社=核の波紋／Studio=フィルムの光）。井出サイトの「弦」の代わり */
 .nm-toy { display: block; width: 100%; height: 170px; margin-top: 18px; touch-action: pan-y; cursor: crosshair; }
-.nm-toy-hint { text-align: center; font: 600 10px/1 Inter, sans-serif; letter-spacing: .3em; color: rgba(255, 255, 255, .55); margin: -6px 0 0; padding-bottom: 22px; }
+.nm-toy-hint { text-align: center; font: 600 10px/1 Inter, sans-serif; letter-spacing: .3em; color: var(--nm-hint); margin: -6px 0 0; padding-bottom: 22px; }
 @media (max-width: 760px) { .nm-toy { height: 140px; } }
