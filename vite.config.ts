@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'path'
+import { bootGuardPlugin } from './scripts/bootGuard.mjs'
 
 // Multi-page 構成:
 // - / → index.html (Prism LP)
@@ -10,7 +11,7 @@ import { resolve } from 'path'
 // public/ に置いていた iris.html はビルド変換されず <script src="/src/main.tsx">
 // が残ってしまうため、ルートに移動してビルド対象に含める必要がある。
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), bootGuardPlugin()],
   build: {
     // main bundle を 1 MB (gzip 300 KB) 以下に抑えるため、警告閾値を 600 KB に。
     chunkSizeWarningLimit: 600,
