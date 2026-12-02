@@ -2,7 +2,7 @@
   "effectiveDate": "2026-12-02",
   "studio": {
     "singleSeconds": 15,
-    "single": 9800,
+    "single": 98000,
     "monthly": [
       {
         "id": "m2",
@@ -36,7 +36,7 @@
       {
         "id": "trial",
         "seconds": 15,
-        "gross": 9800
+        "gross": 98000
       },
       {
         "id": "standard",
