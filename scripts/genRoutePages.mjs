@@ -887,7 +887,7 @@ const COMMERCIAL = JSON.parse(readFileSync(resolve(ROOT, 'src/data/commercialPri
 const money = n => `¥${n.toLocaleString('ja-JP')}`;
 const gross = n => money(Math.round(n * 1.1));
 const monthlyRows = COMMERCIAL.studio.monthly.map(p => `<tr><td>月${p.count}本</td><td><strong>税込 ${money(p.min)}</strong></td><td>税抜 ${money(Math.round(p.min / 1.1))}</td></tr>`).join('');
-const studioPricing = `<section><h2>AI映像制作の料金</h2><p>30秒1本 <strong>税込 ${money(COMMERCIAL.studio.single)}</strong>（消費税10%を含む）。企画・AI映像制作・編集を含みます。</p><table><thead><tr><th>月額プラン</th><th>税込総額</th><th>税抜</th></tr></thead><tbody>${monthlyRows}</tbody></table><p>月額2本・4本・8本・12本、1本あたり税込55,000円。最低契約期間3か月〜。修正1回。その他の尺・仕様は個別にご相談ください。お支払い額は税込総額です。</p><a href="https://lin.ee/XVR8ySP">制作内容・見積りを相談する</a></section>`;
+const studioPricing = `<section><h2>AI映像制作の料金</h2>${COMMERCIAL.studio.oneOff.map(p => `<p>${p.seconds}秒1本 <strong>税込 ${money(p.gross)}${p.from ? "〜（個別見積り）" : ""}</strong>${p.net ? `（税抜 ${money(p.net)}${p.from ? "〜" : ""}）` : ""}</p>`).join('')}<table><thead><tr><th>月額プラン</th><th>税込総額</th><th>税抜</th></tr></thead><tbody>${monthlyRows}</tbody></table><p>月額2本・4本・8本・12本、1本あたり税込55,000円。最低契約期間3か月〜。修正1回。その他の尺・仕様は個別にご相談ください。お支払い額は税込総額です。</p><a href="https://lin.ee/XVR8ySP">制作内容・見積りを相談する</a></section>`;
 const intellPricing = `<section class="light" id="pricing"><div class="wrap section"><p class="eyebrow">CORE INTELLIGENCE / MONTHLY PLANS</p><h2>仕事と規模に合わせて、<br>必要な基盤から。</h2><p class="section-lead">AIエージェント・企業向けAI業務基盤。営業、顧客管理、情報管理、業務自動化、経営分析をつなぎます。</p><div class="price-grid">${COMMERCIAL.intelligence.map(p => `<article><span class="label">${p.name}</span><h3>${money(p.monthly)}${p.from ? '〜' : ''}<span class="tax">月額・税込（消費税10%を含む）</span></h3></article>`).join('')}</div><p class="note">料金は目安です。企業規模・導入機能・個別開発の有無に応じて正式にお見積りします。個別開発・導入作業の範囲と費用は事前にご案内します。</p><p>今後、Nexus Theaterの対話型AIエージェント機能もCORE Intelligenceに統合する方針です。提供範囲と開始時期は、準備が整い次第ご案内します。</p><a class="button primary" href="https://lin.ee/XVR8ySP">導入・見積りを相談する</a></div></section>`;
 const intellPath = resolve(ROOT, 'intelligence.html');
 const intellSource = readFileSync(intellPath, 'utf8');
@@ -897,7 +897,7 @@ if (studioFilm) {
   const retained = [...studioFilm.body.matchAll(/<section>[\s\S]*?<\/section>/g)].map(m => m[0]).filter(section => !/¥|円|料金/.test(section)).join('');
   studioFilm.body = `<h1>撮影せずに、広告に出せる映像を。</h1><p>CORE Studio / AI映像・広告制作。商品PR、採用、SNS広告、ブランディング映像を制作します。</p>${studioPricing}${retained}${realFilmHtml}`;
   studioFilm.updatedAt = COMMERCIAL.effectiveDate;
-  studioFilm.ld = [{ '@type': 'Service', name: 'CORE Studio AI映像制作', provider: { '@id': ORG }, offers: { '@type': 'Offer', price: String(COMMERCIAL.studio.single), priceCurrency: 'JPY', priceSpecification: { '@type': 'PriceSpecification', price: String(COMMERCIAL.studio.single), priceCurrency: 'JPY', valueAddedTaxIncluded: true } } }];
+  studioFilm.ld = [{ '@type': 'Service', name: 'CORE Studio AI映像制作', provider: { '@id': ORG }, offers: COMMERCIAL.studio.oneOff.map(p => ({ '@type': 'Offer', name: `${p.seconds}秒のAI映像${p.from ? '（個別見積り）' : ''}`, price: String(p.gross), priceCurrency: 'JPY', priceSpecification: { '@type': 'PriceSpecification', price: String(p.gross), priceCurrency: 'JPY', valueAddedTaxIncluded: true } })) }];
 }
 
 function render(page) {

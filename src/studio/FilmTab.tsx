@@ -335,7 +335,7 @@ export default function FilmTab() {
         /* 早見カード。1枚で1画面を使い切らないよう、金額・向く相手・作れるものだけに絞る。
            仕様の全項目は下の比較表で見せる */
         .fm-pick { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 760px) { .fm-pick { align-items: stretch; } .fm-pick-monthly { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 760px) { .fm-pick { align-items: stretch; } .fm-pick-once { grid-template-columns: repeat(3, minmax(0, 1fr)); } .fm-pick-monthly { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         @media (min-width: 1100px) { .fm-pick-monthly { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fm-pick-monthly .fm-pick-price { font-size: 28px; } }
         .fm-pick-card { display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
           background: #FFFFFF; border: 1px solid ${C.line}; border-radius: 14px; padding: 20px 18px; }
@@ -1153,7 +1153,7 @@ function PlanPickCards({ onDetail }: { onDetail: (id: string) => void }) {
   // 15秒プランには初回割引を設けない。
   const live = isCampaignLive();
   return (
-    <div className="fm-pick">
+    <div className="fm-pick fm-pick-once">
       {FILM_PLANS.map(p => {
         const showOffer = !!p.listPriceYen && live;
         const off = p.listPriceYen ? offPercent(p.listPriceYen, p.priceYen) : 0;
@@ -1183,7 +1183,7 @@ function PlanPickCards({ onDetail }: { onDetail: (id: string) => void }) {
             </div>
           )}
           <div className="fm-pick-price"><strong>{p.price}</strong><span style={{ fontSize: 14, marginLeft: 6 }}>税込</span></div>
-          <div className="fm-pick-tax">消費税10%を含む{p.id === 'premium' ? '〜（個別見積もり）' : ''}<br />初稿まで {p.delivery}</div>
+          <div className="fm-pick-tax">消費税10%を含む{p.id === 'premium' ? ' ／ 個別見積り' : ''}<br />初稿まで {p.delivery}</div>
           {showOffer && p.offerNote && <div className="fm-pick-offnote">{p.offerNote}</div>}
           <p className="fm-pick-fit">{p.fit}</p>
           {/* 「何ができるか」を仕様より先に置く。尺とカット数だけでは用途が想像できない */}
