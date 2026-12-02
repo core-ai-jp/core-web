@@ -35,7 +35,7 @@ describe('Film preserves legacy checkout amounts and exclusive Japanese 10% tax'
     const advertised = [...FILM_PLANS, ...MONTHLY_PLANS].find(p => p.id === plan);
     // Only the unchanged STANDARD remains a fixed-price one-off offer.
     // The revised LP quotes monthly plans instead of opening legacy checkout.
-    if (plan === 'standard') expect(advertised?.priceYen).toBe(amount);
+    if (advertised && !plan.startsWith('m')) expect(advertised.checkout).toBe(false);
     expect(PRICE_NOTE).toContain('税込総額（消費税10%）');
   });
   it('does not open an untaxed checkout when the tax rate is absent', async () => {

@@ -10,7 +10,7 @@ import { Band, H2, Note, Reveal, IconCheck, IconChat, IconCopy, IconArrow } from
 import { STUDIO, CONTACT, COMPANY } from './plans';
 import {
   FILM_PLANS, MONTHLY_LEAD, MONTHLY_PLANS, MONTHLY_TERMS, MONTHLY_SPEC,
-  PLAN_LADDER, PRICE_NOTE, PRICE_WHY, VALUE,  yen, taxIncluded,
+  PLAN_LADDER, PRICE_NOTE, PRICE_WHY, VALUE,  yen,
   CAMPAIGN, isCampaignLive, offPercent,
   PRICING_MODES, PRICING_LEAD, planMatrix, type PricingMode, type FilmPlan,
   FILM_PROCESS, PROCESS_STATEMENT, START_STEPS, REVISION, TERMS, AI_TERMS,
@@ -1127,8 +1127,8 @@ function ModeSwitch({ mode, onPick }: { mode: PricingMode; onPick: (m: PricingMo
             onClick={() => onPick(m.id)}>
             <span className="fm-mode-badge">{m.badge}</span>
             <span className="fm-mode-label">{m.label}</span>
-            <span className="fm-mode-hint">{m.hint}<small style={{ fontSize: 12 }}> 税別</small></span>
-            <span style={{ display: "block", fontSize: 14, marginTop: 5 }}>税込 {m.id === "monthly" ? "月 " : ""}{taxIncluded(Math.min(...(m.id === "once" ? FILM_PLANS : MONTHLY_PLANS).map(p => p.priceYen)))}〜</span>
+            <span className="fm-mode-hint"><strong>{m.hint}</strong></span>
+            <span style={{ display: "block", fontSize: 14, marginTop: 5 }}>消費税10%を含む{m.id === "monthly" ? " ／ 最低3か月〜" : ""}</span>
             <span className="fm-mode-unit">{m.unit}</span>
             <ul className="fm-mode-points">
               {m.points.map(p => <li key={p} className="fm-mode-point"><IconCheck />{p}</li>)}
@@ -1182,8 +1182,8 @@ function PlanPickCards({ onDetail }: { onDetail: (id: string) => void }) {
               </span>
             </div>
           )}
-          <div className="fm-pick-price">{p.price}</div>
-          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(p.priceYen)}{p.id === 'premium' ? '〜（個別見積もり）' : ''}<br />初稿まで {p.delivery}</div>
+          <div className="fm-pick-price"><strong>{p.price}</strong><span style={{ fontSize: 14, marginLeft: 6 }}>税込</span></div>
+          <div className="fm-pick-tax">消費税10%を含む{p.id === 'premium' ? '〜（個別見積もり）' : ''}<br />初稿まで {p.delivery}</div>
           {showOffer && p.offerNote && <div className="fm-pick-offnote">{p.offerNote}</div>}
           <p className="fm-pick-fit">{p.fit}</p>
           {/* 「何ができるか」を仕様より先に置く。尺とカット数だけでは用途が想像できない */}
@@ -1223,8 +1223,8 @@ function MonthlyPickCards() {
           {/* '4 VIDEOS' をそのまま出すと本数が一瞬で読めない。count から日本語を組む */}
           <div className="fm-pick-name" data-ja="true">月{m.count}本</div>
           <div className="fm-pick-unit">1本 20〜30秒</div>
-          <div className="fm-pick-price">{m.price}</div>
-          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(m.priceYen)}<br />月々のお支払い</div>
+          <div className="fm-pick-price"><strong>{m.price}</strong><span style={{ fontSize: 14, marginLeft: 6 }}>税込</span></div>
+          <div className="fm-pick-tax">税抜 {yen(Math.round(m.priceYen / 1.1))}<br />最低3か月〜<br />初回3か月総額 <strong>{yen(m.priceYen * 3)}（税込）</strong></div>
           <p className="fm-pick-fit">{m.unitPrice}</p>
           {/* 「1本ずつ頼んだほうが安いのでは」という疑いは、月額の金額を見た瞬間に生まれる。
               疑いが生まれる場所と同じ場所で、15秒1本の通常価格 × 本数と並べて否定する */}
@@ -1261,7 +1261,7 @@ function PlanMatrix() {
               {FILM_PLANS.map(p => (
                 <th key={p.id} scope="col" className={`fm-mx-plan${p.featured ? ' fm-mx-col-featured' : ''}`}>
                   <div className="fm-mx-plan-name">{p.unit}</div>
-                  <div className="fm-mx-plan-price">{p.price}（税別）</div><div>税込 {taxIncluded(p.priceYen)}{p.id === 'premium' ? '〜（個別見積もり）' : ''}</div>
+                  <div className="fm-mx-plan-price"><strong>{p.price}（税込）</strong></div>
                   <div className="fm-mx-plan-unit">
                     {p.name}
                     {p.listPrice && isCampaignLive() && (
@@ -1302,7 +1302,7 @@ function PlanDetail({ p, open, onToggle }: { p: FilmPlan; open: boolean; onToggl
         <span>
           <span className="st-serif" style={{ display: 'block', fontSize: 14.5, fontWeight: 700, color: C.ink, letterSpacing: '0.02em' }}>
             {p.unit} <span style={{ letterSpacing: 'normal', color: C.mute, fontWeight: 400, fontSize: 12.5 }}>
-              {p.listPrice && isCampaignLive() && <s style={{ marginRight: 5 }}>{p.listPrice}</s>}{p.price}（税別・税込 {taxIncluded(p.priceYen)}{p.id === 'premium' ? '〜（個別見積もり）' : ''}） ／ {p.name}
+              <strong>{p.price}（税込）</strong> ／ {p.name}
             </span>
           </span>
           <span style={{ display: 'block', fontSize: 12, color: C.mute, lineHeight: 1.7, marginTop: 4 }}>{p.lead}</span>
@@ -1523,7 +1523,7 @@ function Pricing({ mode, onMode, openPlan, onOpenPlan }: {
                 ))}
               </ul>
               <p style={{ fontSize: 12.5, lineHeight: 1.9, color: C.mute, margin: '12px 0 0' }}>
-                合わないと感じた月で停止できます。続ける理由が毎月あることを、私たちの側の条件にしています。
+                最低契約期間は3か月〜です。更新・解約の条件は、ご契約前にご提示します。
               </p>
             </div>
           </Reveal>

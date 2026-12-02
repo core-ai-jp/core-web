@@ -34,9 +34,9 @@ export function RealFilmPlans() {
           <img className="pv-image" src={plan.image} alt={plan.imageAlt} width={1672} height={941} loading="lazy" decoding="async" />
           <p className="pv-name">{plan.name}</p>
           <h3>{plan.headline}</h3>
-          <p className="pv-price"><strong>{plan.price / 10000}</strong><span>万円<small>税別 / 1作品</small></span></p>
+          <p className="pv-price"><strong>{Math.round(plan.price * 1.1) / 10000}</strong><span>万円<small>税込 / 1作品</small></span></p>
           <p className="pv-included">{content.includedLabel}</p>
-          <p className="pv-inclusive">税込 {money(Math.round(plan.price * 1.1))}</p>
+          <p className="pv-inclusive">税抜 {money(plan.price)}</p>
           <p className="pv-for">{plan.for}</p>
           <p className="pv-quality">{plan.quality}</p>
           <dl className="pv-summary">

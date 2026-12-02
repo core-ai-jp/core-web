@@ -1,9 +1,8 @@
 {
   "effectiveDate": "2026-12-02",
-  "taxBasis": "exclusive",
   "studio": {
     "singleSeconds": 30,
-    "single": 128000,
+    "single": 98000,
     "monthly": [
       {
         "id": "m2",
@@ -29,7 +28,10 @@
         "min": 660000,
         "max": 660000
       }
-    ]
+    ],
+    "singleTaxBasis": "inclusive",
+    "monthlyTaxBasis": "inclusive",
+    "monthlyMinimumMonths": 3
   },
   "intelligence": [
     {
@@ -42,12 +44,8 @@
     },
     {
       "name": "BUSINESS",
-      "monthly": 98000
-    },
-    {
-      "name": "ENTERPRISE",
-      "monthly": 300000,
-      "from": true
+      "monthly": 49800
     }
-  ]
+  ],
+  "intelligenceTaxBasis": "inclusive"
 }
