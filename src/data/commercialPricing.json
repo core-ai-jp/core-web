@@ -1,0 +1,47 @@
+{
+  "effectiveDate": "2026-12-02",
+  "taxBasis": "exclusive",
+  "studio": {
+    "singleSeconds": 30,
+    "single": 128000,
+    "monthly": [
+      {
+        "id": "m2",
+        "count": 2,
+        "min": 110000,
+        "max": 110000
+      },
+      {
+        "id": "m4",
+        "count": 4,
+        "min": 220000,
+        "max": 220000
+      },
+      {
+        "id": "m8",
+        "count": 8,
+        "min": 300000,
+        "max": 500000
+      }
+    ]
+  },
+  "intelligence": [
+    {
+      "name": "PERSONAL",
+      "monthly": 9800
+    },
+    {
+      "name": "TEAM",
+      "monthly": 29800
+    },
+    {
+      "name": "BUSINESS",
+      "monthly": 98000
+    },
+    {
+      "name": "ENTERPRISE",
+      "monthly": 300000,
+      "from": true
+    }
+  ]
+}

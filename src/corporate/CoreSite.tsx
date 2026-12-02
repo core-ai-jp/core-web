@@ -169,7 +169,7 @@ const TAB_META: Record<CoreTabKey, { title: string; desc: string; path: string }
   ashitaka: { title: 'ASHITAKA PROJECT × REGIONAL OS — 文化を入口に、街と村のDXへ | 株式会社CORE', desc: '文化で接点をつくる ASHITAKA PROJECT と、自治体・地域事業者の業務をAI前提で再設計する REGIONAL OS。演奏するのは代表取締役本人。自治体・地域事業者へいま提供できることと、構想段階のものを分けて伝えます。', path: '/ashitaka' },
   energy: { title: 'CORE ENERGY — AIの電力需要に、地域の分散資源で応える | 株式会社CORE', desc: 'エネルギー事業者との協業領域。Energy Intelligence、AI最適化（需要予測・需給最適化・DR/VPP・設備保全）、地域プロジェクトの組成、計測。資産を持たず、AI・データ解析・設計・地域との合意形成から始めます。', path: '/energy' },
   company: { title: '会社について | 株式会社CORE', desc: 'いつの時代も、変わらない核を。核とは、人。会社概要・理念・代表。', path: '/corp#company' },
-  advisor: { title: 'AI顧問・FDE — 月額55万円（税込） | 株式会社CORE', desc: 'CORE AI Advisory。AI戦略から現場実装、業務自動化、AIエージェント、継続改善、ROAI測定まで。月額50万円（税別）／税込55万円、原則3か月。初回相談完全無料。', path: '/corp#advisor' },
+  advisor: { title: 'CORE Transformation — 個別お見積り | 株式会社CORE', desc: 'CORE AI Advisory。AI戦略から現場実装、業務自動化、AIエージェント、継続改善、ROAI測定まで。支援範囲と費用は個別お見積り。初回相談完全無料。', path: '/corp#advisor' },
   contact: { title: '無料AI業務診断・ご相談 | 株式会社CORE', desc: '業種と業務を選び、年間工数・時間価値・AI実装適性・30日間の検証順序を約5分で整理。登録不要の無料診断。', path: '/corp#contact' },
 };
 
@@ -539,7 +539,7 @@ export default function CoreSite() {
               onClick={() => track('corp_cta_click', 'header-neri')}
               style={navLink}
               className="lp-nav-link corp-product-link"
-            >NERI</a>
+            >Nexus</a>
             <a href={INTELLIGENCE_LP} style={navLink} className="lp-nav-link corp-product-link" onClick={() => track('corp_cta_click', 'header-intelligence')}>Intelligence</a>
             <a href="/studio" style={navLink} className="lp-nav-link">制作スタジオ</a>
             <a href="#workflow-scan" onClick={e => { track('corp_cta_click', 'header'); handleAnchor(e, '#workflow-scan'); }} style={ctaSmall}>無料業務診断</a>
@@ -2043,7 +2043,7 @@ export default function CoreSite() {
           </div>
           <div>
             <p style={footHead}>プロダクト</p>
-            <a href={neriLpUrl('corp-foot')} target="_blank" rel="noopener noreferrer" style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-neri')}>NERI</a>
+            <a href={neriLpUrl('corp-foot')} target="_blank" rel="noopener noreferrer" style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-neri')}>Nexus</a>
             <a href={INTELLIGENCE_LP} style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-intelligence')}>Intelligence</a>
             <a href="/?lp=1" style={footLink} className="lp-tap-link">PRISM</a>
             <a href="/iris?lp=1" style={footLink} className="lp-tap-link">IRIS</a>

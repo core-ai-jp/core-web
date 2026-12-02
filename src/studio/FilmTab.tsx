@@ -10,7 +10,7 @@ import { Band, H2, Note, Reveal, IconCheck, IconChat, IconCopy, IconArrow } from
 import { STUDIO, CONTACT, COMPANY } from './plans';
 import {
   FILM_PLANS, MONTHLY_LEAD, MONTHLY_PLANS, MONTHLY_TERMS, MONTHLY_SPEC,
-  PLAN_LADDER, PRICE_NOTE, PRICE_WHY, VALUE, monthlySavings, yen, taxIncluded,
+  PLAN_LADDER, PRICE_NOTE, PRICE_WHY, VALUE,  yen, taxIncluded,
   CAMPAIGN, isCampaignLive, offPercent,
   PRICING_MODES, PRICING_LEAD, planMatrix, type PricingMode, type FilmPlan,
   FILM_PROCESS, PROCESS_STATEMENT, START_STEPS, REVISION, TERMS, AI_TERMS,
@@ -916,34 +916,7 @@ function ValueTable() {
 // 月額プランに切り替えた場合の実額差。手打ちの数字は価格改定で必ず食い違うため
 // monthlySavings() で FILM_PLANS / MONTHLY_PLANS の実データから計算する。
 function MonthlySavingsTable() {
-  return (
-    <Reveal>
-      <div style={{ marginTop: 18 }}>
-        <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, marginBottom: 4 }}>{VALUE.monthly.title}</div>
-        <p style={{ fontSize: 12, lineHeight: 1.85, color: C.mute, margin: '0 0 12px' }}>{VALUE.monthly.body}</p>
-        <div style={{ display: 'grid', gap: 8 }}>
-          {MONTHLY_PLANS.map(m => {
-            const s = monthlySavings(m);
-            return (
-              <div key={m.id} style={{ border: `1px solid ${C.line}`, borderRadius: 10, background: '#FFFFFF', padding: '12px 14px', display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'baseline' }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color: C.ink, minWidth: 62 }}>{m.volume}</div>
-                <div style={{ fontSize: 12, color: C.mute }}>{VALUE.monthly.colOneOff} <b style={{ color: C.ink }}>¥{s.oneOffTotal.toLocaleString('ja-JP')}</b></div>
-                <div style={{ fontSize: 12, color: C.mute }}>{VALUE.monthly.colMonthly} <b style={{ color: C.ink }}>{m.price}</b></div>
-                {/* 2026-08-24: 比較の基準を 15秒1本の通常価格 ¥89,800 に変えたため、
-                    「規格の異なる比較を値引きに見せている」という旧指摘には当たらなくなった
-                    (月額の1本は20〜30秒で、単発15秒より仕様は上。差は過大ではなく控えめ)。
-                    ゆえに割合も出す。percent は切り捨て済み。 */}
-                <div style={{ fontSize: 12, color: C.goldText, fontWeight: 700 }}>
-                  {VALUE.monthly.colDiff} ¥{s.diff.toLocaleString('ja-JP')}（{s.percent}%）
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <p style={{ fontSize: 11.5, lineHeight: 1.85, color: C.mute, margin: '10px 0 0' }}>{VALUE.monthly.note}</p>
-      </div>
-    </Reveal>
-  );
+  return <Reveal><div style={{ marginTop: 18 }}><h3>{VALUE.monthly.title}</h3><p>{VALUE.monthly.body}</p><p>{VALUE.monthly.note}</p></div></Reveal>;
 }
 
 // ============================================================
@@ -1249,18 +1222,15 @@ function MonthlyPickCards() {
           {/* '4 VIDEOS' をそのまま出すと本数が一瞬で読めない。count から日本語を組む */}
           <div className="fm-pick-name" data-ja="true">月{m.count}本</div>
           <div className="fm-pick-unit">1本 20〜30秒</div>
-          <div className="fm-pick-price">{m.price}</div>
-          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(m.priceYen)}<br />月々のお支払い</div>
+          <div className="fm-pick-price" style={m.id === 'm8' ? { fontSize: 'clamp(24px, 5vw, 28px)' } : undefined}>{m.price}</div>
+          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(m.priceYen)}{m.id === 'm8' ? '〜¥550,000（個別見積り）' : ''}<br />月々のお支払い</div>
           <p className="fm-pick-fit">{m.unitPrice}</p>
           {/* 「1本ずつ頼んだほうが安いのでは」という疑いは、月額の金額を見た瞬間に生まれる。
               疑いが生まれる場所と同じ場所で、15秒1本の通常価格 × 本数と並べて否定する */}
-          <div className="fm-pick-save">
-            1本ずつなら <s>{yen(monthlySavings(m).oneOffTotal)}</s>（15秒 ¥89,800 × {m.count}本）
-            <br />このプランなら {yen(monthlySavings(m).diff)} 分が浮きます
-          </div>
+
           <p className="fm-pick-body">{m.body}</p>
           <div className="fm-pick-foot">
-            <FilmCheckoutButton plan={m.id} mode="subscription" label="この本数で契約する" />
+            <a className="st-btn st-btn-primary" href={CONTACT.lineUrl} target="_blank" rel="noopener noreferrer">この本数で見積りを相談する</a>
             <a href={CONTACT.lineUrl} target="_blank" rel="noopener noreferrer" className="fm-pick-more"
               style={{ textDecoration: 'none' }}
               onClick={() => track('studio_film_pricing_cta', { plan: m.id, to: 'line' })}>
@@ -1280,7 +1250,7 @@ function PlanMatrix() {
     <>
       {/* 案内は表より先に出す。表を読み始めてから下で気づいても遅い */}
       <p className="fm-mx-note fm-mx-scrollhint">
-        <span aria-hidden>↔</span>表は横にスクロールすると、3つのプランを並べて比べられます。
+        <span aria-hidden>↔</span>制作内容と納品仕様をご確認ください。
       </p>
       <div className="fm-mx-wrap">
         <table className="fm-mx">
@@ -1434,7 +1404,7 @@ function Pricing({ mode, onMode, openPlan, onOpenPlan }: {
             onClick={() => { setShowAsk(true); track('studio_film_pricing_mode', { mode: 'ask' }); }}
             style={{ border: showAsk ? `2px solid ${C.gold}` : `1px solid ${C.line}`, background: showAsk ? C.alt : '#fff', borderRadius: 10, padding: '13px 24px', cursor: 'pointer', fontFamily: SANS, color: C.ink, fontWeight: 700, minHeight: 48, width: 'min(100%, 420px)' }}
           >
-            ASK｜298,000円〜・個別見積もり
+            その他の尺・仕様｜個別見積り
           </button>
         </div>
       </Reveal>
@@ -1443,7 +1413,7 @@ function Pricing({ mode, onMode, openPlan, onOpenPlan }: {
         <div id="film-ask-panel" role="region" aria-label="ASK プレミアム映像制作" className="st-card" style={{ marginTop: 24, background: '#fff', border: `1px solid ${C.goldLine}`, padding: 'clamp(22px, 5vw, 38px)' }}>
           <div className="st-label" style={{ color: C.goldText, marginBottom: 10 }}>ASK / PREMIUM FILM</div>
           <h3 className="st-serif" style={{ fontSize: 'clamp(24px, 5vw, 34px)', color: C.ink, margin: '0 0 12px' }}>ブランドの世界観を、映像作品に。</h3>
-          <div style={{ fontSize: 26, fontWeight: 700, color: C.ink }}>制作費 298,000円〜 <small style={{ fontSize: 13, fontWeight: 400 }}>（税別・個別見積もり）</small></div>
+          <div style={{ fontSize: 26, fontWeight: 700, color: C.ink }}>制作費 個別お見積り <small style={{ fontSize: 13, fontWeight: 400 }}>（税別・個別見積もり）</small></div>
           <p style={{ fontSize: 14, lineHeight: 2, color: C.body, margin: '18px 0' }}>ブランドフィルム、企業CM、ラグジュアリーな商品演出など、企画・演出・映像制作・編集を組み合わせてオーダーメイドでご提案します。</p>
           <p style={{ fontSize: 12.5, lineHeight: 1.9, color: C.mute, margin: '0 0 22px' }}>制作尺・カット数・修正回数・納期・納品形式は、ご相談内容に応じてお見積もりします。お見積もりのご提示までは無料です。</p>
           <a href="https://timerex.net/s/core-ai/061de4f3" className="st-btn fm-btn-gold" onClick={() => track('studio_film_ask_cta', { to: 'timerex' })} style={{ display: 'inline-flex', textDecoration: 'none' }}>無料相談・お見積もり <IconArrow /></a>

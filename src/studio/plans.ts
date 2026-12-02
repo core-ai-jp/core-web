@@ -382,7 +382,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     from: `¥${FILM_PLANS[0].priceYen.toLocaleString('ja-JP')}〜`,
     fromNote: `${FILM_PLANS[0].name} ${FILM_PLANS[0].unit} / ${FILM_PLANS[0].terms}`,
     // STANDARD の includes に「広告二次利用 (期間・回数の制限なし)」があるので、行き先はここ
-    fromCaveat: `${FILM_PLANS[0].name} は「${FILM_PLANS[0].excludes[0]}」。広告に出す映像は ${FILM_PLANS[1].name} ${FILM_PLANS[1].price} から`,
+    fromCaveat: '30秒1本・広告への二次利用込み。その他の尺・仕様は個別相談。',
   },
   {
     tab: 'plans',

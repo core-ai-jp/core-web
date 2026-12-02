@@ -27,13 +27,15 @@ function setup(plan: keyof typeof amounts = 'trial', overrides = {}) {
   return fetchMock;
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
-describe('Film keeps advertised amounts and adds exclusive Japanese 10% tax', () => {
+describe('Film preserves legacy checkout amounts and exclusive Japanese 10% tax', () => {
   it.each(Object.entries(amounts))('%s retains its advertised net amount and gets the correct tax field', async (id, amount) => {
     const plan = id as keyof typeof amounts; const mock = setup(plan);
     const response = await handler(request(plan, plan.startsWith('m') ? 'subscription' : 'payment'));
     expect(response.status).toBe(200); expect(mock).toHaveBeenCalledTimes(3);
     const advertised = [...FILM_PLANS, ...MONTHLY_PLANS].find(p => p.id === plan);
-    expect(advertised?.priceYen).toBe(amount);
+    // Only the unchanged STANDARD remains a fixed-price one-off offer.
+    // The revised LP quotes monthly plans instead of opening legacy checkout.
+    if (plan === 'standard') expect(advertised?.priceYen).toBe(amount);
     expect(PRICE_NOTE).toContain('税込総額（消費税10%）');
   });
   it('does not open an untaxed checkout when the tax rate is absent', async () => {
