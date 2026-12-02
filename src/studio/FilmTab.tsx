@@ -335,7 +335,8 @@ export default function FilmTab() {
         /* 早見カード。1枚で1画面を使い切らないよう、金額・向く相手・作れるものだけに絞る。
            仕様の全項目は下の比較表で見せる */
         .fm-pick { display: grid; grid-template-columns: 1fr; gap: 12px; }
-        @media (min-width: 760px) { .fm-pick { grid-template-columns: repeat(3, 1fr); align-items: stretch; } }
+        @media (min-width: 760px) { .fm-pick { align-items: stretch; } .fm-pick-monthly { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (min-width: 1100px) { .fm-pick-monthly { grid-template-columns: repeat(4, minmax(0, 1fr)); } .fm-pick-monthly .fm-pick-price { font-size: 28px; } }
         .fm-pick-card { display: flex; flex-direction: column; height: 100%; box-sizing: border-box;
           background: #FFFFFF; border: 1px solid ${C.line}; border-radius: 14px; padding: 20px 18px; }
         .fm-pick-card[data-featured="true"] { border: 1.5px solid ${C.gold}; box-shadow: 0 14px 34px -22px rgba(17,24,39,0.34); }
@@ -1213,7 +1214,7 @@ function PlanPickCards({ onDetail }: { onDetail: (id: string) => void }) {
 // ---- 早見カード (月額)。違うのは本数だけなので、1本あたりの金額を主役にする ----
 function MonthlyPickCards() {
   return (
-    <div className="fm-pick">
+    <div className="fm-pick fm-pick-monthly">
       {MONTHLY_PLANS.map(m => (
         <div key={m.id} className="fm-pick-card" data-featured={m.featured ? 'true' : undefined}>
           <div className="fm-pick-badgerow">
@@ -1222,8 +1223,8 @@ function MonthlyPickCards() {
           {/* '4 VIDEOS' をそのまま出すと本数が一瞬で読めない。count から日本語を組む */}
           <div className="fm-pick-name" data-ja="true">月{m.count}本</div>
           <div className="fm-pick-unit">1本 20〜30秒</div>
-          <div className="fm-pick-price" style={m.id === 'm8' ? { fontSize: 'clamp(24px, 5vw, 28px)' } : undefined}>{m.price}</div>
-          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(m.priceYen)}{m.id === 'm8' ? '〜¥550,000（個別見積り）' : ''}<br />月々のお支払い</div>
+          <div className="fm-pick-price">{m.price}</div>
+          <div className="fm-pick-tax">税別 ／ 税込 {taxIncluded(m.priceYen)}<br />月々のお支払い</div>
           <p className="fm-pick-fit">{m.unitPrice}</p>
           {/* 「1本ずつ頼んだほうが安いのでは」という疑いは、月額の金額を見た瞬間に生まれる。
               疑いが生まれる場所と同じ場所で、15秒1本の通常価格 × 本数と並べて否定する */}
