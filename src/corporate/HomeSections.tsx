@@ -28,8 +28,7 @@ import { COMPANY_INFO } from '../data/companyInfo';
 import { rememberSource, track } from './roai/track';
 import { SIZES_CARD, SIZES_FULL, photoSrcSet } from './photoSet';
 import { HERO, FOUNDER } from './coreStory';
-import { BLANCALE_PARTNER, PARTNER_LOGOS } from '../data/partnerLogos';
-import { BLANCALE_FILM } from '../studio/works';
+import { PARTNER_LOGOS } from '../data/partnerLogos';
 
 type AnchorHandler = (e: ReactMouseEvent<HTMLAnchorElement>, href: string) => void;
 
@@ -189,9 +188,10 @@ export function PartnerLogoMarquee() {
   const row = (dup: boolean) => (
     <ul className="ch-marquee-row" aria-hidden={dup || undefined} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
       {PARTNER_LOGOS.map(c => (
-        <li key={c.name} className="ch-marquee-item">
+        <li key={c.name} className={`ch-marquee-item${c.caption ? ' has-name' : ''}`}>
           <img src={c.src} alt={dup ? '' : c.name} title={c.name} loading="lazy" decoding="async"
             style={{ maxHeight: c.h, maxWidth: 168, objectFit: 'contain' }} />
+          {c.caption && <span className="ch-marquee-name">{c.caption.map(line => <span key={line}>{line}</span>)}</span>}
         </li>
       ))}
     </ul>
@@ -215,21 +215,6 @@ export function PartnerLogoMarquee() {
       <p className="ch-wrap" style={{ fontFamily: FONT_JA, fontSize: '0.72rem', color: "var(--corp-muted, rgba(226,232,240,0.62))", textAlign: 'center', marginTop: '1.6rem' }}>
         社名・ロゴは各社の商標または登録商標です。
       </p>
-      <article className="ch-wrap ch-partner-film" aria-labelledby="blancale-film-h">
-        <video src={BLANCALE_FILM.videoUrl} poster={BLANCALE_FILM.poster}
-          controls playsInline preload="none" width={720} height={1280}
-          aria-label={`${BLANCALE_FILM.client} のブランドフィルム`}
-          onPlay={() => track('corp_partner_film_play', BLANCALE_FILM.id)} />
-        <div className="ch-partner-film-info">
-          <img src={BLANCALE_PARTNER.src} alt="BLANCALE" width={310} height={64} loading="lazy" decoding="async" />
-          <Kick>CORE Studio / Brand Film</Kick>
-          <h3 id="blancale-film-h">{BLANCALE_FILM.client}</h3>
-          <p>{BLANCALE_FILM.purpose}</p>
-          <a className="ch-textlink" href={BLANCALE_FILM.url} target="_blank" rel="noopener noreferrer">
-            Blancale公式サイト
-          </a>
-        </div>
-      </article>
     </section>
   );
 }
