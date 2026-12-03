@@ -4278,6 +4278,28 @@ details[open] > summary .disclosure-chev {
   .ch-marquee-item { margin-right: 0; }
 }
 
+/* Owner-supplied partner film: preserve its portrait framing at every width. */
+.ch-partner-film {
+  display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  align-items: center; gap: clamp(28px, 5vw, 80px);
+  max-width: 960px; margin-top: 56px; padding-top: 40px;
+  border-top: 1px solid var(--corp-line, rgba(148,163,184,.2));
+}
+.ch-partner-film > video {
+  display: block; width: 100%; height: auto; aspect-ratio: 9 / 16;
+  object-fit: contain; background: #000; border-radius: 14px;
+}
+.ch-partner-film-info { min-width: 0; }
+.ch-partner-film-info > img { display: block; width: 248px; max-width: 100%; height: auto; margin-bottom: 28px; }
+.ch-partner-film-info h3 { margin: 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.5; }
+.ch-partner-film-info > p { margin: 16px 0; font-size: 17px; line-height: 1.9; color: var(--corp-body, #374151); }
+.ch-partner-film-info > a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 640px) {
+  .ch-partner-film { grid-template-columns: minmax(0, 1fr); max-width: 430px; margin-top: 36px; padding-top: 28px; }
+  .ch-partner-film > video { max-width: 320px; justify-self: center; }
+  .ch-partner-film-info > img { width: 220px; margin-bottom: 22px; }
+}
+
 /* ── WHY (3 cards) ── */
 .ch-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; }
 .ch-card-img { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--corp-surface-soft, #0B0F17); border: 1px solid var(--corp-line, rgba(148,163,184,0.14)); }

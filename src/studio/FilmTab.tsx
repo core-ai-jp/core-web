@@ -1619,7 +1619,7 @@ function FilmWorks() {
   return (
     <section id="film-works" style={{ background: D.bg, padding: '10px 0 60px', scrollMarginTop: 96 }}>
       <div className="st-inner fm-work-inner">
-        <Reveal><H2 dark en="Works" sub="すべて当社が制作し、実際に納品した映像です。掲載は貴社の許可をいただいたもののみで、非公開のご希望があれば一切掲載しません。">制作実績</H2></Reveal>
+        <Reveal><H2 dark en="Works" sub="すべて当社が制作した映像です。掲載は貴社の許可をいただいたもののみで、非公開のご希望があれば一切掲載しません。">制作実績</H2></Reveal>
         <div className="fm-work-grid">
           {works.map(w => <WorkCard key={w.id} w={w} />)}
         </div>

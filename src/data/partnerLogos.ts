@@ -6,7 +6,11 @@
 // 追加・削除はここだけを直せば、両ページに反映される。
 export type PartnerLogo = { name: string; src: string; h: number };
 
+// Official transparent logo from https://blancale.com/assets/img/common/logo_yoko.png.
+export const BLANCALE_PARTNER = { name: '株式会社Blancale', src: '/studio/logos/blancale.png', h: 34 } satisfies PartnerLogo;
+
 export const PARTNER_LOGOS: readonly PartnerLogo[] = [
+  BLANCALE_PARTNER,
   { name: '株式会社Stemlink', src: '/studio/logos/stemlink.png', h: 40 },
   { name: 'ラグナボーテ株式会社（Laguna Beauté）', src: '/studio/logos/laguna-beaute.png', h: 34 },
   { name: '株式会社TOAI（ジャンカラ）', src: '/studio/logos/jankara.png', h: 44 },
