@@ -21,6 +21,7 @@ export default defineConfig({
         iris: resolve(__dirname, 'iris.html'),
         corp: resolve(__dirname, 'corp.html'),
         corpRobots: resolve(__dirname, 'corp-robots.html'),
+        corpSecurity: resolve(__dirname, 'corp-security.html'),
         corpAdvisory: resolve(__dirname, 'corp-advisory.html'),
         corpIntelligence: resolve(__dirname, 'corp-intelligence.html'),
         corpAcademy: resolve(__dirname, 'corp-academy.html'),

@@ -1,3 +1,4 @@
+import { securityRoutePage } from './securityRoutePage.mjs';
 import { robotsRoutePage } from './robotsRoutePage.mjs';
 // ============================================================================
 // genRoutePages.mjs — ルートごとの入口HTMLを作る（SEO / LLMO）
@@ -877,7 +878,7 @@ for (const d of divisions) PAGES.push({
   footer: '<a href="/corp">CORE ホーム</a> · <a href="/corp#contact">初回無料相談</a>',
 });
 
-PAGES.push(robotsRoutePage);
+PAGES.push(robotsRoutePage, securityRoutePage);
 
 // ──────────────────────────────── 書き出し ────────────────────────────────
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
