@@ -87,7 +87,7 @@ function Chip({ on, children, onClick }: { on: boolean; children: React.ReactNod
   );
 }
 
-export default function CorpContactForm({ advisor = false }: { advisor?: boolean } = {}) {
+export default function CorpContactForm({ advisor = false, security = false }: { advisor?: boolean; security?: boolean } = {}) {
   const [company, setCompany] = useState('');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -101,7 +101,7 @@ export default function CorpContactForm({ advisor = false }: { advisor?: boolean
     return it && CONTACT_INTERESTS.includes(it.interest) ? [it.interest] : [];
   });
   const [budget, setBudget] = useState('');
-  const [message, setMessage] = useState(() => peekIntent()?.message ?? '');
+  const [message, setMessage] = useState(() => security ? 'CORE Security（仮称）の先行相談です。\n' : peekIntent()?.message ?? '');
   const [phase, setPhase] = useState<Phase>('idle');
   const [err, setErr] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -314,15 +314,17 @@ export default function CorpContactForm({ advisor = false }: { advisor?: boolean
         <label style={labelStyle} htmlFor="corp-message">ご相談内容 <span style={{ color: "var(--corp-accent, #BAE6FD)" }}>*</span></label>
         <textarea
           id="corp-message"
+          aria-describedby={security ? "security-form-warning" : undefined}
           maxLength={MAX.message}
           style={{ ...fieldStyle, minHeight: 150, resize: 'vertical', lineHeight: 1.9 }}
           value={message}
           onChange={e => setMessage(e.target.value)}
-          placeholder="いま困っていること、変えたいことを、そのままの言葉でお書きください。&#10;（例：営業の記録と請求が二重入力になっていて、月末に3日とられている）"
+          placeholder={security ? "パソコンの台数や、心配な手続きをお聞かせください。口座情報や認証情報、顧客の個人情報は記入しないでください。" : "いま困っていること、変えたいことを、そのままの言葉でお書きください。\n（例：営業の記録と請求が二重入力になっていて、月末に3日とられている）"}
           required
         />
       </div>
 
+      {security && <p id="security-form-warning" className="sec-warning">口座情報、銀行ID、パスワード、ワンタイムコード、カード番号、顧客の個人情報は入力しないでください。相談のみの受付で、契約申込・診断の同意にはなりません。</p>}
       {advisor && <p style={{ fontSize: 14, marginTop: 20, lineHeight: 1.8 }}>ご入力情報はご相談への対応に利用します。<a href="/privacy" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--corp-accent)', textDecoration: 'underline' }}>プライバシーポリシー（別タブ）</a>をご確認のうえお申し込みください。</p>}
       {/* 結果はボタンの真上。押した指の近くで分かるように。 */}
       <div ref={resultRef} style={{ minHeight: phase === 'error' ? undefined : 0, marginTop: phase === 'error' ? '1.4rem' : 0 }}>
