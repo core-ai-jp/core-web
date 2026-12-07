@@ -15,6 +15,6 @@ export const securityRoutePage={
  <h2>基本料金に含まないこと</h2><ul>${data.exclusions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h2>始め方</h2><ol>${data.flow.map(x=>`<li>${esc(x.title)}：${esc(x.body)}</li>`).join('')}</ol><p>対象所有者の書面同意とサーバー等の利用規約を確認後に診断します。相談は契約や診断の同意になりません。</p>
  <h2>よくある質問</h2>${data.faq.map(([q,a])=>`<h3>${esc(q)}</h3>${p(a)}`).join('')}
- <h2>${esc(data.contact.title)}</h2>${p(data.contact.warning)}<p><a href="/corp/security#core-security-contact">相談フォームへ</a></p><p>参考情報・確認日 ${data.updatedAt}</p><ul>${data.sources.map(x=>`<li><a href="${x.url}">${esc(x.title)}</a></li>`).join('')}</ul>`,
+ <h2>${esc(data.contact.title)}</h2>${p(data.contact.warning)}<p><a href="mailto:${esc(data.contact.email)}?subject=${encodeURIComponent(data.contact.emailSubject)}">メールで先行相談</a></p><p>参考情報・確認日 ${data.updatedAt}</p><ul>${data.sources.map(x=>`<li><a href="${x.url}">${esc(x.title)}</a></li>`).join('')}</ul>`,
  footer:'<a href="/corp">CORE ホーム</a> · <a href="/corp#services">事業一覧</a>'
 };
