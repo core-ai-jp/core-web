@@ -30,7 +30,7 @@ export function VisualPortfolio({ onAnchor, home = false }: { onAnchor: Anchor; 
       <details className="cv-mini-details"><summary>提供内容・条件</summary><p>{detail}</p></details>
       <a className="cv-card-link" href={`/corp/${kind}`} onClick={e=>onAnchor(e,`/corp/${kind}`)}>{kind === 'studio' ? '制作内容・実績・料金を見る' : '部門のサービスを見る'}<ArrowRight size={18} aria-hidden="true"/></a></div></div>
     </article>)}</div>
-    <aside className="sec-entry"><div><p>CORE Security（仮称） / {securityData.stage}</p><h3>会社のお金と情報にも、備えを。</h3><p>送金の手順、ホームページ、パソコン、顧客情報を一緒に見直す支援を準備しています。</p></div><a href={securityData.seo.path} onClick={e=>onAnchor(e,securityData.seo.path)}>内容・料金案を見る<ArrowRight size={20} aria-hidden="true"/></a></aside>
+    <aside className="sec-entry"><div><p>CORE Security（仮称） / {securityData.stage}</p><h3>会社のお金と情報にも、備えを。</h3><p>送金の手順、ホームページ、パソコン、顧客情報を一緒に見直す支援を準備しています。</p></div><a href={securityData.seo.path} onClick={e=>onAnchor(e,securityData.seo.path)}>内容・料金を見る<ArrowRight size={20} aria-hidden="true"/></a></aside>
   </section>;
 }
 
