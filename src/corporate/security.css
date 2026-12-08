@@ -225,8 +225,8 @@
 .sec-payment{margin-top:28px;padding:26px 28px;background:#fff;color:var(--sec-ink);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border:1px solid var(--sec-line);border-radius:16px}
 .sec-payment .sec-kicker{margin-bottom:10px}
 .sec-payment h3{color:var(--sec-ink)}
-.sec-payment p{font-size:15px}
-.sec-payment-action{max-width:280px}
+.sec-payment p{font-size:17px;line-height:1.8}
+.sec-payment-action{max-width:280px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .sec-payment-action a:not(.sec-button){color:var(--sec-blue);display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 
 .sec-sources{padding-block:24px 64px;font-size:14px;border-top:1px solid var(--sec-line)}
