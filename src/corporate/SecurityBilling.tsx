@@ -13,7 +13,7 @@ export default function SecurityBilling() {
       <h3>契約内容を確認済みの方へ。</h3>
       <p>{data.payment.description}</p>
       {test && <p role="status">テスト環境：実際の請求は発生しません。</p>}
-      <p>基本月額 {data.pricing.base.toLocaleString('ja-JP')}円 ＋ PC1台につき月額{data.pricing.additional.toLocaleString('ja-JP')}円（すべて税込・最低1台）。1台の場合は月額{securityMonthlyTotal(1).toLocaleString('ja-JP')}円です。</p>
+      <p>基本月額 {data.pricing.base.toLocaleString('ja-JP')}円にPC{data.pricing.included}台分を含みます。2台目以降は追加PC1台につき月額{data.pricing.additional.toLocaleString('ja-JP')}円（お支払総額）。1台の場合は月額{securityMonthlyTotal(1).toLocaleString('ja-JP')}円です。</p>
       <p className="sec-note">{data.payment.note}</p>
       {links.portal && <p className="sec-note">請求書・領収書の確認やカード情報の変更は、お客様用のお支払い管理画面から行えます。</p>}
     </div>

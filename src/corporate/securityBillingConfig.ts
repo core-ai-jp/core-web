@@ -4,7 +4,7 @@ export function securityMonthlyTotal(pcs: number): number {
   if (!Number.isSafeInteger(pcs) || pcs < data.pricing.minimumPcs) {
     throw new RangeError('PC台数は1以上の整数で指定してください。');
   }
-  const total = data.pricing.base + pcs * data.pricing.additional;
+  const total = data.pricing.base + Math.max(pcs - data.pricing.included, 0) * data.pricing.additional;
   if (!Number.isSafeInteger(total)) throw new RangeError('PC台数が多すぎます。');
   return total;
 }
