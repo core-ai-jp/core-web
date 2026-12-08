@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, ShieldCheck, Landmark, FileLock, MonitorCheck, KeyRound, EyeOff, LockKeyhole, ClipboardCheck, Check, Siren, Building2, Mail, FileText } from 'lucide-react';
 import data from './securityContent.json';
+import { securityMonthlyTotal } from './securityBillingConfig';
 import CorpContactForm from './CorpContactForm';
 import SecurityBilling from './SecurityBilling';
 import { COMPANY_INFO } from '../data/companyInfo';
@@ -88,7 +89,7 @@ export default function SecurityPage() {
           <a className="sec-button" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
           <a className="sec-button-ghost" href="#core-security-report">月次報告の見本を見る</a>
         </div>
-        <p className="sec-hero-price"><strong>月額{money(data.pricing.base)}円</strong><span>（税込・点検対象PC1台込み）</span><span>／初回点検も基本料金に含む</span></p>
+        <p className="sec-hero-price"><strong>基本月額{money(data.pricing.base)}円</strong><span>＋ PC1台につき{money(data.pricing.additional)}円／月</span><span>（税込・最低1台／初回点検を含む）</span></p>
         <ul className="sec-promises">{data.hero.promises.map(p => <li key={p}><Check size={18} aria-hidden="true" />{p}</li>)}</ul>
       </div>
       <figure className="sec-hero-visual" aria-label="毎月お渡しする報告書の見本（架空データ）">
@@ -165,12 +166,13 @@ export default function SecurityPage() {
 
     <section className="sec-tint" id="core-security-pricing" aria-labelledby="sec-price-title"><div className="sec-section sec-wrap">
       <p className="sec-kicker">{data.pricing.label}</p>
-      <h2 id="sec-price-title">料金体系は、基本料金と台数のみです。</h2>
+      <h2 id="sec-price-title">基本料金と、PC台数。</h2>
       <div className="sec-price-grid">
         <div className="sec-plan">
           <p className="sec-plan-name">基本プラン</p>
           <p className="sec-price"><span>月額</span><strong>{money(data.pricing.base)}</strong><span>円（税込）</span></p>
-          <p className="sec-plan-sub">追加PCは1台ごとに月額{money(data.pricing.additional)}円（税込）／ホームページなど追加の点検は1項目ごとに月額{money(data.pricing.addonPrice)}円（税込）／初回点検を含む</p>
+          <p><strong>PC1台の場合：月額{money(securityMonthlyTotal(1))}円（税込）</strong></p>
+          <p className="sec-plan-sub">PC料金は1台目から月額{money(data.pricing.additional)}円（税込・最低1台）を加算します。ホームページなど追加の点検は1項目ごとに月額{money(data.pricing.addonPrice)}円（税込）。初回点検を含みます。</p>
           <p className="sec-mini-title">対象</p><ul className="sec-checks">{data.pricing.targets.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <p className="sec-mini-title">含まれるもの</p><ul className="sec-checks">{data.pricing.includes.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <a className="sec-button sec-button-block" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
