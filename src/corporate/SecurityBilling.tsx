@@ -11,7 +11,7 @@ export default function SecurityBilling() {
       <p className="sec-kicker"><CreditCard size={20} aria-hidden="true" />毎月のお支払い</p>
       <h3>契約内容を確認済みの方へ。</h3>
       <p>{data.payment.description}</p>
-      <p>基本月額 {data.pricing.base.toLocaleString('ja-JP')}円（税込・PC3台まで）。追加PCは1台あたり月額{data.pricing.additional.toLocaleString('ja-JP')}円（税込）です。</p>
+      <p>基本月額 {data.pricing.base.toLocaleString('ja-JP')}円（税込・PC1台込み）。追加PCは1台あたり月額{data.pricing.additional.toLocaleString('ja-JP')}円（税込）です。</p>
       <p className="sec-note">{data.payment.note}</p>
     </div>
     <div className="sec-payment-action">

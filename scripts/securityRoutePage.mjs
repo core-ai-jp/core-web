@@ -10,7 +10,7 @@ export const securityRoutePage={
  <h2>3つの心配</h2>${data.concerns.map(x=>`<h3>${esc(x.title)}</h3>${p(x.body)}`).join('')}
  <h2>準備中の支援内容</h2>${data.services.map(x=>`<h3>${esc(x.title)}（${esc(x.label)}）</h3>${p(x.body)}${p(x.frequency)}`).join('')}
  <h2>${esc(data.realEstate.title)}</h2>${p(data.realEstate.body)}${p(data.realEstate.rule)}
- <h2>${data.pricing.label}</h2>${p(`基本月額${data.pricing.base.toLocaleString('ja-JP')}円（税込）・12回分の合計${data.pricing.annual.toLocaleString('ja-JP')}円（税込）。追加PC1台月${data.pricing.additional.toLocaleString('ja-JP')}円（税込）`)}${p(data.pricing.note)}${p(data.pricing.scope)}<ul>${data.pricing.examples.map(x=>`<li>${x.pcs===3?'1〜3':x.pcs}台：月${x.monthly.toLocaleString('ja-JP')}円（税込）</li>`).join('')}</ul>
+ <h2>${data.pricing.label}</h2>${p(`基本月額${data.pricing.base.toLocaleString('ja-JP')}円（税込）・12回分の合計${data.pricing.annual.toLocaleString('ja-JP')}円（税込）。追加PC1台月${data.pricing.additional.toLocaleString('ja-JP')}円（税込）`)}${p(data.pricing.note)}${p(data.pricing.scope)}<ul>${data.pricing.examples.map(x=>`<li>${x.pcs}台：月${x.monthly.toLocaleString('ja-JP')}円（税込）</li>`).join('')}</ul>
  <h2>毎月のお支払い</h2>${p(data.payment.description)}${p(data.payment.note)}${paymentUrl?`<p><a href="${esc(paymentUrl)}">月額決済へ進む</a></p>`:p(data.payment.pending)}
  <h2>基本料金に含まないこと</h2><ul>${data.exclusions.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h2>始め方</h2><ol>${data.flow.map(x=>`<li>${esc(x.title)}：${esc(x.body)}</li>`).join('')}</ol><p>対象所有者の書面同意とサーバー等の利用規約を確認後に診断します。相談は契約や診断の同意になりません。</p>

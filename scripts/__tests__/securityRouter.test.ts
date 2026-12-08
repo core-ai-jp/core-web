@@ -14,7 +14,7 @@ describe('Security routes on the existing Cloudflare Worker', () => {
     expect(await response.text()).toBe('security page');
     expect(new URL(assets.fetch.mock.calls[0][0].url).pathname).toBe('/corp-security.html');
     expect(assets.fetch.mock.calls[0][0].headers.has('If-None-Match')).toBe(false);
-    expect(response.headers.get('X-CORE-Security-Release')).toBe('security-20261207');
+    expect(response.headers.get('X-CORE-Security-Release')).toBe('security-20261208');
     expect(previous.fetch).not.toHaveBeenCalled();
   });
 
