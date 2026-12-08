@@ -307,3 +307,12 @@
   .sec-cell-label{display:inline;color:var(--sec-blue)}
   .sec-roles-row>span[data-label]::before{content:none}
 }
+/* add-on checks 2026-12-08 */
+.sec-addons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sec-addons article{background:#fff;border:1px solid var(--sec-line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
+.sec-addons h4{font-size:17px;margin-bottom:8px}
+.sec-addons p{font-size:14.5px;line-height:1.8;margin:0 0 12px}
+.sec-page .sec-addon-price{margin:auto 0 0;display:flex;align-items:baseline;gap:6px;padding-top:12px;border-top:1px solid #e8eef5}
+.sec-addon-price strong{font-family:Inter,sans-serif;font-size:26px;color:var(--sec-blue)}
+.sec-addon-price span{font-size:13.5px;color:var(--sec-ink);font-weight:600}
+@media(max-width:900px){.sec-addons{grid-template-columns:1fr}}

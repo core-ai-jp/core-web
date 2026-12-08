@@ -170,7 +170,7 @@ export default function SecurityPage() {
         <div className="sec-plan">
           <p className="sec-plan-name">基本プラン</p>
           <p className="sec-price"><span>月額</span><strong>{money(data.pricing.base)}</strong><span>円（税込）</span></p>
-          <p className="sec-plan-sub">追加PCは1台ごとに月額{money(data.pricing.additional)}円（税込）／初回点検を含む</p>
+          <p className="sec-plan-sub">追加PCは1台ごとに月額{money(data.pricing.additional)}円（税込）／ホームページなど追加の点検は1項目ごとに月額{money(data.pricing.addonPrice)}円（税込）／初回点検を含む</p>
           <p className="sec-mini-title">対象</p><ul className="sec-checks">{data.pricing.targets.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <p className="sec-mini-title">含まれるもの</p><ul className="sec-checks">{data.pricing.includes.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <a className="sec-button sec-button-block" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
@@ -181,6 +181,9 @@ export default function SecurityPage() {
         </div>
       </div>
       <p className="sec-note">{data.pricing.note}</p>
+      <h3 className="sec-sub">追加できる点検<span>必要なものだけ、1項目ずつ足せます</span></h3>
+      <div className="sec-addons">{data.pricing.addons.map(a => <article key={a.title}><h4>{a.title}</h4><p>{a.body}</p><p className="sec-addon-price"><span>月額</span><strong>+{money(data.pricing.addonPrice)}</strong><span>円（税込）</span></p></article>)}</div>
+      <p className="sec-note">{data.pricing.addonNote}</p>
       <h3 className="sec-sub">専用サービスとの使い分け</h3>
       <div className="sec-compare">{data.compare.map(c => <div key={c.need} className={c.fit === 'CORE Security' ? 'is-core' : undefined}><p>{c.need}</p><strong>{c.fit}</strong></div>)}</div>
       <SecurityBilling />

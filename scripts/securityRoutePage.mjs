@@ -16,6 +16,7 @@ export const securityRoutePage={
  <h2>異常時の連絡表</h2>${data.incidents.map(x=>`<h3>${esc(x.case)}</h3>${p('貴社の最初の行動：'+x.first)}${p('COREの一次相談：'+x.core)}${p('次の連絡先：'+x.next)}`).join('')}
  <h2>導入の流れ（初回60〜90分）</h2><ol>${data.onboarding.map(x=>`<li>${esc(x.title)}（${esc(x.time)}）：${esc(x.body)}</li>`).join('')}</ol>${p(data.acceptance)}
  <h2>${esc(data.pricing.label)}</h2>${p(`基本月額${data.pricing.base.toLocaleString('ja-JP')}円（税込）。追加PC1台ごとに月額${data.pricing.additional.toLocaleString('ja-JP')}円（税込）。`)}<ul>${data.pricing.includes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><ul>${data.pricing.examples.map(x=>`<li>${x.pcs}台：月${x.monthly.toLocaleString('ja-JP')}円（税込）</li>`).join('')}</ul>${p(data.pricing.note)}
+ <h2>追加できる点検（1項目ごとに月額${data.pricing.addonPrice.toLocaleString('ja-JP')}円・税込）</h2>${data.pricing.addons.map(x=>`<h3>${esc(x.title)}</h3>${p(x.body)}`).join('')}${p(data.pricing.addonNote)}
  <h2>基本に含まないこと</h2><ul>${data.pricing.excluded.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <h2>毎月のお支払い</h2>${p(data.payment.description)}${p(data.payment.note)}${paymentUrl?`<p><a href="${esc(paymentUrl)}">月額決済へ進む</a></p>`:p(data.payment.pending)}
  <h2>よくある質問</h2>${data.faq.map(([q,a])=>`<h3>${esc(q)}</h3>${p(a)}`).join('')}
