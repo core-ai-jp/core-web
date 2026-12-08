@@ -292,3 +292,18 @@
 @media(prefers-reduced-motion:reduce){.sec-button,.sec-button-ghost{transition:none}}
 .sec-contact h2{font-size:clamp(26px,2.6vw,36px)}
 .sec-hero-price span{white-space:nowrap}
+/* review fixes 2026-12-08 */
+.sec-cell-label{display:none}
+.sec-button-ghost{border-color:#7f93a8}
+.sec-filter button,.sec-check-choice button{border-color:#8a9bb0;min-height:44px}
+@media(max-width:1040px){
+  .sec-report-rows li:not(.x){grid-template-columns:48px 1fr auto;row-gap:2px}
+  .sec-report:not(.sec-report-compact) .sec-row-owner,.sec-report:not(.sec-report-compact) .sec-row-diff{display:block;grid-column:2/3;font-size:13px}
+  .sec-report:not(.sec-report-compact) .sec-row-owner small{display:inline;margin-left:8px}
+  .sec-report:not(.sec-report-compact) .sec-pill{grid-column:3;grid-row:1}
+  .sec-report:not(.sec-report-compact) .sec-area{grid-row:1}
+}
+@media(max-width:640px){
+  .sec-cell-label{display:inline;color:var(--sec-blue)}
+  .sec-roles-row>span[data-label]::before{content:none}
+}

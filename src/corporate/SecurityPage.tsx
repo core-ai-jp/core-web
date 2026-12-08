@@ -68,9 +68,9 @@ function SelfCheck() {
       </li>)}
     </ol>
     <div className="sec-check-result" aria-live="polite">
-      {!done && <p>{answered} / {data.selfCheck.length} 問に回答済み。答えはこの画面の中だけで使い、送信しません。</p>}
+      {!done && <p>{answered} / {data.selfCheck.length} 問に回答済み。答えは自動では送信されません。</p>}
       {done && gaps.length === 0 && <><p className="sec-check-score">すべて「はい」でした。</p><p>その状態が毎月続いているかを、同じ基準で確かめて記録に残すのがCORE Securityの役割です。</p></>}
-      {done && gaps.length > 0 && <><p className="sec-check-score">確かめたい項目が {gaps.length} つあります。</p><p>初回点検では、この{gaps.length}項目から先に状態を確認し、担当と期限を決めます。</p>
+      {done && gaps.length > 0 && <><p className="sec-check-score">確かめたい項目が {gaps.length} つあります。</p><p>初回点検では、この{gaps.length}項目から先に状態を確認し、担当と期限を決めます。</p><p className="sec-note">下のボタンを押すとメールアプリが開き、この項目が本文に入ります。送る前に内容を確認・削除できます。</p>
         <a className="sec-button" href={`mailto:${data.contact.email}?subject=${encodeURIComponent(data.contact.emailSubject)}&body=${encodeURIComponent(body)}`}>この結果を添えて相談する<ArrowRight size={18} aria-hidden="true" /></a></>}
     </div>
   </div>;
@@ -88,7 +88,7 @@ export default function SecurityPage() {
           <a className="sec-button" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
           <a className="sec-button-ghost" href="#core-security-report">月次報告の見本を見る</a>
         </div>
-        <p className="sec-hero-price"><strong>月額{money(data.pricing.base)}円</strong><span>（税込・PC1台込み）</span><span>／初期費用なし</span></p>
+        <p className="sec-hero-price"><strong>月額{money(data.pricing.base)}円</strong><span>（税込・点検対象PC1台込み）</span><span>／初回点検も基本料金に含む</span></p>
         <ul className="sec-promises">{data.hero.promises.map(p => <li key={p}><Check size={18} aria-hidden="true" />{p}</li>)}</ul>
       </div>
       <figure className="sec-hero-visual" aria-label="毎月お渡しする報告書の見本（架空データ）">
@@ -103,6 +103,7 @@ export default function SecurityPage() {
     <section className="sec-section sec-wrap" aria-labelledby="sec-commit-title">
       <p className="sec-kicker">OUR COMMITMENTS</p>
       <h2 id="sec-commit-title">任せられるかどうかは、<br className="sec-br" />「しないこと」で決まる。</h2>
+      <p className="sec-lead">次の4点は、契約前に取り交わす合意書に運用条件として明記します。</p>
       <div className="sec-commit">{data.commitments.map((c, i) => { const Icon = commitIcons[i]; return <article key={c.title}><Icon size={26} aria-hidden="true" /><h3>{c.title}</h3><p>{c.body}</p></article>; })}</div>
     </section>
 
@@ -131,7 +132,7 @@ export default function SecurityPage() {
       <p className="sec-lead">誰が見て、誰が止めて、誰に伝えるか。契約前に一枚の表にして合意します。</p>
       <div className="sec-roles" role="table" aria-label="貴社とCOREの役割分担">
         <div className="sec-roles-row sec-roles-head" role="row"><span role="columnheader">項目</span><span role="columnheader">貴社</span><span role="columnheader">CORE</span></div>
-        {data.roles.map(r => <div className="sec-roles-row" role="row" key={r.task}><span role="cell">{r.task}</span><span role="cell" data-label="貴社">{r.client}</span><span role="cell" data-label="CORE">{r.core}</span></div>)}
+        {data.roles.map(r => <div className="sec-roles-row" role="row" key={r.task}><span role="rowheader">{r.task}</span><span role="cell"><b className="sec-cell-label">貴社：</b>{r.client}</span><span role="cell"><b className="sec-cell-label">CORE：</b>{r.core}</span></div>)}
       </div>
     </div></section>
 
@@ -169,7 +170,7 @@ export default function SecurityPage() {
         <div className="sec-plan">
           <p className="sec-plan-name">基本プラン</p>
           <p className="sec-price"><span>月額</span><strong>{money(data.pricing.base)}</strong><span>円（税込）</span></p>
-          <p className="sec-plan-sub">追加PCは1台ごとに月額{money(data.pricing.additional)}円（税込）／初期費用なし</p>
+          <p className="sec-plan-sub">追加PCは1台ごとに月額{money(data.pricing.additional)}円（税込）／初回点検を含む</p>
           <p className="sec-mini-title">対象</p><ul className="sec-checks">{data.pricing.targets.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <p className="sec-mini-title">含まれるもの</p><ul className="sec-checks">{data.pricing.includes.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <a className="sec-button sec-button-block" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
@@ -186,7 +187,7 @@ export default function SecurityPage() {
     </div></section>
 
     <section className="sec-section sec-wrap" id="core-security-check" aria-labelledby="sec-check-title">
-      <div className="sec-section-head"><div><p className="sec-kicker">SELF CHECK / 1分</p><h2 id="sec-check-title">いまの状態を、<br />6つの問いで。</h2></div><p>「いいえ・わからない」が1つでもあれば、そこが初回点検で最初に見る場所です。結果はこの画面の中だけで使います。</p></div>
+      <div className="sec-section-head"><div><p className="sec-kicker">SELF CHECK / 1分</p><h2 id="sec-check-title">いまの状態を、<br />6つの問いで。</h2></div><p>「いいえ・わからない」が1つでもあれば、そこが初回点検で最初に見る場所です。結果は自動では送信されません。</p></div>
       <SelfCheck />
     </section>
 
