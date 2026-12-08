@@ -8,7 +8,7 @@ const descriptions: Record<ArtKind, [string, string]> = {
   intelligence: ['情報と仕事をつなぐ、企業AI OS', '社内の情報を共通の業務基盤に整理し、NEXUS、RESONANCE、PRISMなどを業務に合わせて組み合わせる概念図。連携の提供状況は製品別です。'],
   academy: ['学ぶ、試す、使い続ける', 'AI研修で学び、自分たちの業務で実践し、社内で活用を続けるための教育の流れ。'],
   studio: ['ひとつの物語を、映像とWebへ', '企業や人の物語を企画の核にして、映像、CM、Webに展開する制作工程の概念図。'],
-  security: ['点検し、記録し、改善を続ける', '業務PC・顧客書類・送金手順を毎月点検し、未解決事項を月次報告書で追跡する流れ。'],
+  security: ['弱点を見つけ、対策を実装し、守りを維持する', 'PC・情報共有・業務手順の弱点を確認し、AIを活用して対策を実装・継続改善する流れ。'],
   ventures: ['強みを持ち寄り、事業を検証する', 'パートナーの事業知見とCOREの設計・実装を組み合わせ、共同事業を検証する。事業承継とAIロールアップは構想段階。'],
 };
 
@@ -83,8 +83,8 @@ export function ServiceArt({ kind, className = '' }: { kind: ArtKind; className?
       <path className="sa-core" d="M240 80l53 20v46c0 35-53 60-53 60s-53-25-53-60v-46Z" />
       <path d="m218 141 15 15 29-34" stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
       <path className="sa-wire" d="M108 213h264" markerEnd={`url(#${id}-arrow)`} />
-      <Label x={116} y={246}>点検</Label><Label x={240} y={246}>記録</Label><Label x={364} y={246}>追跡</Label>
-      <Label x={240} y={276} small>毎月、未解決事項を確認</Label>
+      <Label x={116} y={246}>発見</Label><Label x={240} y={246}>実装</Label><Label x={364} y={246}>維持</Label>
+      <Label x={240} y={276} small>AIを活用し、COREが継続改善</Label>
     </>}
     {kind === 'ventures' && <>
       <Label x={112} y={62} small>パートナー</Label><Label x={368} y={62} small accent>CORE</Label>
