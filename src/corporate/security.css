@@ -3,3 +3,76 @@
 @media(max-width:640px){.sec-wrap{width:calc(100% - 40px)}.sec-hero{grid-template-columns:1fr;padding-block:48px 52px;gap:38px}.sec-page h1{font-size:36px;line-height:1.55}.sec-page h2{font-size:28px}.sec-page h3{font-size:21px}.sec-page .sec-lead{font-size:18px}.sec-map{padding:22px}.sec-nav nav{column-gap:24px;row-gap:0}.sec-nav a{font-size:15px}.sec-section{padding-block:56px}.sec-concerns,.sec-services,.sec-section-head,.sec-price-grid,.sec-exclusions{grid-template-columns:1fr}.sec-concerns{gap:36px;margin-top:32px}.sec-section-head{gap:0}.sec-services{margin-top:10px}.sec-services article{gap:6px;grid-template-columns:30px 1fr}.sec-steps{grid-template-columns:1fr 1fr;margin-block:28px}.sec-steps li{font-size:17px}.sec-flow{gap:24px}.sec-flow h3{font-size:20px}.sec-flow p{font-size:16px}.sec-price-grid{gap:18px}.sec-price strong{font-size:64px}.sec-price span{font-size:16px}.sec-page .sec-price-meta{font-size:17px}.sec-page .sec-warning{padding:18px}.sec-entry{padding-top:24px}.sec-entry h3{font-size:22px}.sec-page th,.sec-page td{padding:15px 12px}.sec-page .sec-note{font-size:17px}.sec-page [id]{scroll-margin-top:90px}}
 
 .sec-payment{margin-top:40px;padding:30px;background:#fff;color:var(--sec-ink);display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}.sec-dark .sec-payment p{color:var(--sec-body)}.sec-dark .sec-payment .sec-kicker{display:flex;align-items:center;gap:10px;color:var(--sec-blue);margin-bottom:14px}.sec-payment h3{color:var(--sec-ink)}.sec-payment-action{max-width:280px}.sec-payment-action a:not(.sec-button){color:var(--sec-blue);display:inline-flex;align-items:center;min-height:44px}.sec-payment a:focus-visible{outline:3px solid #09658a;outline-offset:5px}.sec-dark .sec-payment .sec-note{color:var(--sec-muted);margin-top:16px}@media(max-width:760px){.sec-payment{grid-template-columns:1fr;padding:24px 20px;gap:20px}.sec-payment-action{max-width:none}.sec-payment-action .sec-button{width:100%;gap:12px;white-space:nowrap}}
+
+/* ===== 2026-12-08 デザイン刷新：濃紺ヒーロー＋カード基調 ===== */
+.sec-page{--sec-ink:#0a1424;--sec-body:#3a4a5e;--sec-muted:#55677c;--sec-blue:#0a6a93;--sec-cyan:#38bdf8;--sec-paper:#eef3f9;--sec-line:#d3dde8;--sec-card:#fff;--sec-shadow:0 1px 2px rgba(10,20,36,.05),0 12px 32px -12px rgba(10,20,36,.14)}
+.sec-hero-band{position:relative;background:radial-gradient(900px 520px at 85% 0%,rgba(56,189,248,.22),transparent 60%),radial-gradient(700px 480px at 0% 100%,rgba(10,106,147,.35),transparent 65%),#08111f;color:#fff;overflow:hidden}
+.sec-hero-band::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 70% 30%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse at 70% 30%,#000 0,transparent 70%);pointer-events:none}
+.sec-hero-band .sec-hero{position:relative;z-index:1;padding-block:96px 104px;gap:64px}
+.sec-hero-band .sec-kicker{color:var(--sec-cyan);font-size:.95rem;margin-bottom:26px}
+.sec-hero-band .sec-kicker span{color:#a9bdd1;font-weight:500}
+.sec-hero-band .sec-stage{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(125,211,252,.45);background:rgba(56,189,248,.1);color:#d7ecfa;padding:6px 16px;font-weight:600}
+.sec-hero-band .sec-stage::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.2)}
+.sec-hero-band h1{color:#fff;font-size:clamp(40px,4.9vw,72px);font-weight:800;line-height:1.28;letter-spacing:-.04em;margin-bottom:30px}
+.sec-hero-band h1 span:last-child{background:linear-gradient(90deg,#7dd3fc,#38bdf8 55%,#a7f3d0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-hero-band .sec-lead{color:#d2e0ee;font-size:19px;margin-bottom:34px}
+.sec-hero-band .sec-note{color:#a9bdd1;font-size:15px;margin-top:22px}
+.sec-hero-band .sec-button{background:linear-gradient(135deg,#38bdf8,#0a8fc4);color:#04101c!important;min-height:60px;padding:14px 30px;border-radius:999px;font-size:17px;font-weight:800;box-shadow:0 10px 30px -8px rgba(56,189,248,.65);transition:transform .2s,box-shadow .2s}
+.sec-hero-band .sec-button:hover{transform:translateY(-2px);box-shadow:0 16px 36px -8px rgba(56,189,248,.8)}
+.sec-hero-band .sec-map{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:30px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.sec-hero-band .sec-map figcaption{color:#fff}
+.sec-hero-band .sec-map figcaption span{color:#9fb6cc}
+.sec-hero-band .sec-map-row{border-top:1px solid rgba(255,255,255,.12)}
+.sec-hero-band .sec-map-row strong{color:#fff}
+.sec-hero-band .sec-map-row p{color:#b6c9db}
+.sec-hero-band .sec-map-row small{color:var(--sec-cyan)}
+.sec-hero-band .sec-map-row>svg{color:var(--sec-cyan)}
+.sec-hero-band .sec-map-primary{background:rgba(56,189,248,.1);border:1px solid rgba(125,211,252,.35);border-radius:14px;padding:20px 18px;margin-bottom:6px}
+.sec-hero-band .sec-map-result{background:linear-gradient(135deg,#38bdf8,#0a8fc4);color:#04101c;border-radius:14px;margin-top:18px}
+.sec-hero-band .sec-map-result svg{color:#04101c}
+.sec-hero-band .sec-map-result p{color:#0a2a40}
+.sec-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sec-nav a{text-decoration:none;font-weight:600;padding-inline:4px;border-bottom:2px solid transparent}
+.sec-nav a:hover{border-bottom-color:var(--sec-blue);color:var(--sec-blue)}
+.sec-page h2{font-size:clamp(30px,3.4vw,46px);font-weight:800;letter-spacing:-.035em}
+.sec-kicker{font-size:.8rem;letter-spacing:.2em}
+.sec-concerns{gap:24px}
+.sec-concerns article{background:var(--sec-card);border:1px solid var(--sec-line);border-top:4px solid var(--sec-blue);border-radius:18px;padding:34px 30px 30px;box-shadow:var(--sec-shadow);transition:transform .25s,box-shadow .25s}
+.sec-concerns article:hover{transform:translateY(-4px)}
+.sec-concerns article:first-child{border-top-color:var(--sec-cyan);background:linear-gradient(180deg,#f2fbff,#fff 60%)}
+.sec-concerns svg{width:46px;height:46px;padding:11px;border-radius:14px;background:#e6f4fb;margin-bottom:22px}
+.sec-concerns .sec-index{right:30px;top:36px;font-family:Inter,sans-serif;font-weight:700;font-size:15px}
+.sec-concerns strong{display:inline-block;margin-top:6px;font-size:15px;background:#e6f4fb;padding:5px 12px;border-radius:999px}
+.sec-tint{background:var(--sec-paper)}
+.sec-services{gap:20px 24px;margin-top:44px}
+.sec-services article{background:#fff;border:1px solid var(--sec-line);border-radius:16px;padding:28px 26px;box-shadow:var(--sec-shadow);grid-template-columns:44px 1fr;gap:16px}
+.sec-services .sec-index{font-family:Inter,sans-serif;font-weight:800;font-size:15px;width:40px;height:40px;border-radius:12px;background:var(--sec-ink);color:#fff;display:grid;place-items:center;letter-spacing:0}
+.sec-page .sec-state{display:inline-block;background:#e6f4fb;color:var(--sec-blue);padding:3px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.sec-page .sec-frequency{font-size:15px;font-weight:600;color:var(--sec-blue);padding-top:12px;border-top:1px dashed var(--sec-line)}
+.sec-steps{gap:16px;border:0}
+.sec-steps li{background:#fff;border:1px solid var(--sec-line);border-top:4px solid var(--sec-blue);border-radius:14px;padding:24px 20px;box-shadow:var(--sec-shadow)}
+.sec-page .sec-rule{border-radius:0 14px 14px 0;background:#e6f4fb;border-left-width:5px}
+.sec-dark{background:radial-gradient(800px 420px at 90% 0%,rgba(56,189,248,.18),transparent 60%),#08111f}
+.sec-price{padding:26px 30px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);margin-bottom:18px}
+.sec-price strong{font-size:88px;background:linear-gradient(90deg,#fff,#a8def8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-table-wrap{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:6px 14px;background:rgba(255,255,255,.04)}
+.sec-page .sec-payment{border-radius:20px}
+.sec-exclusions{gap:12px 24px}
+.sec-exclusions li{background:#fff;border:1px solid var(--sec-line);border-radius:12px;padding:16px 20px 16px 48px;position:relative}
+.sec-exclusions li::before{content:"×";position:absolute;left:18px;top:50%;transform:translateY(-52%);width:20px;height:20px;border-radius:50%;background:#fde8e8;color:#b42318;display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
+.sec-flow{gap:18px}
+.sec-flow li{background:#fff;border:1px solid var(--sec-line);border-top:4px solid var(--sec-blue);border-radius:16px;padding:26px 22px;box-shadow:var(--sec-shadow)}
+.sec-flow span{font-family:Inter,sans-serif;font-weight:800;font-size:30px;color:var(--sec-cyan);margin-bottom:10px}
+.sec-faq details{background:#fff;border:1px solid var(--sec-line);border-radius:14px;padding:6px 24px;margin-bottom:12px}
+.sec-faq details[open]{border-color:var(--sec-blue);box-shadow:var(--sec-shadow)}
+.sec-faq summary{padding-block:14px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.sec-faq summary::-webkit-details-marker{display:none}
+.sec-faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--sec-blue);line-height:1}
+.sec-faq details[open] summary::after{content:"−"}
+.sec-faq details p{padding-bottom:12px}
+#core-security-contact .sec-section{background:linear-gradient(135deg,#fff,#eaf4fb);border:1px solid var(--sec-line);border-radius:28px;margin-block:56px;padding-inline:clamp(24px,5vw,64px)}
+.sec-warning{border-radius:12px;border-left:5px solid #d97706!important;background:#fffaf0!important}
+@media(max-width:900px){.sec-hero-band .sec-hero{padding-block:72px 76px;gap:44px}}
+@media(max-width:640px){.sec-hero-band .sec-hero{padding-block:48px 56px;gap:34px}.sec-hero-band h1{font-size:38px;line-height:1.38}.sec-hero-band .sec-map{padding:22px;border-radius:18px}.sec-price strong{font-size:60px}.sec-price{padding:20px}.sec-concerns article{padding:28px 22px}.sec-exclusions{grid-template-columns:1fr}.sec-nav{position:static}#core-security-contact .sec-section{margin-block:36px;border-radius:20px}.sec-services article{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){.sec-concerns article,.sec-hero-band .sec-button{transition:none}}
+.sec-page h3{font-weight:700}.sec-hero-band .sec-map-row strong{font-weight:700}

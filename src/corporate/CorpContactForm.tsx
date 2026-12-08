@@ -101,7 +101,7 @@ export default function CorpContactForm({ advisor = false, security = false }: {
     return it && CONTACT_INTERESTS.includes(it.interest) ? [it.interest] : [];
   });
   const [budget, setBudget] = useState('');
-  const [message, setMessage] = useState(() => security ? 'CORE Security（仮称）の先行相談です。\n' : peekIntent()?.message ?? '');
+  const [message, setMessage] = useState(() => security ? 'CORE Securityの先行相談です。\n' : peekIntent()?.message ?? '');
   const [phase, setPhase] = useState<Phase>('idle');
   const [err, setErr] = useState<string | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
