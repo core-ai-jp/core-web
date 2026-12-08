@@ -4265,10 +4265,17 @@ details[open] > summary .disclosure-chev {
   display: flex; align-items: center; justify-content: center;
   background: #fff; border: 1px solid var(--corp-line, rgba(148,163,184,0.18)); border-radius: 14px;
 }
+.ch-marquee-item.has-name { min-width: 244px; padding: 6px 14px; flex-direction: column; gap: 4px; }
+.ch-marquee-item.has-name img { height: 36px; width: auto; }
+.ch-marquee-name { color: #374151; font-size: 13px; line-height: 1.3; text-align: center; }
+.ch-marquee-name > span { display: block; white-space: nowrap; }
 @keyframes ch-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 640px) {
   .ch-marquee-track { animation-duration: 30s; }
   .ch-marquee-item { height: 80px; min-width: 156px; padding: 0 18px; margin-right: 12px; }
+  .ch-marquee-item.has-name { min-width: 228px; padding: 6px 12px; gap: 3px; }
+  .ch-marquee-item.has-name img { height: 28px; }
+  .ch-marquee-name { font-size: 12px; line-height: 1.35; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ch-marquee { -webkit-mask-image: none; mask-image: none; padding: 0 1.5rem; }

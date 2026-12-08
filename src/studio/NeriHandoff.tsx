@@ -70,7 +70,7 @@ export default function NeriHandoff({ where }: { where: 'home' | 'care' }) {
       <div className="st-neri">
         <div>
           <div className="st-serif" style={{ fontSize: 20, fontWeight: 700, color: D.ink, lineHeight: 1.7 }}>
-            CORE NERI — 話すだけで、会社が動く。
+            Nexus — 話すだけで、会社が動く。
           </div>
           <p style={{ fontSize: 14.5, lineHeight: 2.05, color: D.body, margin: '12px 0 0', maxWidth: 560 }}>
             当社が開発・運営している、経営者のための AI です。答えるだけの AI ではなく、聞いたことをその場で仕事にします。
@@ -93,7 +93,7 @@ export default function NeriHandoff({ where }: { where: 'home' | 'care' }) {
               rel="noopener noreferrer"
               onClick={() => track('studio_neri_cta', { where })}
             >
-              NERI を見る <IconArrow color={C.goldText} />
+              Nexus を見る <IconArrow color={C.goldText} />
             </a>
             <a
               className="st-btn"

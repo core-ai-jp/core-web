@@ -51,9 +51,9 @@ describe('静的入口HTMLが、画面のデータと食い違っていない', 
     expect(html, '古い「無制限」が studio-film.html に残っている').not.toContain('無制限');
   });
 
-  it('映像制作: HTMLと全Offerが税別で一致する', () => {
+  it('映像制作: HTMLとAI映像Offerが税込で一致する', () => {
     const html = read('studio-film.html');
-    expect(html).toContain('税込 ¥98,780');
+    expect(html).toContain('税込 ¥98,000');
     expect(html).toContain('お支払い額は税込総額です');
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
     const offers: Array<{ price: string; priceSpecification: { price: string; valueAddedTaxIncluded: boolean } }> = [];
@@ -63,9 +63,9 @@ describe('静的入口HTMLが、画面のデータと食い違っていない', 
       Object.values(value).forEach(visit);
     };
     blocks.forEach(block => visit(JSON.parse(block[1])));
-    expect(offers).toHaveLength(6);
+    expect(offers).toHaveLength(3);
     for (const offer of offers) {
-      expect(offer.priceSpecification.valueAddedTaxIncluded).toBe(false);
+      expect(offer.priceSpecification.valueAddedTaxIncluded).toBe(true);
       expect(offer.priceSpecification.price).toBe(offer.price);
     }
   });

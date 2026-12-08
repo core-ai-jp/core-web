@@ -39,7 +39,20 @@ export type FilmWork = {
   aspect?: string;
 };
 
+// Owner-supplied film and website-listing request, 2026-12-03.
+// Shared with the corporate partner section; no delivery or performance claim.
+export const BLANCALE_FILM = {
+  id: 'work-blancale-01',
+  client: '株式会社Blancale',
+  category: 'BRAND FILM',
+  purpose: '株式会社Blancaleの世界観を、日常から特別な時間へとつなぐ縦型のブランドフィルムです。',
+  poster: '/studio/film/blancale.jpg',
+  videoUrl: '/studio/film/blancale.mp4',
+  url: 'https://blancale.com/',
+} satisfies FilmWork;
+
 export const FILM_WORKS: FilmWork[] = [
+  BLANCALE_FILM,
   // Client names, delivery and official use confirmed by the owner on 2026-10-15.
   {
     id: 'work-toai-bal-utao-01',
@@ -135,6 +148,7 @@ export const FILM_WORKS: FilmWork[] = [
 
 // Shared featured order for the works and film pages.
 const FEATURED_FILM_IDS = [
+  BLANCALE_FILM.id,
   'work-laguna-beaute-01',
   'work-toai-bal-utao-01',
   'work-kitano-medium-pearl-01',

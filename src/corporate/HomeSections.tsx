@@ -188,9 +188,10 @@ export function PartnerLogoMarquee() {
   const row = (dup: boolean) => (
     <ul className="ch-marquee-row" aria-hidden={dup || undefined} style={{ listStyle: 'none', margin: 0, padding: 0 }}>
       {PARTNER_LOGOS.map(c => (
-        <li key={c.name} className="ch-marquee-item">
+        <li key={c.name} className={`ch-marquee-item${c.caption ? ' has-name' : ''}`}>
           <img src={c.src} alt={dup ? '' : c.name} title={c.name} loading="lazy" decoding="async"
             style={{ maxHeight: c.h, maxWidth: 168, objectFit: 'contain' }} />
+          {c.caption && <span className="ch-marquee-name">{c.caption.map(line => <span key={line}>{line}</span>)}</span>}
         </li>
       ))}
     </ul>

@@ -486,6 +486,14 @@
       "destination": "/corp-sier.html"
     },
     {
+      "source": "/corp/security",
+      "destination": "/corp-security.html"
+    },
+    {
+      "source": "/corp/security/",
+      "destination": "/corp-security.html"
+    },
+    {
       "source": "/corp/robots",
       "destination": "/corp-robots.html"
     },

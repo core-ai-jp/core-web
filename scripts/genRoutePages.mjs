@@ -1,3 +1,4 @@
+import { securityRoutePage } from './securityRoutePage.mjs';
 import { robotsRoutePage } from './robotsRoutePage.mjs';
 // ============================================================================
 // genRoutePages.mjs — ルートごとの入口HTMLを作る（SEO / LLMO）
@@ -25,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REAL_FILM = JSON.parse(readFileSync(resolve(ROOT, 'src/studio/realFilmPlans.json'), 'utf8'));
 const realMoney = n => `¥${n.toLocaleString('ja-JP')}`;
-const realFilmHtml = `<section><h2>実写PV制作 — 1作品あたりの制作予算</h2><p>${REAL_FILM.lead}</p>${REAL_FILM.plans.map(p => `<img src="${p.image}" alt="${p.imageAlt}" width="1672" height="941" loading="lazy" /><h3>${p.name}：${realMoney(p.price)}（税別・税込 ${realMoney(Math.round(p.price * 1.1))}）</h3><p>${p.headline} ${p.for} — ${REAL_FILM.includedLabel}</p><p>${p.quality}</p><ul>${REAL_FILM.rows.map(([label, key]) => `<li>${label}：${p[key]}</li>`).join('')}</ul>`).join('')}<p>${REAL_FILM.imageNote}</p><h3>全実写プラン共通</h3>${REAL_FILM.common.map(x => `<p>${x.title}：${x.body}</p>`).join('')}${REAL_FILM.terms.map(x => `<p>${x.title}：${x.body}</p>`).join('')}<h3>${REAL_FILM.recurring.title}</h3><p>${REAL_FILM.recurring.body}</p><p><a href="https://lin.ee/XVR8ySP">LINEで実写PVを相談する</a></p></section>`;
+const realFilmHtml = `<section><h2>実写PV制作 — 1作品あたりの制作予算</h2><p>${REAL_FILM.lead}</p>${REAL_FILM.plans.map(p => `<img src="${p.image}" alt="${p.imageAlt}" width="1672" height="941" loading="lazy" /><h3>${p.name}：<strong>税込 ${realMoney(Math.round(p.price * 1.1))}</strong>（税抜 ${realMoney(p.price)}）</h3><p>${p.headline} ${p.for} — ${REAL_FILM.includedLabel}</p><p>${p.quality}</p><ul>${REAL_FILM.rows.map(([label, key]) => `<li>${label}：${p[key]}</li>`).join('')}</ul>`).join('')}<p>${REAL_FILM.imageNote}</p><h3>全実写プラン共通</h3>${REAL_FILM.common.map(x => `<p>${x.title}：${x.body}</p>`).join('')}${REAL_FILM.terms.map(x => `<p>${x.title}：${x.body}</p>`).join('')}<h3>${REAL_FILM.recurring.title}</h3><p>${REAL_FILM.recurring.body}</p><p><a href="https://lin.ee/XVR8ySP">LINEで実写PVを相談する</a></p></section>`;
 const TODAY = '2026-09-06';
 const CORP = 'https://www.core-ai.jp';
 const STUDIO = 'https://studio.core-ai.jp';
@@ -877,10 +878,28 @@ for (const d of divisions) PAGES.push({
   footer: '<a href="/corp">CORE ホーム</a> · <a href="/corp#contact">初回無料相談</a>',
 });
 
-PAGES.push(robotsRoutePage);
+PAGES.push(robotsRoutePage, securityRoutePage);
 
 // ──────────────────────────────── 書き出し ────────────────────────────────
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Shared public sales prices for static HTML and search.
+const COMMERCIAL = JSON.parse(readFileSync(resolve(ROOT, 'src/data/commercialPricing.json'), 'utf8'));
+const money = n => `¥${n.toLocaleString('ja-JP')}`;
+const gross = n => money(Math.round(n * 1.1));
+const monthlyRows = COMMERCIAL.studio.monthly.map(p => `<tr><td>月${p.count}本</td><td><strong>税込 ${money(p.min)}</strong></td><td>税抜 ${money(Math.round(p.min / 1.1))}</td></tr>`).join('');
+const studioPricing = `<section><h2>AI映像制作の料金</h2>${COMMERCIAL.studio.oneOff.map(p => `<p>${p.seconds}秒1本 <strong>税込 ${money(p.gross)}${p.from ? "〜（個別見積り）" : ""}</strong>${p.net ? `（税抜 ${money(p.net)}${p.from ? "〜" : ""}）` : ""}</p>`).join('')}<table><thead><tr><th>月額プラン</th><th>税込総額</th><th>税抜</th></tr></thead><tbody>${monthlyRows}</tbody></table><p>月額2本・4本・8本・12本、1本あたり税込55,000円。最低契約期間3か月〜。修正1回。その他の尺・仕様は個別にご相談ください。お支払い額は税込総額です。</p><a href="https://lin.ee/XVR8ySP">制作内容・見積りを相談する</a></section>`;
+const intellPricing = `<section class="pricing" id="pricing"><div class="wrap section"><p class="eyebrow">CORE INTELLIGENCE / MONTHLY PLANS</p><h2>仕事と規模に合わせて、<br>必要な基盤から。</h2><p class="section-lead">AIエージェント・企業向けAI業務基盤。営業、顧客管理、情報管理、業務自動化、経営分析をつなぎます。</p><div class="price-grid" aria-label="月額料金の目安">${COMMERCIAL.intelligence.map((p, i) => `<article><p class="label">PLAN 0${i + 1} / ${p.name}</p><h3>${p.name[0] + p.name.slice(1).toLowerCase()}</h3><p class="plan-amount">${money(p.monthly)}${p.from ? '〜' : ''}<span> / 月</span></p><p class="tax">税込・消費税10%を含む</p></article>`).join('')}</div><p class="note">料金は目安です。企業規模・導入機能・個別開発の有無に応じて正式にお見積りします。個別開発・導入作業の範囲と費用は事前にご案内します。</p><a class="button primary" href="https://lin.ee/XVR8ySP">導入・見積りを相談する</a></div></section>`;
+const intellPath = resolve(ROOT, 'intelligence.html');
+const intellSource = readFileSync(intellPath, 'utf8');
+writeFileSync(intellPath, intellSource.replace(/<!-- COMMERCIAL_PRICING_START -->[\s\S]*?<!-- COMMERCIAL_PRICING_END -->/, `<!-- COMMERCIAL_PRICING_START -->${intellPricing}<!-- COMMERCIAL_PRICING_END -->`));
+const studioFilm = PAGES.find(p => p.file === 'studio-film.html');
+if (studioFilm) {
+  const retained = [...studioFilm.body.matchAll(/<section>[\s\S]*?<\/section>/g)].map(m => m[0]).filter(section => !/¥|円|料金/.test(section)).join('');
+  studioFilm.body = `<h1>撮影せずに、広告に出せる映像を。</h1><p>CORE Studio / AI映像・広告制作。商品PR、採用、SNS広告、ブランディング映像を制作します。</p>${studioPricing}${retained}${realFilmHtml}`;
+  studioFilm.updatedAt = COMMERCIAL.effectiveDate;
+  studioFilm.ld = [{ '@type': 'Service', name: 'CORE Studio AI映像制作', provider: { '@id': ORG }, offers: COMMERCIAL.studio.oneOff.map(p => ({ '@type': 'Offer', name: `${p.seconds}秒のAI映像${p.from ? '（個別見積り）' : ''}`, price: String(p.gross), priceCurrency: 'JPY', priceSpecification: { '@type': 'PriceSpecification', price: String(p.gross), priceCurrency: 'JPY', valueAddedTaxIncluded: true } })) }];
+}
 
 function render(page) {
   const t = THEMES[page.theme];

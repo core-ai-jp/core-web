@@ -1,0 +1,71 @@
+{
+  "effectiveDate": "2026-12-02",
+  "studio": {
+    "singleSeconds": 15,
+    "single": 98000,
+    "monthly": [
+      {
+        "id": "m2",
+        "count": 2,
+        "min": 110000,
+        "max": 110000
+      },
+      {
+        "id": "m4",
+        "count": 4,
+        "min": 220000,
+        "max": 220000
+      },
+      {
+        "id": "m8",
+        "count": 8,
+        "min": 440000,
+        "max": 440000
+      },
+      {
+        "id": "m12",
+        "count": 12,
+        "min": 660000,
+        "max": 660000
+      }
+    ],
+    "singleTaxBasis": "inclusive",
+    "monthlyTaxBasis": "inclusive",
+    "monthlyMinimumMonths": 3,
+    "oneOff": [
+      {
+        "id": "trial",
+        "seconds": 15,
+        "gross": 98000
+      },
+      {
+        "id": "standard",
+        "seconds": 30,
+        "gross": 140800,
+        "net": 128000
+      },
+      {
+        "id": "premium",
+        "seconds": 60,
+        "gross": 327800,
+        "net": 298000,
+        "from": true
+      }
+    ]
+  },
+  "intelligence": [
+    {
+      "name": "PERSONAL",
+      "monthly": 9800
+    },
+    {
+      "name": "TEAM",
+      "monthly": 29800
+    },
+    {
+      "name": "BUSINESS",
+      "monthly": 49800
+    }
+  ],
+  "intelligenceTaxBasis": "inclusive"
+}

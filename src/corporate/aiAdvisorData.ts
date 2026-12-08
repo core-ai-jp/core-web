@@ -1,8 +1,7 @@
 /** Public service specification. Scope is agreed before each implementation. */
 export const AI_ADVISOR = {
-  name: 'CORE AI Advisory',
-  monthlyFee: 500000,
-  minimumMonths: 3,
+  name: 'CORE Transformation',
+  pricing: 'individual-quote',
   services: [
     { title: 'AI戦略', text: '経営課題をヒアリングし、投資の優先順位とAI活用ロードマップを設計します。', output: '経営課題・実行計画' },
     { title: '現場分析', text: '業務の流れ、データ、利用ツールを整理。現場の声から改善する仕事を絞ります。', output: '業務フロー・改善提案' },

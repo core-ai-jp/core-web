@@ -32,10 +32,10 @@ export default function WorksPage({ go }: { go: Go }) {
         en="Works"
         size="compact"
         title={<>言葉より先に、<br />実物を。</>}
-        lead="映像制作・ウェブ制作・受託開発。いずれも当社が実際に手がけ、公開・納品したものだけを載せています。"
+        lead="映像制作・ウェブ制作・受託開発。当社が実際に手がけたサイトと映像を掲載しています。"
         amb={deck[0]?.img}
         facts={[
-          { v: String(WORKS.length + FILM_WORKS.length), l: '件の公開・納品実績' },
+          { v: String(WORKS.length + FILM_WORKS.length), l: '件の制作実績' },
           { v: `${WORKS.length}件`, l: 'Web実績' },
           { v: `${FILM_WORKS.length}件`, l: '映像実績' },
           { v: String(CATS.length), l: '種のカテゴリ' },
@@ -128,7 +128,7 @@ function FilmWorksBand({ go }: { go: Go }) {
 
   return (
     <Band dark wide pad="46px 0 40px">
-      <H2 dark en="Film" sub="商品広告・ブランドムービー・ショートドラマまで。すべて当社が制作し、実際に納品した映像です。">映像制作の実績</H2>
+      <H2 dark en="Film" sub="商品広告・ブランドムービー・ショートドラマまで。すべて当社が制作した映像です。">映像制作の実績</H2>
       <div style={{ display: 'grid', gap: 48 }}>
         {featured.map(w => (
           <article className="st-fw" key={w.id}>

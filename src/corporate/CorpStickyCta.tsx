@@ -20,7 +20,8 @@ export default function CorpStickyCta() {
 
   // 2026-09-03: 診断（/roai-score）の中では出さない。質問の選択肢と結果の CTA を覆うだけで、
   // 「診断を受ける」を診断中の人に勧めることになる。
-  if (tab === 'score') return null;
+  // Security has its own consultation path; generic product cancellation copy does not apply.
+  if (tab === 'score' || tab === 'securityBusiness') return null;
   if (tab === 'robots') return <div className="corp-light corp-sticky-light"><LpStickyCta title="CORE Robots" sub="構想・研究開発準備" cta="実証・協業の相談" href="#robots-contact" accent1="#111827" accent2="#111827" ctaColor="#FFFFFF" /></div>;
 
   // 部品は1つのまま props だけ差し替える（作り直すと出現アニメが巻き戻るため）。
@@ -39,7 +40,7 @@ export default function CorpStickyCta() {
          まだ製品を選んでいない人は診断へ、選び終えた人はその製品へ。 */
       title={tab === 'advisor' ? 'AI顧問・3ヶ月から' : pick ? 'あなたには、これ' : '次にAI投資すべき場所は'}
       /* 決断の直前なので、不安を消す1点だけを置く。 */
-      sub={tab === 'advisor' ? '月額50万円（税別）' : pick ? '税込・いつでも解約できます' : '約2分・無料・連絡先不要'}
+      sub={tab === 'advisor' ? '支援範囲に応じて個別お見積り' : pick ? '税込・いつでも解約できます' : '約2分・無料・連絡先不要'}
       cta={tab === 'advisor' ? '無料で相談する' : pick ? `${pick.name} を見る →` : 'ROAIを無料診断する'}
       href={tab === 'advisor' ? '/corp#advisor-consult' : pick ? pick.url : '/roai-score'}
       onClick={pick ? undefined : () => { rememberSource('sticky'); track('corp_cta_click', 'sticky'); }}

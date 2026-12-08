@@ -56,6 +56,8 @@ import AshitakaPage from './AshitakaPage';
 import EnergyPage from './EnergyPage';
 import RobotsPage from './RobotsPage';
 import robotsData from './robotsContent.json';
+import SecurityPage from './SecurityPage';
+import securityData from './securityContent.json';
 import DivisionPage from './DivisionPage';
 import divisionData from './divisions.json';
 import AiAdvisorTab from './AiAdvisorTab';
@@ -140,15 +142,15 @@ function jumpToHash(e: ReactMouseEvent<HTMLAnchorElement>, href: string) {
 //      SECTION_TAB でどの章がどのタブに載っているかを引き、
 //      必要ならタブを切り替えてからその章へ送る。
 // ============================================================
-export type CoreTabKey = 'home' | 'roai' | 'score' | 'os' | 'services' | 'products' | 'ashitaka' | 'energy' | 'company' | 'contact' | 'advisor' | 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures' | 'robots';
+export type CoreTabKey = 'home' | 'roai' | 'score' | 'os' | 'services' | 'products' | 'ashitaka' | 'energy' | 'company' | 'contact' | 'advisor' | 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures' | 'robots' | 'securityBusiness';
 
 /**
  * 2026-09-03 MASTER PROMPT: Return on AI と CORE ROAI SCORE は中心的な知的資産なので、
  * ハッシュではなく独立したパスを持つ（検索・共有・AI検索のため）。中身は同じ CoreSite のタブ。
  */
 /** 2026-09-06 CORE WEB 2035: ASHITAKA PROJECT と CORE Energy も独立パス（検索・共有のため）。 */
-const TAB_PATH: Partial<Record<CoreTabKey, string>> = { ...Object.fromEntries(divisionData.map(d => [d.id, `/corp/${d.id}`])), robots: '/corp/robots', roai: '/return-on-ai', score: '/roai-score', ashitaka: '/ashitaka', energy: '/energy' };
-const PATH_TAB: Record<string, CoreTabKey> = { ...Object.fromEntries(divisionData.flatMap(d => [[`/corp/${d.id}`, d.id as CoreTabKey], [`/corp-${d.id}`, d.id as CoreTabKey]])), '/corp/robots': 'robots', '/corp-robots': 'robots', '/return-on-ai': 'roai', '/roai-score': 'score', '/ashitaka': 'ashitaka', '/energy': 'energy' };
+const TAB_PATH: Partial<Record<CoreTabKey, string>> = { ...Object.fromEntries(divisionData.map(d => [d.id, `/corp/${d.id}`])), robots: '/corp/robots', securityBusiness: '/corp/security', roai: '/return-on-ai', score: '/roai-score', ashitaka: '/ashitaka', energy: '/energy' };
+const PATH_TAB: Record<string, CoreTabKey> = { ...Object.fromEntries(divisionData.flatMap(d => [[`/corp/${d.id}`, d.id as CoreTabKey], [`/corp-${d.id}`, d.id as CoreTabKey]])), '/corp/security': 'securityBusiness', '/corp-security': 'securityBusiness', '/corp/robots': 'robots', '/corp-robots': 'robots', '/return-on-ai': 'roai', '/roai-score': 'score', '/ashitaka': 'ashitaka', '/energy': 'energy' };
 function tabFromPath(): CoreTabKey | null {
   if (typeof window === 'undefined') return null;
   // `/ashitaka.html` のように入口ファイル名で直接開かれても同じタブへ（vite preview・共有URLの取り違え対策）
@@ -159,6 +161,7 @@ function tabFromPath(): CoreTabKey | null {
 /** タブごとの title / description / canonical（SEO・AI検索向け） */
 const TAB_META: Record<CoreTabKey, { title: string; desc: string; path: string }> = {
   ...Object.fromEntries(divisionData.map(d => [d.id, { title: `CORE ${d.name} | 株式会社CORE`, desc: d.summary, path: `/corp/${d.id}` }])) as Record<'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures', { title: string; desc: string; path: string }>,
+  securityBusiness: { title: securityData.seo.title, desc: securityData.seo.description, path: securityData.seo.path },
   robots: { title: robotsData.seo.title, desc: robotsData.seo.description, path: robotsData.seo.path },
   home: { title: '株式会社CORE | いつの時代も、変わらない核を。— AI Transformation Company', desc: 'いつの時代も、変わらない核を。AI前提で、企業・地域・社会の仕組みを再設計する神戸のAI Transformation Company。AI投資を経営成果（Return on AI）へ。企業から地域へ、地域からエネルギーへ。', path: '/corp' },
   roai: { title: 'Return on AI とは | 株式会社CORE', desc: 'AI投資は目的ではない。AIが何を返したかを、売上・コスト・時間・リスク・新しい価値で測る。CORE ROAI MODEL・ROAIの計算・損失回避・投資余力の逆算・Transformation Loop。', path: '/return-on-ai' },
@@ -169,7 +172,7 @@ const TAB_META: Record<CoreTabKey, { title: string; desc: string; path: string }
   ashitaka: { title: 'ASHITAKA PROJECT × REGIONAL OS — 文化を入口に、街と村のDXへ | 株式会社CORE', desc: '文化で接点をつくる ASHITAKA PROJECT と、自治体・地域事業者の業務をAI前提で再設計する REGIONAL OS。演奏するのは代表取締役本人。自治体・地域事業者へいま提供できることと、構想段階のものを分けて伝えます。', path: '/ashitaka' },
   energy: { title: 'CORE ENERGY — AIの電力需要に、地域の分散資源で応える | 株式会社CORE', desc: 'エネルギー事業者との協業領域。Energy Intelligence、AI最適化（需要予測・需給最適化・DR/VPP・設備保全）、地域プロジェクトの組成、計測。資産を持たず、AI・データ解析・設計・地域との合意形成から始めます。', path: '/energy' },
   company: { title: '会社について | 株式会社CORE', desc: 'いつの時代も、変わらない核を。核とは、人。会社概要・理念・代表。', path: '/corp#company' },
-  advisor: { title: 'AI顧問・FDE — 月額55万円（税込） | 株式会社CORE', desc: 'CORE AI Advisory。AI戦略から現場実装、業務自動化、AIエージェント、継続改善、ROAI測定まで。月額50万円（税別）／税込55万円、原則3か月。初回相談完全無料。', path: '/corp#advisor' },
+  advisor: { title: 'CORE Transformation — 個別お見積り | 株式会社CORE', desc: 'CORE AI Advisory。AI戦略から現場実装、業務自動化、AIエージェント、継続改善、ROAI測定まで。支援範囲と費用は個別お見積り。初回相談完全無料。', path: '/corp#advisor' },
   contact: { title: '無料AI業務診断・ご相談 | 株式会社CORE', desc: '業種と業務を選び、年間工数・時間価値・AI実装適性・30日間の検証順序を約5分で整理。登録不要の無料診断。', path: '/corp#contact' },
 };
 
@@ -195,7 +198,7 @@ const CORE_TABS: { key: CoreTabKey; label: string; short: string; sub: string }[
   { key: 'contact', label: 'ご相談', short: '相談', sub: 'CONTACT' },
 ];
 /** バーに無いタブ（roai / score / os / products）を開いているとき、どの札を点灯させるか。 */
-const TAB_CHIP: Partial<Record<CoreTabKey, CoreTabKey>> = { roai: 'services', score: 'services', os: 'services', products: 'services' };
+const TAB_CHIP: Partial<Record<CoreTabKey, CoreTabKey>> = { roai: 'services', score: 'services', os: 'services', products: 'services', securityBusiness: 'services' };
 /*
  * 2026-09-06 一次導線を 11 → 8 に減らした（[[09_UI_UX_AUDIT]] 問題2）。
  * バーから外したのは 2枚:
@@ -209,6 +212,7 @@ const TAB_CHIP: Partial<Record<CoreTabKey, CoreTabKey>> = { roai: 'services', sc
 
 /** 章 id → その章が載っているタブ。既存の #リンクを生かすための対応表。 */
 const SECTION_TAB: Record<string, CoreTabKey> = {
+  'core-security-top': 'securityBusiness', 'core-security-contact': 'securityBusiness', 'core-security-pricing': 'securityBusiness',
   // 変革 — この会社が何をするのか
   top: 'home', philosophy: 'home', whatwedo: 'home', difference: 'home', assessment: 'home',
   why: 'home', proof: 'home', overview: 'home', cta: 'home', values: 'home',
@@ -539,7 +543,7 @@ export default function CoreSite() {
               onClick={() => track('corp_cta_click', 'header-neri')}
               style={navLink}
               className="lp-nav-link corp-product-link"
-            >NERI</a>
+            >Nexus</a>
             <a href={INTELLIGENCE_LP} style={navLink} className="lp-nav-link corp-product-link" onClick={() => track('corp_cta_click', 'header-intelligence')}>Intelligence</a>
             <a href="/studio" style={navLink} className="lp-nav-link">制作スタジオ</a>
             <a href="#workflow-scan" onClick={e => { track('corp_cta_click', 'header'); handleAnchor(e, '#workflow-scan'); }} style={ctaSmall}>無料業務診断</a>
@@ -630,6 +634,7 @@ export default function CoreSite() {
       {tab === 'ashitaka' && <AshitakaPage onAnchor={handleAnchor} />}
       {tab === 'energy' && <EnergyPage onAnchor={handleAnchor} />}
       {tab === 'robots' && <RobotsPage onAnchor={handleAnchor} />}
+      {tab === 'securityBusiness' && <SecurityPage />}
       {divisionData.some(d => d.id === tab) && <DivisionPage id={tab} />}
       {tab === 'advisor' && <AiAdvisorTab onAnchor={handleAnchor} />}
 
@@ -2043,7 +2048,7 @@ export default function CoreSite() {
           </div>
           <div>
             <p style={footHead}>プロダクト</p>
-            <a href={neriLpUrl('corp-foot')} target="_blank" rel="noopener noreferrer" style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-neri')}>NERI</a>
+            <a href={neriLpUrl('corp-foot')} target="_blank" rel="noopener noreferrer" style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-neri')}>Nexus</a>
             <a href={INTELLIGENCE_LP} style={footLink} className="lp-tap-link" onClick={() => track('corp_cta_click', 'foot-intelligence')}>Intelligence</a>
             <a href="/?lp=1" style={footLink} className="lp-tap-link">PRISM</a>
             <a href="/iris?lp=1" style={footLink} className="lp-tap-link">IRIS</a>
