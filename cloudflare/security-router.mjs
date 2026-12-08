@@ -24,7 +24,7 @@ export function withSecurityPage(previousWorker) {
       const headers = new Headers(asset.headers);
       headers.set('Content-Type', security ? 'text/html; charset=utf-8' : 'application/xml; charset=utf-8');
       headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
-      headers.set('X-CORE-Security-Release', 'security-20261207');
+      headers.set('X-CORE-Security-Release', 'security-20261208');
       return new Response(request.method === 'HEAD' ? null : asset.body, { status: 200, headers });
     },
   };
