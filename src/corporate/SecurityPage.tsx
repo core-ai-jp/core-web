@@ -47,7 +47,7 @@ function ReportSample({ compact = false }: { compact?: boolean }) {
       <div><p className="sec-mini-title">持ち越し（優先順）</p><ol>{data.report.carryOver.map(x => <li key={x}>{x}</li>)}</ol></div>
       <div className="sec-decision"><p className="sec-mini-title">経営者のご判断 1件</p><p>{data.report.decision}</p></div>
     </div>}
-    {compact && <p className="sec-report-decision"><span>経営者のご判断</span>1件 ― 顧客書類フォルダの共有を止めるか</p>}
+    {compact && <p className="sec-report-decision"><span>経営者のご判断</span>1件 ― 顧客書類フォルダの共有を停止するか</p>}
   </div>;
 }
 
@@ -68,9 +68,9 @@ function SelfCheck() {
       </li>)}
     </ol>
     <div className="sec-check-result" aria-live="polite">
-      {!done && <p>{answered} / {data.selfCheck.length} 問に回答済み。答えは自動では送信されません。</p>}
-      {done && gaps.length === 0 && <><p className="sec-check-score">すべて「はい」でした。</p><p>その状態が毎月続いているかを、同じ基準で確かめて記録に残すのがCORE Securityの役割です。</p></>}
-      {done && gaps.length > 0 && <><p className="sec-check-score">確かめたい項目が {gaps.length} つあります。</p><p>初回点検では、この{gaps.length}項目から先に状態を確認し、担当と期限を決めます。</p><p className="sec-note">下のボタンを押すとメールアプリが開き、この項目が本文に入ります。送る前に内容を確認・削除できます。</p>
+      {!done && <p>{answered} / {data.selfCheck.length} 問に回答済みです。回答内容が自動で送信されることはございません。</p>}
+      {done && gaps.length === 0 && <><p className="sec-check-score">すべて「はい」とご回答いただきました。</p><p>この状態が毎月維持されているかを同一の基準で確認し、記録として残すことが、CORE Securityの役割です。</p></>}
+      {done && gaps.length > 0 && <><p className="sec-check-score">確認が必要な項目が {gaps.length} 件ございます。</p><p>初回点検では、これら{gaps.length}項目の状態を優先して確認し、担当者と期限を定めます。</p><p className="sec-note">下のボタンを押すとメールアプリが起動し、該当項目が本文に記載されます。送信前に内容の確認・削除が可能です。</p>
         <a className="sec-button" href={`mailto:${data.contact.email}?subject=${encodeURIComponent(data.contact.emailSubject)}&body=${encodeURIComponent(body)}`}>この結果を添えて相談する<ArrowRight size={18} aria-hidden="true" /></a></>}
     </div>
   </div>;
@@ -102,17 +102,17 @@ export default function SecurityPage() {
 
     <section className="sec-section sec-wrap" aria-labelledby="sec-commit-title">
       <p className="sec-kicker">OUR COMMITMENTS</p>
-      <h2 id="sec-commit-title">任せられるかどうかは、<br className="sec-br" />「しないこと」で決まる。</h2>
-      <p className="sec-lead">次の4点は、契約前に取り交わす合意書に運用条件として明記します。</p>
+      <h2 id="sec-commit-title">委託先の信頼性は、<br className="sec-br" />「行わないこと」の明示から。</h2>
+      <p className="sec-lead">以下の4点は、契約締結前に取り交わす合意書に、運用条件として明記いたします。</p>
       <div className="sec-commit">{data.commitments.map((c, i) => { const Icon = commitIcons[i]; return <article key={c.title}><Icon size={26} aria-hidden="true" /><h3>{c.title}</h3><p>{c.body}</p></article>; })}</div>
     </section>
 
     <section className="sec-tint" aria-labelledby="sec-scope-title"><div className="sec-section sec-wrap">
       <div className="sec-split">
-        <div><p className="sec-kicker">WHAT WE CHECK</p><h2 id="sec-scope-title">点検するのは、<br />毎日変わり続ける3つ。</h2><p className="sec-lead">顧客書類の共有、退職者の権限、振込先、端末の警告。どれも一度設定して終わりにできません。貴社の管理者が見れば確認できることを、COREが毎月、同じ基準で見て、持ち越しを追います。</p></div>
-        <ul className="sec-targets">{data.pricing.targets.map((t, i) => { const Icon = targetIcons[i]; return <li key={t}><Icon size={24} aria-hidden="true" /><span>{t}</span><small>{['端末一覧・最終通信・保護・警告・更新・暗号化', '外部共有・退職者の権限・バックアップと復元', '通知・上限・二人承認・振込先変更の確認手順'][i]}</small></li>; })}</ul>
+        <div><p className="sec-kicker">WHAT WE CHECK</p><h2 id="sec-scope-title">点検対象は、<br />日々変化する3つの領域です。</h2><p className="sec-lead">顧客書類の共有、退職者の権限、振込先、端末の警告は、いずれも一度の設定で完結するものではございません。貴社管理者が確認可能な事項を、当社が毎月同一の基準で点検し、未解決事項を追跡いたします。</p></div>
+        <ul className="sec-targets">{data.pricing.targets.map((t, i) => { const Icon = targetIcons[i]; return <li key={t}><Icon size={24} aria-hidden="true" /><span>{t}</span><small>{['端末一覧・最終通信・保護・警告・更新・暗号化', '外部共有・退職者の権限・バックアップと復元', '通知・上限・二名承認・振込先変更の確認手順'][i]}</small></li>; })}</ul>
       </div>
-      <h3 className="sec-sub">起きてから探すと、その日の業務が止まる。<span>不動産・士業・小売など、顧客情報と送金を扱う会社で起こりうる場面（例示）</span></h3>
+      <h3 className="sec-sub">事後の対応では、業務の停止を招きかねません。<span>不動産・士業・小売業など、顧客情報と送金を扱う企業で想定される事例（例示）</span></h3>
       <div className="sec-scenes">{data.scenes.map((s, i) => <article key={s.title}>
         <span className="sec-index">0{i + 1}</span><h4>{s.title}</h4>
         <dl><dt>兆候</dt><dd>{s.sign}</dd><dt>最初の対処</dt><dd>{s.action}</dd><dt>担当</dt><dd>{s.owner}</dd></dl>
@@ -120,16 +120,16 @@ export default function SecurityPage() {
     </div></section>
 
     <section className="sec-section sec-wrap" id="core-security-report" aria-labelledby="sec-report-title">
-      <div className="sec-section-head"><div><p className="sec-kicker">MONTHLY REPORT</p><h2 id="sec-report-title">毎月1枚で、<br />何が未確認かまで分かる。</h2></div>
-        <p>件数を並べるのではなく、経営者が判断することから順に。状態・根拠・担当・期限・前月との差分を1枚に載せ、終わっていないことは翌月に持ち越して追います。</p></div>
+      <div className="sec-section-head"><div><p className="sec-kicker">MONTHLY REPORT</p><h2 id="sec-report-title">月次報告書1枚で、<br />未確認の事項まで把握できます。</h2></div>
+        <p>件数の羅列ではなく、経営判断が必要な事項から順に記載いたします。状態・根拠・担当者・期限・前月との差分を1枚にまとめ、未完了の事項は翌月以降も継続して追跡いたします。</p></div>
       <ReportSample />
       <dl className="sec-legend">{(Object.keys(data.statuses) as Status[]).map(s => <div key={s}><dt><Pill s={s} /></dt><dd>{data.statuses[s].meaning}</dd></div>)}</dl>
     </section>
 
     <section className="sec-tint" id="core-security-roles" aria-labelledby="sec-roles-title"><div className="sec-section sec-wrap">
       <p className="sec-kicker">RESPONSIBILITY</p>
-      <h2 id="sec-roles-title">操作と実行は、貴社の手の中に。</h2>
-      <p className="sec-lead">誰が見て、誰が止めて、誰に伝えるか。契約前に一枚の表にして合意します。</p>
+      <h2 id="sec-roles-title">操作と実行の権限は、貴社にございます。</h2>
+      <p className="sec-lead">確認者、停止の判断者、連絡先を、契約締結前に一覧表として合意いたします。</p>
       <div className="sec-roles" role="table" aria-label="貴社とCOREの役割分担">
         <div className="sec-roles-row sec-roles-head" role="row"><span role="columnheader">項目</span><span role="columnheader">貴社</span><span role="columnheader">CORE</span></div>
         {data.roles.map(r => <div className="sec-roles-row" role="row" key={r.task}><span role="rowheader">{r.task}</span><span role="cell"><b className="sec-cell-label">貴社：</b>{r.client}</span><span role="cell"><b className="sec-cell-label">CORE：</b>{r.core}</span></div>)}
@@ -138,34 +138,34 @@ export default function SecurityPage() {
 
     <section className="sec-section sec-wrap" id="core-security-data" aria-labelledby="sec-data-title">
       <div className="sec-split">
-        <div><p className="sec-kicker">DATA HANDLING</p><h2 id="sec-data-title">お預かりしないものを、<br />先に決めています。</h2><p className="sec-lead">{data.dataHandling.screen}</p>
+        <div><p className="sec-kicker">DATA HANDLING</p><h2 id="sec-data-title">お預かりしない情報を、<br />あらかじめ定めております。</h2><p className="sec-lead">{data.dataHandling.screen}</p>
           <ul className="sec-never">{data.dataHandling.never.map(x => <li key={x}><EyeOff size={18} aria-hidden="true" />{x}</li>)}</ul></div>
-        <div className="sec-ai"><ShieldCheck size={28} aria-hidden="true" /><h3>AIは下書きまで。確認と提出は人が。</h3><p>{data.dataHandling.ai}</p>
+        <div className="sec-ai"><ShieldCheck size={28} aria-hidden="true" /><h3>AIの利用は下書きまで。確認と提出は担当者が行います。</h3><p>{data.dataHandling.ai}</p>
           <ol className="sec-ai-flow"><li>点検結果<small>承認済み・非機密</small></li><li>AIが整理<small>差分・下書き</small></li><li>COREが照合<small>元情報と突き合わせ</small></li><li>報告書を提出<small>月次1枚</small></li></ol></div>
       </div>
     </section>
 
     <section className="sec-dark" aria-labelledby="sec-incident-title"><div className="sec-section sec-wrap">
       <p className="sec-kicker"><Siren size={18} aria-hidden="true" /> IF SOMETHING HAPPENS</p>
-      <h2 id="sec-incident-title">異常のときは、会議を待たず、<br className="sec-br" />先に決めた順で動く。</h2>
-      <div className="sec-incidents">{data.incidents.map(x => <article key={x.case}><h3>{x.case}</h3><dl><dt>貴社の最初の行動</dt><dd>{x.first}</dd><dt>COREの一次相談</dt><dd>{x.core}</dd><dt>次の連絡先</dt><dd>{x.next}</dd></dl></article>)}</div>
-      <p className="sec-note">COREの一次相談は営業時間内です。受付時間・時間外の連絡先は契約前に合意し、応答時間の保証は設けません。感染の調査・除去、復旧は含みません。</p>
+      <h2 id="sec-incident-title">異常発生時は、会議を待たず、<br className="sec-br" />事前に定めた手順で対応いたします。</h2>
+      <div className="sec-incidents">{data.incidents.map(x => <article key={x.case}><h3>{x.case}</h3><dl><dt>貴社の初動</dt><dd>{x.first}</dd><dt>当社の一次相談</dt><dd>{x.core}</dd><dt>次の連絡先</dt><dd>{x.next}</dd></dl></article>)}</div>
+      <p className="sec-note">当社の一次相談は営業時間内の対応となります。受付時間および時間外の連絡先は契約締結前に合意し、応答時間の保証は設けておりません。感染の調査・駆除および復旧は含まれません。</p>
     </div></section>
 
     <section className="sec-section sec-wrap" id="core-security-flow" aria-labelledby="sec-flow-title">
       <p className="sec-kicker">ONBOARDING</p>
-      <h2 id="sec-flow-title">初回は60〜90分。確かめてから決める。</h2>
+      <h2 id="sec-flow-title">初回点検は60〜90分。確認のうえでご判断いただけます。</h2>
       <ol className="sec-flow">{data.onboarding.map((x, i) => <li key={x.title}><span>STEP {i + 1}・{x.time}</span><h3>{x.title}</h3><p>{x.body}</p></li>)}</ol>
       <div className="sec-accept">
         <div><p className="sec-mini-title">導入完了の条件</p><p>{data.acceptance}</p></div>
-        <div><p className="sec-mini-title">最初の30日で確認できること</p><ul>{data.first30.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul></div>
+        <div><p className="sec-mini-title">開始後30日以内に確認いただける事項</p><ul>{data.first30.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul></div>
       </div>
-      <p className="sec-note">貴社の管理者の承認を得る前に、導入の確定や本番環境の設定変更は行いません。初回点検の時点で、購入や契約は発生しません。</p>
+      <p className="sec-note">貴社管理者のご承認を得る前に、導入の確定や本番環境の設定変更を行うことはございません。初回点検の段階で、購入や契約が発生することはございません。</p>
     </section>
 
     <section className="sec-tint" id="core-security-pricing" aria-labelledby="sec-price-title"><div className="sec-section sec-wrap">
       <p className="sec-kicker">{data.pricing.label}</p>
-      <h2 id="sec-price-title">料金は、1つの基本と台数だけ。</h2>
+      <h2 id="sec-price-title">料金体系は、基本料金と台数のみです。</h2>
       <div className="sec-price-grid">
         <div className="sec-plan">
           <p className="sec-plan-name">基本プラン</p>
@@ -177,25 +177,25 @@ export default function SecurityPage() {
         </div>
         <div className="sec-price-side">
           <div className="sec-table-wrap"><table><caption>台数ごとの月額（税込）</caption><thead><tr><th scope="col">業務PC</th><th scope="col">月額</th></tr></thead><tbody>{data.pricing.examples.map(x => <tr key={x.pcs}><th scope="row">{x.pcs}台</th><td>{money(x.monthly)}円</td></tr>)}</tbody></table></div>
-          <div className="sec-bounds"><div><p className="sec-mini-title">事前にご説明して別見積もり</p><ul>{data.pricing.quoted.map(x => <li key={x}>{x}</li>)}</ul></div><div><p className="sec-mini-title">基本に含まないこと</p><ul>{data.pricing.excluded.map(x => <li key={x}>{x}</li>)}</ul></div></div>
+          <div className="sec-bounds"><div><p className="sec-mini-title">事前にご説明のうえ別途お見積もり</p><ul>{data.pricing.quoted.map(x => <li key={x}>{x}</li>)}</ul></div><div><p className="sec-mini-title">基本料金に含まれないもの</p><ul>{data.pricing.excluded.map(x => <li key={x}>{x}</li>)}</ul></div></div>
         </div>
       </div>
       <p className="sec-note">{data.pricing.note}</p>
-      <h3 className="sec-sub">追加できる点検<span>必要なものだけ、1項目ずつ足せます</span></h3>
+      <h3 className="sec-sub">追加点検<span>必要な項目のみ、1項目単位で追加いただけます</span></h3>
       <div className="sec-addons">{data.pricing.addons.map(a => <article key={a.title}><h4>{a.title}</h4><p>{a.body}</p><p className="sec-addon-price"><span>月額</span><strong>+{money(data.pricing.addonPrice)}</strong><span>円（税込）</span></p></article>)}</div>
       <p className="sec-note">{data.pricing.addonNote}</p>
-      <h3 className="sec-sub">専用サービスとの使い分け</h3>
+      <h3 className="sec-sub">専門サービスとの使い分け</h3>
       <div className="sec-compare">{data.compare.map(c => <div key={c.need} className={c.fit === 'CORE Security' ? 'is-core' : undefined}><p>{c.need}</p><strong>{c.fit}</strong></div>)}</div>
       <SecurityBilling />
     </div></section>
 
     <section className="sec-section sec-wrap" id="core-security-check" aria-labelledby="sec-check-title">
-      <div className="sec-section-head"><div><p className="sec-kicker">SELF CHECK / 1分</p><h2 id="sec-check-title">いまの状態を、<br />6つの問いで。</h2></div><p>「いいえ・わからない」が1つでもあれば、そこが初回点検で最初に見る場所です。結果は自動では送信されません。</p></div>
+      <div className="sec-section-head"><div><p className="sec-kicker">SELF CHECK / 1分</p><h2 id="sec-check-title">現在の管理状況を、<br />6つの設問で確認いただけます。</h2></div><p>「いいえ・わからない」に該当する項目は、初回点検で優先的に確認いたします。回答結果が自動で送信されることはございません。</p></div>
       <SelfCheck />
     </section>
 
     <section className="sec-tint" id="core-security-faq" aria-labelledby="sec-faq-title"><div className="sec-section sec-wrap">
-      <p className="sec-kicker">QUESTIONS</p><h2 id="sec-faq-title">はじめる前に、確かめたいこと。</h2>
+      <p className="sec-kicker">QUESTIONS</p><h2 id="sec-faq-title">ご契約前によくいただくご質問</h2>
       <div className="sec-faq">{data.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
     </div></section>
 
@@ -215,7 +215,7 @@ export default function SecurityPage() {
             <div><dt>所在地</dt><dd>{COMPANY_INFO.addressJa}</dd></div>
             <div><dt>連絡先</dt><dd>{COMPANY_INFO.email}</dd></div>
           </dl>
-          <p className="sec-company-note">点検は確認できた範囲の状態をお伝えするもので、事故や被害が起きないことをお約束するものではありません。</p>
+          <p className="sec-company-note">点検は確認できた範囲の状態をご報告するものであり、事故や被害が発生しないことを保証するものではございません。</p>
         </aside>
       </div>
     </section>
