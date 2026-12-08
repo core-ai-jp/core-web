@@ -7,7 +7,7 @@ import securityData from './securityContent.json';
 import './security.css';
 
 type Anchor = (event: MouseEvent<HTMLAnchorElement>, href: string) => void;
-type ArtKind = 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures';
+type ArtKind = 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures' | 'security';
 
 import { ServiceArt } from './ServiceArt';
 export { ServiceArt };
@@ -22,15 +22,15 @@ const divisions = [
 
 export function VisualPortfolio({ onAnchor, home = false }: { onAnchor: Anchor; home?: boolean }) {
   return <section className="cv-section" id={home ? "divisions" : "services"} aria-labelledby="cv-portfolio">
-    <div className="cv-heading"><div><p className="cv-kicker">CORE / FIVE BUSINESS FIELDS</p><h2 id="cv-portfolio">企業の変革を、<br /><span>ひとつながりに。</span></h2></div><div className="cv-intro"><p>戦略を決める。仕事を動かす。人を育てる。<br />5つの事業で、経営の次の一歩を支えます。</p><a className="cv-text-link" href="/corp#advisor" onClick={e=>onAnchor(e,'/corp#advisor')}>まずは無料でAI経営相談 <ArrowRight size={18}/></a></div></div>
-    <div className="cv-grid">{divisions.map(({kind,name,verb,Icon,text,tags,price,state,detail,services,example},i)=><article className={'cv-card cv-card-'+kind} key={kind}>
+    <div className="cv-heading"><div><p className="cv-kicker">CORE / SIX BUSINESS FIELDS</p><h2 id="cv-portfolio">企業の変革を、<br /><span>ひとつながりに。</span></h2></div><div className="cv-intro"><p>戦略を決める。仕事を動かす。人を育てる。<br />6つの事業で、経営の次の一歩を支えます。</p><a className="cv-text-link" href="/corp#advisor" onClick={e=>onAnchor(e,'/corp#advisor')}>まずは無料でAI経営相談 <ArrowRight size={18}/></a></div></div>
+    <div className="cv-grid cv-grid-six">{[...divisions, {kind: 'security', name: 'Security', verb: '会社の情報と送金を、守る。', Icon: ShieldCheck, text: '業務PC・顧客書類・送金手順を毎月点検し、判断すべきことを月次報告書1枚に整理します。', tags: ['PC点検', '共有権限', '送金手順'], price: `月額${securityData.pricing.base.toLocaleString('ja-JP')}円（PC${securityData.pricing.included}台込み）`, state: securityData.stage, detail: `追加PCは1台につき月額${securityData.pricing.additional.toLocaleString('ja-JP')}円。初回点検を含みます。24時間監視・感染の復旧・損害補償は含みません。`, services: [], example: ''}].map(({kind,name,verb,Icon,text,tags,price,state,detail},i)=><article className={'cv-card cv-card-'+kind} key={kind}>
       <div className="cv-card-top"><span className="cv-number">0{i+1}</span><span className="cv-status">{state}</span></div>
-      {kind === 'studio' ? <div className="cv-studio-visual"><ServiceArt kind="studio"/><p><span>活用イメージ</span>{example}</p></div> : <ServiceArt kind={kind as ArtKind}/>}
-      <div className="cv-card-body"><div className="cv-card-intro"><p className="cv-brand"><Icon size={17} aria-hidden="true"/> CORE {name}</p><h2>{verb}</h2><p className="cv-description">{text}</p></div><div className="cv-card-meta">{kind === 'studio' ? <dl className="cv-studio-services">{services.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl> : <ul className="cv-tags">{tags.map(tag=><li key={tag}>{tag}</li>)}</ul>}<p className="cv-price">{price}</p>
+      <ServiceArt kind={kind as ArtKind}/>
+      <div className="cv-card-body"><div className="cv-card-intro"><p className="cv-brand"><Icon size={17} aria-hidden="true"/> CORE {name}</p><h2>{verb}</h2><p className="cv-description">{text}</p></div><div className="cv-card-meta"><ul className="cv-tags">{tags.map(tag=><li key={tag}>{tag}</li>)}</ul><p className="cv-price">{price}</p>
       <details className="cv-mini-details"><summary>提供内容・条件</summary><p>{detail}</p></details>
-      <a className="cv-card-link" href={`/corp/${kind}`} onClick={e=>onAnchor(e,`/corp/${kind}`)}>{kind === 'studio' ? '制作内容・実績・料金を見る' : '部門のサービスを見る'}<ArrowRight size={18} aria-hidden="true"/></a></div></div>
+      <a className="cv-card-link" href={`/corp/${kind}`} onClick={e=>onAnchor(e,`/corp/${kind}`)}>{kind === 'security' ? '点検内容・料金・お申し込み' : kind === 'studio' ? '制作内容・実績・料金を見る' : '部門のサービスを見る'}<ArrowRight size={18} aria-hidden="true"/></a></div></div>
     </article>)}</div>
-    <aside className="sec-entry"><div><p>CORE Security / {securityData.stage}</p><h3>顧客情報と送金を、担当者任せにしない。</h3><p>業務PC・顧客書類・送金の手順を毎月点検し、判断すべきことを報告書1枚に。月額33,000円（税込）から。</p></div><a href={securityData.seo.path} onClick={e=>onAnchor(e,securityData.seo.path)}>内容・料金を見る<ArrowRight size={20} aria-hidden="true"/></a></aside>
+
   </section>;
 }
 

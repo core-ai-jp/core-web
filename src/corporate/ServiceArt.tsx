@@ -2,12 +2,13 @@ import { useId } from 'react';
 import type { ReactNode } from 'react';
 import './serviceArt.css';
 
-type ArtKind = 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures';
+type ArtKind = 'advisory' | 'intelligence' | 'academy' | 'studio' | 'ventures' | 'security';
 const descriptions: Record<ArtKind, [string, string]> = {
   advisory: ['経営の判断を、現場の実装へ', '経営課題から優先順位を決め、FDEが現場に実装し、運用の検証を次の判断へ返す支援の流れ。'],
   intelligence: ['情報と仕事をつなぐ、企業AI OS', '社内の情報を共通の業務基盤に整理し、NEXUS、RESONANCE、PRISMなどを業務に合わせて組み合わせる概念図。連携の提供状況は製品別です。'],
   academy: ['学ぶ、試す、使い続ける', 'AI研修で学び、自分たちの業務で実践し、社内で活用を続けるための教育の流れ。'],
   studio: ['ひとつの物語を、映像とWebへ', '企業や人の物語を企画の核にして、映像、CM、Webに展開する制作工程の概念図。'],
+  security: ['点検し、記録し、改善を続ける', '業務PC・顧客書類・送金手順を毎月点検し、未解決事項を月次報告書で追跡する流れ。'],
   ventures: ['強みを持ち寄り、事業を検証する', 'パートナーの事業知見とCOREの設計・実装を組み合わせ、共同事業を検証する。事業承継とAIロールアップは構想段階。'],
 };
 
@@ -76,6 +77,15 @@ export function ServiceArt({ kind, className = '' }: { kind: ArtKind; className?
       <path className="sa-output" d="M123 243v10m117-10v10m117-10v10" />
     </>}
 
+    {kind === 'security' && <>
+      <Label x={240} y={48} small>業務PC・顧客書類・送金手順</Label>
+      <path className="sa-slab" d="M66 91h348v100H66Z" />
+      <path className="sa-core" d="M240 80l53 20v46c0 35-53 60-53 60s-53-25-53-60v-46Z" />
+      <path d="m218 141 15 15 29-34" stroke="white" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <path className="sa-wire" d="M108 213h264" markerEnd={`url(#${id}-arrow)`} />
+      <Label x={116} y={246}>点検</Label><Label x={240} y={246}>記録</Label><Label x={364} y={246}>追跡</Label>
+      <Label x={240} y={276} small>毎月、未解決事項を確認</Label>
+    </>}
     {kind === 'ventures' && <>
       <Label x={112} y={62} small>パートナー</Label><Label x={368} y={62} small accent>CORE</Label>
       <path className="sa-slab" d="m54 104 58-25 58 25v63l-58 25-58-25Z" />

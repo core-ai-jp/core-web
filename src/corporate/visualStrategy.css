@@ -153,3 +153,15 @@
 }
 
 @media(max-width:600px){.cv-studio-visual .service-art{width:100%;max-width:100%;margin:0;padding:0;max-height:none}}
+
+/* Six peer services share the existing card hierarchy and responsive grid. */
+.cv-grid-six .cv-card-studio{grid-column:auto;display:flex;background:#fff}
+.cv-grid-six .cv-card-studio .cv-art{max-height:210px}
+.cv-grid-six .cv-card-studio .cv-card-body{display:flex;padding:4px 24px 20px}
+.cv-grid-six .cv-card-studio .cv-card-intro,.cv-grid-six .cv-card-studio .cv-card-meta{display:contents}
+.cv-grid-six .cv-card-studio h2{font-size:22px}
+.cv-grid-six .cv-card-studio .cv-description{margin-bottom:16px}
+.cv-grid-six .cv-card-studio .cv-price{margin:auto 0 7px}
+.cv-grid-six .cv-card-studio .cv-card-link{margin-top:13px}
+@media(max-width:900px){.cv-grid-six .cv-card-ventures{grid-column:auto;display:flex;background:#fff}}
+@media(max-width:600px){.cv-grid-six .cv-card-studio,.cv-grid-six .cv-card-ventures{display:grid;grid-template-columns:104px minmax(0,1fr)}.cv-grid-six .cv-card-studio .cv-card-body{padding:14px 16px 16px 8px}.cv-grid-six .cv-card-studio h2{font-size:19px}}

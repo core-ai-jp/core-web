@@ -89,7 +89,7 @@ export default function SecurityPage() {
           <a className="sec-button" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
           <a className="sec-button-ghost" href="#core-security-report">月次報告の見本を見る</a>
         </div>
-        <p className="sec-hero-price"><strong>基本月額{money(data.pricing.base)}円</strong><span>＋ PC1台につき{money(data.pricing.additional)}円／月</span><span>（税込・最低1台／初回点検を含む）</span></p>
+        <p className="sec-hero-price"><strong>基本月額{money(data.pricing.base)}円</strong><span> ／ 追加PC1台につき{money(data.pricing.additional)}円／月</span><span>（PC1台込み／初回点検を含む）</span></p>
         <ul className="sec-promises">{data.hero.promises.map(p => <li key={p}><Check size={18} aria-hidden="true" />{p}</li>)}</ul>
       </div>
       <figure className="sec-hero-visual" aria-label="毎月お渡しする報告書の見本（架空データ）">
@@ -170,21 +170,21 @@ export default function SecurityPage() {
       <div className="sec-price-grid">
         <div className="sec-plan">
           <p className="sec-plan-name">基本プラン</p>
-          <p className="sec-price"><span>月額</span><strong>{money(data.pricing.base)}</strong><span>円（税込）</span></p>
-          <p><strong>PC1台の場合：月額{money(securityMonthlyTotal(1))}円（税込）</strong></p>
-          <p className="sec-plan-sub">PC料金は1台目から月額{money(data.pricing.additional)}円（税込・最低1台）を加算します。ホームページなど追加の点検は1項目ごとに月額{money(data.pricing.addonPrice)}円（税込）。初回点検を含みます。</p>
+          <p className="sec-price"><span>月額</span><strong>{money(data.pricing.base)}</strong><span>円（お支払総額）</span></p>
+          <p><strong>PC1台の場合：月額{money(securityMonthlyTotal(1))}円（お支払総額）</strong></p>
+          <p className="sec-plan-sub">基本料金にはPC1台分を含みます。2台目以降は1台ごとに月額{money(data.pricing.additional)}円を加算します。ホームページなど追加の点検は1項目ごとに月額{money(data.pricing.addonPrice)}円（お支払総額）。初回点検を含みます。</p>
           <p className="sec-mini-title">対象</p><ul className="sec-checks">{data.pricing.targets.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <p className="sec-mini-title">含まれるもの</p><ul className="sec-checks">{data.pricing.includes.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul>
           <a className="sec-button sec-button-block" href="#core-security-contact">{data.contact.cta}<ArrowRight size={20} aria-hidden="true" /></a>
         </div>
         <div className="sec-price-side">
-          <div className="sec-table-wrap"><table><caption>台数ごとの月額（税込）</caption><thead><tr><th scope="col">業務PC</th><th scope="col">月額</th></tr></thead><tbody>{data.pricing.examples.map(x => <tr key={x.pcs}><th scope="row">{x.pcs}台</th><td>{money(x.monthly)}円</td></tr>)}</tbody></table></div>
+          <div className="sec-table-wrap"><table><caption>台数ごとの月額（お支払総額）</caption><thead><tr><th scope="col">業務PC</th><th scope="col">月額</th></tr></thead><tbody>{data.pricing.examples.map(x => <tr key={x.pcs}><th scope="row">{x.pcs}台</th><td>{money(x.monthly)}円</td></tr>)}</tbody></table></div>
           <div className="sec-bounds"><div><p className="sec-mini-title">事前にご説明のうえ別途お見積もり</p><ul>{data.pricing.quoted.map(x => <li key={x}>{x}</li>)}</ul></div><div><p className="sec-mini-title">基本料金に含まれないもの</p><ul>{data.pricing.excluded.map(x => <li key={x}>{x}</li>)}</ul></div></div>
         </div>
       </div>
       <p className="sec-note">{data.pricing.note}</p>
       <h3 className="sec-sub">追加点検<span>必要な項目のみ、1項目単位で追加いただけます</span></h3>
-      <div className="sec-addons">{data.pricing.addons.map(a => <article key={a.title}><h4>{a.title}</h4><p>{a.body}</p><p className="sec-addon-price"><span>月額</span><strong>+{money(data.pricing.addonPrice)}</strong><span>円（税込）</span></p></article>)}</div>
+      <div className="sec-addons">{data.pricing.addons.map(a => <article key={a.title}><h4>{a.title}</h4><p>{a.body}</p><p className="sec-addon-price"><span>月額</span><strong>+{money(data.pricing.addonPrice)}</strong><span>円（お支払総額）</span></p></article>)}</div>
       <p className="sec-note">{data.pricing.addonNote}</p>
       <h3 className="sec-sub">専門サービスとの使い分け</h3>
       <div className="sec-compare">{data.compare.map(c => <div key={c.need} className={c.fit === 'CORE Security' ? 'is-core' : undefined}><p>{c.need}</p><strong>{c.fit}</strong></div>)}</div>

@@ -3,7 +3,7 @@ import data from '../securityContent.json';
 import { securityMonthlyTotal, stripePublicLink, securityBillingLinks } from '../securityBillingConfig';
 
 describe('CORE Security monthly billing', () => {
-  it.each([[1, 36300], [3, 42900], [5, 49500], [10, 66000], [20, 99000]])('%i PCs costs %i JPY including tax', (pcs, total) => {
+  it.each([[1, 33000], [2, 36300], [3, 39600], [5, 46200], [10, 62700], [20, 95700]])('%i PCs costs %i JPY total', (pcs, total) => {
     expect(securityMonthlyTotal(pcs)).toBe(total);
     expect(data.pricing.examples.find(x => x.pcs === pcs)?.monthly).toBe(total);
   });
@@ -19,7 +19,7 @@ describe('CORE Security monthly billing', () => {
   it.each(['', 'javascript:alert(1)', 'https://buy.stripe.com.evil.test/abc123', 'https://evil.test/abc123', 'https://buy.stripe.com@evil.test/abc123', 'https://buy.stripe.com/abc?key=secret', 'https://buy.stripe.com/abc#secret', 'https://user:pass@buy.stripe.com/abc123', 'http://buy.stripe.com/abc123'])('rejects an unsafe payment link', raw => {
     expect(stripePublicLink(raw, 'payment')).toBeNull();
   });
-  it('keeps live checkout disabled until a verified live link is saved', () => {
-    expect(securityBillingLinks().payment).toBeNull();
+  it('uses the verified live checkout', () => {
+    expect(securityBillingLinks().payment).toBe('https://buy.stripe.com/dRm5kDgDr5z16EF9iS2B200');
   });
 });
