@@ -251,7 +251,7 @@ export default function ContactPage() {
     <PageHero
       en="Contact"
       title={<>6つの質問で、<br />概算をその場で。</>}
-      lead="制作したいもの・規模・機能・納期・予算をお選びいただくと、最適なプランと概算の金額をその場でご確認いただけます。正式なお見積りはヒアリングのうえで確定し、ご契約後の追加費用はありません。"
+      lead="制作したいもの・規模・機能・納期・予算をお選びいただくと、最適なプランと概算の金額をその場でご確認いただけます。正式なお見積りはヒアリングのうえで確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。"
       facts={FACTS}
       note={CONTACT.lineNote}
     />
@@ -273,7 +273,7 @@ export default function ContactPage() {
         <Band wide pad="clamp(44px, 5vw, 72px) 0">
           <div className="sp-contact">
             <div>
-              <H2 en="Estimate" sub="ご回答をもとに算出した概算です。正式なお見積りはヒアリングの上で確定し、ご契約後の追加費用は発生しません。">概算お見積り</H2>
+              <H2 en="Estimate" sub="ご回答をもとに算出した概算です。正式なお見積りはヒアリングの上で確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。">概算お見積り</H2>
               <div className="sp-quote-doc">
                 <div className="sp-quote-head">
                   <div>

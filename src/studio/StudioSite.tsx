@@ -15,6 +15,8 @@ import { CONTACT } from './plans';
 // 映像の制作実績。film.ts ではなく works.ts が正本 (実績タブと映像タブの両方が使うため)。
 import { FILM_WORKS } from './works';
 import { FILM_PLANS } from './film';
+import { RevisionPolicy } from './RevisionPolicySection';
+import { REVISION_POLICY } from './revisionPolicy';
 import { C, D, SERIF, SANS } from './theme';
 import { Reveal, Band, H2, Note, IconArrow, LineCta } from './ui';
 import { Faq } from './PageHero';
@@ -105,7 +107,7 @@ const SEO: { default: Seo; film: Seo } & Partial<Record<TabId, Seo>> = {
     description: 'AI映像制作と、撮影を伴う実写PV制作。実写PVは1作品50万・70万・100万円（税別／税込55万・77万・110万円）の制作予算。企画・撮影・ヘアメイク・条件付きドローン空撮・編集をまとめてご相談いただけます。ロケ地使用料などの実費は別途。継続制作にも対応。',
   },
   // 下層5ページ (2026-09-04)。静的な html は無い (SPA が返る) ので、ここが唯一の title / description。
-  plans: { ogImage: OG_STUDIO, title: 'ウェブサイト制作 — CORE Studio', description: `1ページのLPから、予約・決済を備えた企業サイトまで。${PRODUCTION_PLANS[0].name} ${PRODUCTION_PLANS[0].price}から。ご契約時に金額を確定し、以後の追加費用はいただきません。原稿と写真がなくても始められます。` },
+  plans: { ogImage: OG_STUDIO, title: 'ウェブサイト制作 — CORE Studio', description: `1ページのLPから、予約・決済を備えた企業サイトまで。${PRODUCTION_PLANS[0].name} ${PRODUCTION_PLANS[0].price}から。ご契約時に金額を確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。原稿と写真がなくても始められます。` },
   dev: { ogImage: OG_STUDIO, title: 'システム受託開発 — CORE Studio', description: DEV_LEAD },
   care: { ogImage: OG_STUDIO, title: 'サイト運用・保守 — CORE Studio', description: '公開後の稼働監視・更新代行・セキュリティ更新から、月次レポートと改善提案まで。他社で制作されたサイトのみのご依頼も承ります。' },
   about: { ogImage: OG_STUDIO, title: '会社案内 — CORE Studio', description: '株式会社CORE。神戸を拠点に、映像制作・ウェブ制作・システム受託開発と、AIプロダクトの自社開発・運営を行っています。' },
@@ -816,7 +818,7 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
           {/* 「いくら・いつ・何回直せるか」を映像の隣で読めるようにする。数字は film.ts の TRIAL からだけ取る (直打ち禁止) */}
           {FILM_PLANS[0] && (
             <p style={{ margin: 0, fontSize: 13, lineHeight: 1.9, color: D.body }}>
-              初めての1本は <b style={{ color: D.ink }}>{FILM_PLANS[0].price}</b>（{FILM_PLANS[0].unit}）・初稿まで <b style={{ color: D.ink }}>{FILM_PLANS[0].delivery}</b>・修正 <b style={{ color: D.ink }}>{FILM_PLANS[0].spec.find(x => x.label === '修正')?.value ?? '2回'}</b>
+              初めての1本は <b style={{ color: D.ink }}>{FILM_PLANS[0].price}</b>（{FILM_PLANS[0].unit}）・初稿まで <b style={{ color: D.ink }}>{FILM_PLANS[0].delivery}</b>・修正 <b style={{ color: D.ink }}>{REVISION_POLICY.freeLabel}</b>
             </p>
           )}
         </div>
@@ -870,7 +872,7 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
             映像から、サイト、システム、<br />そのあとの運用まで。
           </h2>
           <p style={{ fontSize: 14.5, lineHeight: 2.05, color: D.body, margin: '18px 0 26px', maxWidth: 580 }}>
-            4つの領域を、ひとつの体制で担当します。金額はご契約時に確定し、以後の追加費用はいただきません。
+            4つの領域を、ひとつの体制で担当します。金額はご契約時に確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。
           </p>
           {/* button の中身は span だけで組む (p / div は button の内容モデルに入らない) */}
           <div className="st-svc">
@@ -919,8 +921,10 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
       </Band>
 
       {/* 制作の流れ */}
+      <RevisionPolicy />
+
       <Band wide pad="clamp(52px, 6vw, 84px) 0">
-        <H2 en="Process" sub="お見積り時に金額を確定し、以後の追加費用はいただきません。各工程の進捗は随時ご報告します。">制作の流れ</H2>
+        <H2 en="Process" sub="お見積り時に金額を確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。各工程の進捗は随時ご報告します。">制作の流れ</H2>
         <ol className="st-process">
           {PROCESS.map(p => (
             <li key={p.no} className="st-step">
