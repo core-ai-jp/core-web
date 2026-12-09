@@ -1,0 +1,27 @@
+.st-revision { color: #374151; }
+.st-revision-lead { max-width: 760px; font-size: 17px; line-height: 1.95; margin: 20px 0 32px; }
+.st-revision-free { font-size: 17px; line-height: 1.8; color: #8a6a2d; margin: 0 0 24px; }
+.st-revision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.st-revision-tier { min-width: 0; border-top: 1px solid #A8823C; padding: 24px 0 16px; }
+.st-revision-en { font: 500 12px/1.7 "Inter", sans-serif; letter-spacing: .13em; color: #8a6a2d; margin: 0 0 10px; }
+.st-revision-tier h3 { font-size: 20px; font-weight: 500; color: #111827; margin: 0; }
+.st-revision-amount { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; white-space: nowrap; font: 500 clamp(32px, 3.8vw, 44px)/1.4 "Inter", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.035em; color: #111827; margin: 18px 0 14px; }
+.st-revision-amount span { font: 400 14px/1.7 "Noto Sans JP", sans-serif; letter-spacing: 0; color: #374151; }
+.st-revision-scope { white-space: pre-line; font-size: 17px; line-height: 1.85; margin: 0; }
+.st-revision-remake { border-top: 1px solid #E5E7EB; padding-top: 26px; margin-top: 18px; }
+.st-revision-remake h3 { font-size: 17px; line-height: 1.8; font-weight: 600; color: #111827; margin: 0 0 8px; }
+.st-revision-remake p, .st-revision-note { font-size: 17px; line-height: 1.95; margin: 4px 0; }
+.st-revision-note { margin-top: 18px; }
+.st-revision-details { border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; margin-top: 26px; }
+.st-revision-details summary { font-size: 17px; line-height: 1.8; padding: 18px 2px; cursor: pointer; color: #111827; }
+.st-revision-details summary:focus-visible { outline: 2px solid #8a6a2d; outline-offset: 4px; }
+.st-revision-details dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 36px; margin: 10px 0 28px; }
+.st-revision-details dt { font-size: 17px; line-height: 1.8; font-weight: 600; color: #111827; margin-bottom: 6px; }
+.st-revision-details dd { font-size: 17px; line-height: 1.95; margin: 0; }
+#revision-policy { scroll-margin-top: 150px; }
+@media (max-width: 699px) {
+  .st-revision-grid { grid-template-columns: 1fr; gap: 16px; }
+  .st-revision-tier { padding-top: 20px; }
+  .st-revision-amount { font-size: 40px; margin: 12px 0; }
+  .st-revision-details dl { grid-template-columns: 1fr; gap: 24px; }
+}

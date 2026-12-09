@@ -105,7 +105,7 @@ export function estimate(answers: EstimateAnswers): EstimateResult {
   } else if (answers.timeline === 'asap') {
     note = '特急対応 (+20%) を含む概算です。要件を絞ることで、通常価格での短納期に対応できる場合があります。';
   } else {
-    note = 'ヒアリングの上、この範囲内で正式なお見積りを確定します。ご契約後の追加費用は発生しません。';
+    note = 'ヒアリングの上、この範囲内で正式なお見積りを確定します。当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。';
   }
 
   return { plan, planId, kind: isDev ? 'dev' : 'production', minPrice: min, maxPrice: max, note };

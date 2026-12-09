@@ -13,7 +13,7 @@ import {
   PLAN_LADDER, PRICE_NOTE, PRICE_WHY, VALUE,  yen,
   CAMPAIGN, isCampaignLive, offPercent,
   PRICING_MODES, PRICING_LEAD, planMatrix, type PricingMode, type FilmPlan,
-  FILM_PROCESS, PROCESS_STATEMENT, START_STEPS, REVISION, TERMS, AI_TERMS,
+  FILM_PROCESS, PROCESS_STATEMENT, START_STEPS, TERMS, AI_TERMS,
   FILM_FAQ, FILM_CTA, FILM_GIFT, INQUIRY_FIELDS,
 } from './film';
 // ---- 計測 ----
@@ -22,6 +22,7 @@ import {
 // /api/track/studio へビーコンを飛ばす (外部サービスは追加しない)。
 import { track } from './track';
 import { RealFilmPlans } from './RealFilmPlans';
+import { RevisionPolicy } from './RevisionPolicySection';
 // 実績データの正本は works.ts (実績タブと映像タブの両方が使う)
 import { FILM_WORKS, FEATURED_FILM_WORKS, OTHER_FILM_WORKS } from './works';
 
@@ -966,6 +967,8 @@ function Disclosure({ title, note, children, defaultOpen = false }: {
 
 function Terms() {
   return (
+    <>
+    <RevisionPolicy />
     <Band pad="56px 0" id="film-terms">
       <Reveal>
         <H2 en="Terms & Conditions" sub="修正の範囲、権利の帰属、支払条件、AI制作特有の論点まで、発注前にご確認いただく事項をすべて公開しています。稟議に必要な項目は、この3つに揃えています。">
@@ -974,9 +977,6 @@ function Terms() {
       </Reveal>
 
       <div style={{ display: 'grid', gap: 12 }}>
-        <Disclosure title={REVISION.title} note={REVISION.lead}>
-          <TermsRevision />
-        </Disclosure>
         <Disclosure title={TERMS.title} note={TERMS.lead}>
           <TermRows rows={TERMS.rows} />
         </Disclosure>
@@ -985,88 +985,10 @@ function Terms() {
         </Disclosure>
       </div>
     </Band>
-  );
-}
-
-function TermsRevision() {
-  return (
-    <>
-      <Reveal>
-        <div className="st-card st-card-featured" style={{ background: '#FFFFFF' }}>
-          <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, marginBottom: 7 }}>{REVISION.unit.title}</div>
-          <p style={{ fontSize: 13, lineHeight: 1.95, color: C.body, margin: 0 }}>{REVISION.unit.body}</p>
-        </div>
-      </Reveal>
-
-      {/* プラン別の回数 */}
-      <Reveal>
-        <div style={{ marginTop: 16, border: `1px solid ${C.line}`, borderRadius: 12, overflow: 'hidden', background: '#FFFFFF' }}>
-          {REVISION.rules.map((r, i) => (
-            <div key={r.plan} style={{ display: 'flex', gap: 12, alignItems: 'baseline', flexWrap: 'wrap', padding: '13px 16px', borderTop: i === 0 ? 'none' : `1px solid ${C.line}` }}>
-              <div style={{ fontSize: 12.5, fontWeight: 700, color: C.ink, letterSpacing: '0.06em', minWidth: 96 }}>{r.plan}</div>
-              <div style={{ fontSize: 14, fontWeight: 700, color: C.goldText, minWidth: 54 }}>{r.count}</div>
-              <p style={{ fontSize: 12.5, lineHeight: 1.8, color: C.body, margin: 0, flex: '1 1 200px' }}>{r.note}</p>
-            </div>
-          ))}
-        </div>
-      </Reveal>
-
-      {/* 範囲 / 対象外 */}
-      <div className="fm-terms-grid" style={{ marginTop: 16 }}>
-        <Reveal>
-          <div style={{ height: '100%', boxSizing: 'border-box', border: `1px solid ${C.line}`, borderRadius: 12, background: '#FFFFFF', padding: '18px 17px' }}>
-            <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, marginBottom: 11 }}>{REVISION.included.title}</div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
-              {REVISION.included.items.map(x => (
-                <li key={x} style={{ display: 'flex', gap: 8, fontSize: 12.5, lineHeight: 1.75, color: C.body }}><IconCheck />{x}</li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-        <Reveal delay={60}>
-          <div style={{ height: '100%', boxSizing: 'border-box', border: `1px solid ${C.line}`, borderRadius: 12, background: '#FFFFFF', padding: '18px 17px' }}>
-            <div style={{ fontSize: 13.5, fontWeight: 700, color: C.ink, marginBottom: 11 }}>{REVISION.excluded.title}</div>
-            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 6 }}>
-              {REVISION.excluded.items.map(x => (
-                <li key={x} style={{ display: 'flex', gap: 8, fontSize: 12.5, lineHeight: 1.75, color: C.body }}>
-                  <span aria-hidden style={{ color: C.mute, flexShrink: 0, marginTop: 2 }}>—</span>{x}
-                </li>
-              ))}
-            </ul>
-            <p style={{ fontSize: 12, lineHeight: 1.85, color: C.mute, margin: '11px 0 0' }}>{REVISION.excluded.note}</p>
-          </div>
-        </Reveal>
-      </div>
-
-      {/* 速さ・期限・お願い */}
-      <div className="fm-terms-grid" style={{ marginTop: 12 }}>
-        {[REVISION.speed, REVISION.window, REVISION.ask].map((b, i) => (
-          <Reveal key={b.title} delay={i * 50}>
-            <div style={{ height: '100%', boxSizing: 'border-box', background: C.bg, borderLeft: `3px solid ${C.gold}`, borderRadius: 4, padding: '14px 15px' }}>
-              <div style={{ fontSize: 13, fontWeight: 700, color: C.ink, marginBottom: 5 }}>{b.title}</div>
-              <p style={{ fontSize: 12.5, lineHeight: 1.9, color: C.body, margin: 0 }}>{b.body}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
     </>
   );
 }
 
-// ============================================================
-// 選び方 — 旧「あなたにはこれ」+「迷った人向け分岐」+「こんな方の映像を」の統合。
-// 3章とも問いは1つ (自分に合うか / どれを選ぶか) だったので、1章にまとめて縦の長さを詰める。
-// ============================================================
-// ============================================================
-// 主力商品 — AI SHORT DRAMA
-// ============================================================
-// ============================================================
-// 制作工程
-// ============================================================
-// ============================================================
-// Stripe決済ボタン (未設定/失敗時はLINE相談へ自動フォールバック)
-// ============================================================
 function FilmCheckoutButton({ plan, mode, label }: { plan: string; mode: 'payment' | 'subscription'; label: string }) {
   const [busy, setBusy] = useState(false);
 
