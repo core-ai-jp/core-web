@@ -40,14 +40,8 @@ export function syncStudioRevisionDocuments() {
   }
   const homePath = new URL('studio.html', root);
   let home = readFileSync(homePath, 'utf8');
-  const block = `<!-- STUDIO_REVISION_START -->${revisionHtml}<!-- STUDIO_REVISION_END -->`;
-  if (home.includes('<!-- STUDIO_REVISION_START -->')) {
-    home = home.replace(/<!-- STUDIO_REVISION_START -->[\s\S]*?<!-- STUDIO_REVISION_END -->/, block);
-  } else {
-    const legacy = /<p>修正は2回まで無料。3回目以降は1回 ¥5,500 です。<\/p>/;
-    if (!legacy.test(home)) throw new Error('Studio home revision insertion point is missing');
-    home = home.replace(legacy, block);
-  }
+  // Detailed film revision guidance belongs only on /studio/film.
+  home = home.replace(/<!-- STUDIO_REVISION_START -->[\s\S]*?<!-- STUDIO_REVISION_END -->/g, '').replace(/^[ \t]+$/gm, '');
   home = home.replace(/発生しません。お見積り時点で金額を確定し、以後の追加費用はいただきません。/g, estimateNote)
     .replace(/お見積り時点で金額を確定し、以後の追加費用はいただきません。/g, estimateNote)
     .replace(/この時点で金額を確定します。以後の追加費用はありません。/g, estimateNote);
@@ -58,7 +52,6 @@ export function syncStudioRevisionDocuments() {
       if (value['@type'] === 'FAQPage') {
         const questions = new Set(revisionFaq.map(([q]) => q));
         value.mainEntity = value.mainEntity.filter(item => !questions.has(item.name));
-        value.mainEntity.push(...revisionFaq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })));
       }
       Object.values(value).forEach(visit);
     };

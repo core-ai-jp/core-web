@@ -15,8 +15,6 @@ import { CONTACT } from './plans';
 // 映像の制作実績。film.ts ではなく works.ts が正本 (実績タブと映像タブの両方が使うため)。
 import { FILM_WORKS } from './works';
 import { FILM_PLANS } from './film';
-import { RevisionPolicy } from './RevisionPolicySection';
-import { REVISION_POLICY } from './revisionPolicy';
 import { C, D, SERIF, SANS } from './theme';
 import { Reveal, Band, H2, Note, IconArrow, LineCta } from './ui';
 import { Faq } from './PageHero';
@@ -815,10 +813,10 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
         </div>
         <div style={{ marginTop: 22, display: 'flex', gap: '12px 22px', flexWrap: 'wrap', alignItems: 'center' }}>
           <button className="st-btn st-btn-dark" onClick={() => go('film')}>映像制作の料金と実績を見る <IconArrow color={D.gold} /></button>
-          {/* 「いくら・いつ・何回直せるか」を映像の隣で読めるようにする。数字は film.ts の TRIAL からだけ取る (直打ち禁止) */}
+          {/* 価格と納期は映像の隣に置き、詳しい制作条件は映像制作ページに集約する。 */}
           {FILM_PLANS[0] && (
             <p style={{ margin: 0, fontSize: 13, lineHeight: 1.9, color: D.body }}>
-              初めての1本は <b style={{ color: D.ink }}>{FILM_PLANS[0].price}</b>（{FILM_PLANS[0].unit}）・初稿まで <b style={{ color: D.ink }}>{FILM_PLANS[0].delivery}</b>・修正 <b style={{ color: D.ink }}>{REVISION_POLICY.freeLabel}</b>
+              初めての1本は <b style={{ color: D.ink }}>{FILM_PLANS[0].price}</b>（{FILM_PLANS[0].unit}）・初稿まで <b style={{ color: D.ink }}>{FILM_PLANS[0].delivery}</b>
             </p>
           )}
         </div>
@@ -921,8 +919,6 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
       </Band>
 
       {/* 制作の流れ */}
-      <RevisionPolicy />
-
       <Band wide pad="clamp(52px, 6vw, 84px) 0">
         <H2 en="Process" sub="お見積り時に金額を確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。各工程の進捗は随時ご報告します。">制作の流れ</H2>
         <ol className="st-process">

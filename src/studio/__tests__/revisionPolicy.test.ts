@@ -24,7 +24,7 @@ describe('Studio revision policy across customer-facing surfaces', () => {
   });
 
   it('publishes every clause and every tier in generated HTML and pricing documents', () => {
-    for (const name of ['studio.html', 'studio-film.html', 'public/pricing-studio.md', 'public/llms-studio.txt']) {
+    for (const name of ['studio-film.html', 'public/pricing-studio.md', 'public/llms-studio.txt']) {
       const text = read(name);
       for (const clause of REVISION_POLICY.clauses) expect(text, `${name}: ${clause.id}`).toContain(clause.body);
       for (const tier of REVISION_POLICY.tiers) expect(text, `${name}: ${tier.id}`).toContain(tier.gross.toLocaleString('ja-JP'));
@@ -35,10 +35,17 @@ describe('Studio revision policy across customer-facing surfaces', () => {
 
   it('keeps rendered and structured FAQ answers aligned with the policy', () => {
     for (const faq of REVISION_FAQ) {
-      expect(STUDIO_FAQ).toContainEqual(faq);
+      expect(STUDIO_FAQ).not.toContainEqual(faq);
       const html = read('studio-film.html');
       const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
       expect(blocks.some(block => block[1].includes(JSON.stringify(faq.a)))).toBe(true);
     }
+  });
+
+  it('keeps the revision section and revision FAQ out of the home page', () => {
+    const home = read('studio.html');
+    expect(home).not.toContain('id="revision-policy"');
+    expect(home).not.toContain('MINOR REVISION');
+    for (const faq of REVISION_FAQ) expect(home).not.toContain(faq.q);
   });
 });
