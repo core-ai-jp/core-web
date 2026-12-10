@@ -316,3 +316,22 @@
 .sec-addon-price strong{font-family:Inter,sans-serif;font-size:26px;color:var(--sec-blue)}
 .sec-addon-price span{font-size:13.5px;color:var(--sec-ink);font-weight:600}
 @media(max-width:900px){.sec-addons{grid-template-columns:1fr}}
+
+/* Security purpose, implementation cycle and direct subscription path. */
+.sec-protection{background:#fff;border:1px solid var(--sec-line);border-radius:20px;padding:28px;box-shadow:var(--sec-shadow)}
+.sec-protection-head{position:relative;display:flex;align-items:flex-start;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--sec-line);color:var(--sec-blue)}
+.sec-protection-head svg{flex-shrink:0}.sec-protection-head p{font-size:13px;font-weight:700;margin:0 0 6px;color:var(--sec-blue)}
+.sec-page .sec-protection-head h2{font-size:25px;line-height:1.5;margin:0;color:var(--sec-ink)}
+.sec-protection ol{position:relative;list-style:none;padding:0;margin:0}.sec-protection li{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid var(--sec-line)}
+.sec-protection-number{font-family:Inter,sans-serif;font-size:18px;font-weight:800;color:var(--sec-blue);flex:0 0 28px}
+.sec-protection li h3{font-size:19px;margin:0 0 5px}.sec-protection li p{font-size:15.5px;line-height:1.8;margin:0}
+.sec-protection figcaption{font-size:12px;color:var(--sec-muted);line-height:1.7;margin-top:16px}
+.sec-checkout-note{font-size:14px;line-height:1.8;margin:12px 0 0!important}
+.sec-sticky-checkout{position:fixed;z-index:90;bottom:0;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:32px;padding:12px 24px max(12px,env(safe-area-inset-bottom));background:rgba(255,255,255,.98);border-top:1px solid var(--sec-line);box-shadow:0 -5px 25px rgba(10,20,36,.08)}
+.sec-sticky-checkout strong{display:block;color:#073a83;font-size:19px}.sec-sticky-checkout span{display:block;color:var(--sec-muted);font-size:12px}
+.sec-sticky-checkout a{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--sec-blue);color:white;min-height:48px;padding:10px 24px;border-radius:9px;font-weight:700;font-size:16px;text-decoration:none}
+.sec-page{padding-bottom:100px}
+@media(max-width:640px){.sec-protection{padding:22px 20px}.sec-page .sec-protection-head h2{font-size:22px}.sec-protection li p{font-size:15px}.sec-sticky-checkout{padding:10px 12px max(10px,env(safe-area-inset-bottom));gap:10px;justify-content:space-between}.sec-sticky-checkout strong{font-size:16px}.sec-sticky-checkout span{font-size:10px;max-width:145px}.sec-sticky-checkout a{font-size:13px;padding:10px 14px;gap:6px}.sec-hero .sec-cta-row{margin-top:0}}
+
+.sec-hero-price strong{display:block;white-space:nowrap}.sec-hero-price>span{display:block;white-space:normal}
+@media(max-width:640px){.sec-sticky-checkout span{max-width:140px;font-size:11px;line-height:1.45}.sec-sticky-checkout a{min-width:172px}.sec-hero-price{margin-top:16px}}

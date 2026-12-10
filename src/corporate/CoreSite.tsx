@@ -37,7 +37,7 @@ import {
   UseCasesSection, BusinessDevSection,
   IndustryOsSection, PartnerSection, AiNativeSection, TechnologySection,
   InvestmentSection,
-  EngagementSection, SecuritySection,
+  EngagementSection,
 } from './TransformSections';
 import { ContactSection } from './CorpContactForm';
 import WorkflowScan from './WorkflowScan';
@@ -233,7 +233,7 @@ const SECTION_TAB: Record<string, CoreTabKey> = {
   // サービス — 事業階層・つくり方・技術・事業開発・提携・規模
   services: 'services', 'ai-native': 'services', technology: 'services',
   'business-dev': 'services', partner: 'services', investment: 'services',
-  engagement: 'services', security: 'services',
+  engagement: 'services', security: 'securityBusiness',
   'workflow-scan': 'contact',
   // プロダクト — 自社で開発し、本番で運用しているもの
   connect: 'products',
@@ -666,10 +666,9 @@ export default function CoreSite() {
           <ServicesEditorial onAnchor={handleAnchor} />
           <EngagementSection onAnchor={handleAnchor} />
         </VisualDisclosure>
-        <VisualDisclosure title="技術・セキュリティ" subtitle="AIの組み込み方と、情報を守る仕組み">
+        <VisualDisclosure title="技術とAIの実装" subtitle="AIを業務に組み込む考え方と技術">
           <AiNativeSection />
           <TechnologySection />
-          <SecuritySection />
         </VisualDisclosure>
         <VisualDisclosure title="COREの支援体制・協業" subtitle="事業開発・パートナー・投資規模を詳しく">
           <WhyCore />
