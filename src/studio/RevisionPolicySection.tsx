@@ -14,9 +14,11 @@ export function RevisionPolicy() {
           <div className="st-revision-grid" aria-label="AI映像制作の追加修正料金">
             {policy.tiers.map(tier => (
               <article className="st-revision-tier" key={tier.id}>
-                <p className="st-revision-en">{tier.en}</p>
-                <h3>{tier.name}</h3>
-                <p className="st-revision-amount">{revisionPrice(tier)}<span>{policy.taxLabel}</span></p>
+                <div className="st-revision-heading">
+                  <p className="st-revision-en">{tier.en}</p>
+                  <h3 className="st-serif">{tier.name}</h3>
+                </div>
+                <p className="st-revision-amount st-serif">{revisionPrice(tier)}<span>{policy.taxLabel}</span></p>
                 <p className="st-revision-scope">{tier.description}</p>
               </article>
             ))}

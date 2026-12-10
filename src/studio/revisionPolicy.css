@@ -1,13 +1,14 @@
 .st-revision { color: #374151; }
 .st-revision-lead { max-width: 760px; font-size: 17px; line-height: 1.95; margin: 20px 0 32px; }
 .st-revision-free { font-size: 17px; line-height: 1.8; color: #8a6a2d; margin: 0 0 24px; }
-.st-revision-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-.st-revision-tier { min-width: 0; border-top: 1px solid #A8823C; padding: 24px 0 16px; }
-.st-revision-en { font: 500 12px/1.7 "Inter", sans-serif; letter-spacing: .13em; color: #8a6a2d; margin: 0 0 10px; }
-.st-revision-tier h3 { font-size: 20px; font-weight: 500; color: #111827; margin: 0; }
-.st-revision-amount { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; white-space: nowrap; font: 500 clamp(32px, 3.8vw, 44px)/1.4 "Inter", sans-serif; font-variant-numeric: tabular-nums; letter-spacing: -.035em; color: #111827; margin: 18px 0 14px; }
-.st-revision-amount span { font: 400 14px/1.7 "Noto Sans JP", sans-serif; letter-spacing: 0; color: #374151; }
-.st-revision-scope { white-space: pre-line; font-size: 17px; line-height: 1.85; margin: 0; }
+.st-revision-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.st-revision-tier { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 20px; min-width: 0; border-top: 1px solid #E5E7EB; padding: 20px 0; }
+.st-revision-heading { min-width: 0; }
+.st-revision-en { font-family: inherit; font-size: 10.5px; font-weight: 600; line-height: 1.7; letter-spacing: .12em; color: #8a6a2d; margin: 0 0 6px; }
+.st-revision-tier h3 { font-size: 18px; font-weight: 700; line-height: 1.6; color: #111827; margin: 0; }
+.st-revision-amount { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; font-size: 22px; font-weight: 700; line-height: 1.6; font-variant-numeric: tabular-nums; letter-spacing: .01em; color: #111827; margin: 0; }
+.st-revision-amount span { font-family: "Noto Sans JP", "Inter", sans-serif; font-size: 12px; font-weight: 400; line-height: 1.7; letter-spacing: 0; color: #6B7280; }
+.st-revision-scope { grid-column: 1 / -1; white-space: pre-line; font-size: 17px; line-height: 1.85; margin: 10px 0 0; }
 .st-revision-remake { border-top: 1px solid #E5E7EB; padding-top: 26px; margin-top: 18px; }
 .st-revision-remake h3 { font-size: 17px; line-height: 1.8; font-weight: 600; color: #111827; margin: 0 0 8px; }
 .st-revision-remake p, .st-revision-note { font-size: 17px; line-height: 1.95; margin: 4px 0; }
@@ -20,8 +21,7 @@
 .st-revision-details dd { font-size: 17px; line-height: 1.95; margin: 0; }
 #revision-policy { scroll-margin-top: 150px; }
 @media (max-width: 699px) {
-  .st-revision-grid { grid-template-columns: 1fr; gap: 16px; }
-  .st-revision-tier { padding-top: 20px; }
-  .st-revision-amount { font-size: 40px; margin: 12px 0; }
+  .st-revision-tier { column-gap: 12px; }
+  .st-revision-amount { font-size: 21px; }
   .st-revision-details dl { grid-template-columns: 1fr; gap: 24px; }
 }

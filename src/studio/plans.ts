@@ -1,4 +1,4 @@
-import { REVISION_FAQ, REVISION_POLICY } from './revisionPolicy';
+import { REVISION_POLICY } from './revisionPolicy';
 // ============================================================
 // CORE Studio — ウェブ制作・受託開発 (法人トーン)
 // プラン・価格・実績・文言の一元データ (ハードコード禁止方針)
@@ -533,7 +533,6 @@ export const COMPANY = {
 export type StudioFaq = { q: string; a: string };
 
 export const STUDIO_FAQ: StudioFaq[] = [
-  ...REVISION_FAQ,
   {
     q: '相談したら費用はかかりますか',
     a: `ご相談からお見積りのご提示までは無料です。${REVISION_POLICY.estimateNote}`,
