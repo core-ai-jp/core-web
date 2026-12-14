@@ -100,3 +100,4 @@
 @media(max-width:600px){.academy-choice{margin-top:-18px;border-radius:20px 20px 0 0}.academy-poster-hero h2{font-size:28px}.academy-general-lead{font-size:15px;line-height:1.9}}
 
 @media(min-width:901px){.academy-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.academy-plan-grid article{display:flex;flex-direction:column}.academy-plan-grid .plan-buy{margin-top:auto;align-self:stretch;text-align:center;justify-content:center;min-height:44px}
