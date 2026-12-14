@@ -547,11 +547,13 @@ export default function StudioSite() {
           <a href="/corp" style={{ fontSize: 12, color: C.mute, textDecoration: 'none', letterSpacing: '0.05em', minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>CORE公式サイト</a>
         </div>
         <nav className="st-tabbar" style={{ maxWidth: 1160, margin: '0 auto' }} aria-label="スタジオ内メニュー">
-          {TABS.map(t => (
-            <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>
-          ))}
-          {/* 空間演出は別ページ (/immersive)。タブではないので a で開く */}
-          <a className="st-tab st-tab-link" href="/immersive">空間演出 IMMERSIVE</a>
+          {/* 空間演出は別ページ (/immersive)。映像制作の右隣に置く */}
+          {TABS.flatMap(t => {
+            const tabButton = <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>;
+            return t.id === 'film'
+              ? [tabButton, <a key="immersive" className="st-tab st-tab-link" href="/immersive">Immersive</a>]
+              : [tabButton];
+          })}
         </nav>
       </header>
 
