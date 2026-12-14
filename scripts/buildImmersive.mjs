@@ -576,7 +576,7 @@ const html = `<!doctype html>
       <div class="im-wrap im-narrow">
         <p class="im-label">CONTACT</p>
         <h2 id="contact-h" class="im-h2">無料で空間演出を相談する</h2>
-        <p class="im-intro">必須の入力は5項目です。図面や施工条件の詳細は、お打ち合わせの際に伺います。最後に「メールで送る」または「LINEで送る」を選んで送信してください。</p>
+        <p class="im-intro">必須の入力は5項目です。図面や施工条件の詳細は、お打ち合わせの際に伺います。「相談を送信する」を押すと、担当者へ直接届きます。</p>
         <form class="im-form" id="im-form" novalidate>
           <div class="im-form-grid">
             <label class="im-field"><span>会社名 <b>必須</b></span><input name="company" required maxlength="120" autocomplete="organization"></label>
@@ -597,14 +597,20 @@ const html = `<!doctype html>
               <fieldset class="im-field im-field-full"><legend>単発／常設</legend><div class="im-chips">${['単発イベント', '期間限定の展示', '常設で導入', 'まだ決まっていない'].map(o => `<label class="im-chip"><input type="radio" name="usage" value="${o}"><span>${o}</span></label>`).join('')}</div></fieldset>
             </div>
           </details>
-          <p class="im-form-attach">空間の写真や図面は、このあと開くメールに添付するか、LINEのトークでお送りください（このページには写真をアップロードする場所はありません）。</p>
+          <p class="im-form-attach">空間の写真や図面は、担当者からのメールへの返信か、LINEのトークでお送りください（このページには写真をアップロードする場所はありません）。</p>
           <input class="im-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="im-check"><input type="checkbox" name="agree" required><span><a href="${SITE.privacyUrl}" target="_blank" rel="noopener">プライバシーポリシー（別タブ）</a>に同意します <b>必須</b></span></label>
           <p class="im-form-error" id="im-form-error" role="alert" hidden></p>
-          <button class="im-btn im-btn-wide" type="submit">相談文を作成する</button>
+          <button class="im-btn im-btn-wide" type="submit" id="im-submit">相談を送信する</button>
         </form>
+        <div class="im-sendbox" id="im-done" hidden tabindex="-1">
+          <p class="im-sendbox-h">ご相談を受け付けました</p>
+          <p>担当者が内容を確認し、ご入力のメールアドレスにご連絡します。写真や図面は、そのメールへの返信でお送りいただけます。</p>
+          <p class="im-sendbox-copy">受付番号：<span id="im-done-id"></span></p>
+        </div>
         <div class="im-sendbox" id="im-sendbox" hidden tabindex="-1">
           <p class="im-sendbox-h">まだ送信されていません</p>
+          <p id="im-sendbox-why">送信できませんでした。お手数ですが、下のどちらかでお送りください。</p>
           <p>下のどちらかで送ると、ご相談が届きます。メールはお使いのメールアプリが開き、本文は入力済みです。最後に送信ボタンを押してください。</p>
           <div class="im-sendbox-btns">
             <a class="im-btn" id="im-send-mail" href="mailto:${SITE.email}" data-cta="form-mail">メールで送る（${SITE.email}）</a>
