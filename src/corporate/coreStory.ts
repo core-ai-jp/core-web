@@ -19,7 +19,7 @@ export type LayerStatus = 'NOW' | 'ENGINE' | 'NEXT' | 'FUTURE';
 export const STATUS_LABEL: Record<LayerStatus, string> = {
   NOW: '提供中',
   ENGINE: '提供中',
-  NEXT: '構想・準備中',
+  NEXT: '構想',
   FUTURE: '長期領域',
 };
 

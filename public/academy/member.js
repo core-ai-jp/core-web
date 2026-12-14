@@ -22,7 +22,7 @@ const submitLink = url => {
   window.location.assign(url);
 };
 checkout.addEventListener('click', async () => {
-  checkout.disabled = true; status.textContent = 'Stripe決済画面を準備しています。';
+  checkout.disabled = true; status.textContent = 'Stripe決済画面を開いています。';
   try { const r = await api('checkout', {}); submitLink(r.url); } catch (e) { status.textContent = e.message; checkout.disabled = false; }
 });
 login.addEventListener('submit', async e => {
@@ -72,7 +72,7 @@ document.querySelector('#logout-button').addEventListener('click', async () => {
   try {
     const r = await api('config');
     if (r.ready) { checkout.disabled=false;status.textContent='月額5,500円（税込）で入会できます。'; }
-    else status.textContent='会員受付準備中です。決済を開始していません。';
+    else status.textContent='お申し込みは公式LINEから承ります。決済は開始していません。';
   } catch {status.textContent='現在、申込状況を確認できません。';}
   await showLibrary();
 })();
