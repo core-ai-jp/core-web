@@ -2060,7 +2060,7 @@ export default function CoreSite() {
           <div>
             <p style={footHead}>サービス</p>
             <a href="#whatwedo" onClick={e => handleAnchor(e, '#whatwedo')} style={footLink} className="lp-tap-link">事業内容</a>
-            <a href="/corp/robots" onClick={e => handleAnchor(e, '/corp/robots')} style={footLink} className="lp-tap-link">CORE Robots（構想・準備中）</a>
+            <a href="/corp/robots" onClick={e => handleAnchor(e, '/corp/robots')} style={footLink} className="lp-tap-link">CORE Robots（構想）</a>
             <a href="/return-on-ai" onClick={e => handleAnchor(e, '/return-on-ai')} style={footLink} className="lp-tap-link">Return on AI</a>
             <a href="/roai-score" onClick={e => handleAnchor(e, '/roai-score')} style={footLink} className="lp-tap-link">CORE ROAI SCORE</a>
             <a href="/ashitaka" onClick={e => handleAnchor(e, '/ashitaka')} style={footLink} className="lp-tap-link">ASHITAKA PROJECT</a>

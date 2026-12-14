@@ -41,7 +41,7 @@ async function init(){
   submit.disabled=true;
   try{
     config=await api('config');links(config);
-    document.querySelector('#form-readiness').textContent=config.ready?'送信後、受付メールをご確認ください。':'受付準備中です。公式LINEからお問い合わせいただけます。';
+    document.querySelector('#form-readiness').textContent=config.ready?'送信後、受付メールをご確認ください。':'公式LINEからお問い合わせください。';
     submit.disabled=!config.ready;
     const e=config.event;
     if(e){

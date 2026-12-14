@@ -123,7 +123,7 @@ export const VERTICALS: VerticalProduct[] = [
     path: 'https://tabitto-lp.vercel.app/',
     external: true,
     accent: '#E8637E',
-    status: 'β提供準備中',
+    status: 'β版',
     points: ['4項目を話すだけでAIが費用計算', '規程内ホテル検索・接待の店提案', '領収書AI読み取り＋旅費規程AI相談'],
   },
 ];
