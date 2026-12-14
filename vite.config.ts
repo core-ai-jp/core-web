@@ -40,6 +40,7 @@ export default defineConfig({
         studioWorks: resolve(__dirname, 'studio-works.html'),
         studioAbout: resolve(__dirname, 'studio-about.html'),
         studioContact: resolve(__dirname, 'studio-contact.html'),
+        immersive: resolve(__dirname, 'immersive.html'),
         returnOnAi: resolve(__dirname, 'return-on-ai.html'),
         ashitaka: resolve(__dirname, 'ashitaka.html'),
         energy: resolve(__dirname, 'energy.html'),

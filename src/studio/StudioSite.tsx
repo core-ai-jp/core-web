@@ -21,6 +21,9 @@ import { Faq } from './PageHero';
 import { track } from './track';
 import { TABS, isTabId, pathOf, type TabId } from './tabs';
 import NeriHandoff from './NeriHandoff';
+// CORE IMMERSIVE の価格の正本
+import { SERVICES as IMM_SERVICES, yen as immYen } from '../immersive/content.mjs';
+const IMMERSIVE_FROM: string = immYen(Math.min(...IMM_SERVICES.map(x => x.price)));
 
 const FilmTab = lazy(() => import('./FilmTab'));
 // 下層5ページ (2026-09-04 全面刷新)。ホームの初回表示に載せないよう、開いた時だけ読む
@@ -213,6 +216,12 @@ export default function StudioSite() {
         .st-tab { flex-shrink: 0; min-height: 46px; padding: 12px 13px; border: none; background: none; cursor: pointer;
           font-family: ${SANS}; font-size: 13.5px; letter-spacing: 0.04em; color: ${C.mute}; border-bottom: 2px solid transparent; }
         .st-tab:hover { color: ${C.ink}; }
+        .st-tab-link { display: inline-flex; align-items: center; text-decoration: none; }
+        .st-imm { position: relative; overflow: hidden; border-radius: 14px; border: 1px solid ${D.goldLine}; margin-top: 14px; display: grid; text-decoration: none; color: ${D.body}; background: #050505; }
+        .st-imm img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.22,1,.36,1); }
+        .st-imm:hover img, .st-imm:focus-visible img { transform: scale(1.03); }
+        .st-imm-body { padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 8px; }
+        @media (min-width: 860px) { .st-imm { grid-template-columns: 1.15fr 1fr; align-items: center; } .st-imm img { height: 100%; aspect-ratio: auto; min-height: 280px; } .st-imm-body { padding: 32px 34px; } }
         .st-tab[data-on="true"] { color: ${C.ink}; border-bottom-color: ${C.gold}; font-weight: 700; }
         .st-card { background: #FFFFFF; border: 1px solid ${C.line}; border-radius: 14px; padding: 24px 22px; }
         .st-card-featured { border: 1.5px solid ${C.goldLine}; box-shadow: 0 12px 32px -20px rgba(17,24,39,0.25); }
@@ -541,6 +550,8 @@ export default function StudioSite() {
           {TABS.map(t => (
             <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>
           ))}
+          {/* 空間演出は別ページ (/immersive)。タブではないので a で開く */}
+          <a className="st-tab st-tab-link" href="/immersive">空間演出 IMMERSIVE</a>
         </nav>
       </header>
 
@@ -572,6 +583,9 @@ export default function StudioSite() {
           <span style={{ display: 'block', fontSize: 11, letterSpacing: '0.14em', color: C.mute }}>KNOWLEDGE ASSET（販売準備中）</span>
           CORE Studioの映像制作の知識を、AIに渡せる形に。AI Video Director の先行案内 →
         </a>
+        <div style={{ marginBottom: 6 }}>
+          <a href="/immersive" style={{ fontSize: 13, color: C.ink, textDecoration: 'none', minHeight: 44, display: 'inline-flex', alignItems: 'center', padding: '0 8px', letterSpacing: '0.04em' }}>CORE IMMERSIVE — 空間演出・プロジェクションマッピング</a>
+        </div>
         <a href={`mailto:${STUDIO.email}`} style={{ fontSize: 12.5, color: C.mute, textDecoration: 'underline', minHeight: 44, display: 'inline-flex', alignItems: 'center', padding: '0 8px' }}>{STUDIO.email}</a>
         <div style={{ fontSize: 12.5, color: C.mute, marginTop: 10, letterSpacing: '0.04em', lineHeight: 1.9 }}>
           株式会社CORE<br />代表 井出直毅
@@ -898,6 +912,20 @@ function HomeTab({ go }: { go: (t: TabId) => void }) {
               </button>
             ))}
           </div>
+          {/* 新規事業 CORE IMMERSIVE（空間演出）— 別ページの LP へ */}
+          <a className="st-imm" href="/immersive">
+            <img src="/immersive/hero-1280.webp" srcSet="/immersive/hero-768.webp 768w, /immersive/hero-1280.webp 1280w" sizes="(min-width: 860px) 600px, 100vw"
+              alt="建築空間の柱と床に光の粒子が投影された、CORE IMMERSIVE の演出イメージ" loading="lazy" decoding="async" width={1280} height={720} />
+            <span className="st-imm-body">
+              <span className="st-label" style={{ color: D.gold, fontSize: 11, letterSpacing: '0.2em' }}>CORE IMMERSIVE ／ AI × ART × SPACE</span>
+              <span className="st-serif" style={{ fontSize: 'clamp(20px, 5vw, 26px)', fontWeight: 700, color: D.ink, lineHeight: 1.5 }}>現実空間を、メディアに変える。</span>
+              <span style={{ fontSize: 13.5, lineHeight: 1.95 }}>AI映像、プロジェクションマッピング、音楽、インタラクティブ技術を組み合わせた空間演出サービス。商品・店舗・ホテル・コンサート・観光施設に。</span>
+              <span style={{ fontSize: 12.5, color: D.mute }}>基本参考価格 {IMMERSIVE_FROM}〜（税別）・月額の映像更新プランあり</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13.5, fontWeight: 700, color: D.ink, marginTop: 4 }}>
+                CORE IMMERSIVEを見る <IconArrow color={D.gold} />
+              </span>
+            </span>
+          </a>
           <p style={{ fontSize: 12, color: D.mute, lineHeight: 1.9, margin: '18px 0 0' }}>
             {CONTACT.lineNote}
           </p>
