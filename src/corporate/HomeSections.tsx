@@ -571,17 +571,17 @@ export function FinalCta({ onAnchor }: { onAnchor: AnchorHandler }) {
       <div style={{ position: 'relative', maxWidth: 820, margin: '0 auto' }}>
         <Kick center>Let’s talk</Kick>
         <h2 style={{ ...sectionH2, fontSize: 'clamp(1.9rem, 4.2vw, 3.2rem)', margin: 0, color: "var(--corp-text, #fff)" }}>
-          まず、返したい仕事を
+          まずは、御社の課題を
           <br />
-          ひとつ教えてください。
+          お聞かせください。
         </h2>
         <p style={{ ...sectionLead, margin: '1.2rem auto 2.2rem', color: "var(--corp-body, rgba(236,242,250,0.85))" }}>
-          初回のご相談に費用はいただきません。その場で、AIに任せられる業務と、人が担うべき業務を切り分けてお返しします。
-          御社の「核」がどこにあるのかを、一緒に見極めます。
+          業務の手間を減らしたい、情報管理を見直したい、AIをどう活かせるか知りたい。初回のご相談は無料です。
+          現在の状況を伺い、優先して取り組むことと具体的な進め方を一緒に整理します。
         </p>
         <div className="ch-cta-row" style={{ justifyContent: 'center' }}>
           <a href="/roai-score" onClick={e => { rememberSource('home-final'); track('corp_cta_click', 'home-final'); onAnchor(e, '/roai-score'); }} style={ctaHero}>ROAIを無料診断する</a>
-          <a href="#contact" onClick={e => onAnchor(e, '#contact')} style={{ ...ctaGhost, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>AI Transformationを相談する</a>
+          <a href="#contact" onClick={e => onAnchor(e, '#contact')} style={{ ...ctaGhost, backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)' }}>課題・お困りごとを相談する</a>
         </div>
         <p style={{ fontFamily: FONT_JA, fontSize: '0.8rem', color: "var(--corp-body, rgba(236,242,250,0.7))", margin: '1.2rem 0 0' }}>
           メールでのご相談は <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: "var(--corp-accent, #BAE6FD)" }}>{COMPANY_INFO.email}</a>

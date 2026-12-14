@@ -67,7 +67,7 @@ async function paidMember(req: VercelRequest): Promise<Member | null> {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const action = asString(req.query.action || 'config');
   if (req.method === 'GET' && action === 'config') return answer(res, { ready: enabled(), amount: 5500, currency: 'jpy', interval: 'month' });
-  if (action !== 'publish' && !enabled()) return answer(res, { error: 'MEMBERSHIP_NOT_READY', message: '現在、会員受付の準備中です。' }, 503);
+  if (action !== 'publish' && !enabled()) return answer(res, { error: 'MEMBERSHIP_NOT_READY', message: 'お申し込みは公式LINEから承ります。' }, 503);
   if (req.method === 'POST' && action !== 'publish' && !sameOrigin(req)) return answer(res, { error: 'ORIGIN' }, 403);
   try {
     if (action === 'checkout' && req.method === 'POST') {

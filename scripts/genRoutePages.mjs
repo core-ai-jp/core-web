@@ -1,3 +1,4 @@
+import { revisionHtml, revisionFaq, revisionSummary, syncStudioRevisionDocuments } from './studioRevisionContent.mjs';
 import { securityRoutePage } from './securityRoutePage.mjs';
 import { robotsRoutePage } from './robotsRoutePage.mjs';
 // ============================================================================
@@ -482,7 +483,7 @@ PAGES.push(
         ['AI動画制作はいくらからですか。', '商品・サービス紹介（15秒・3〜5カット）が通常¥89,800（税別・税込 ¥98,780）です。採用・会社紹介とイベント告知が¥128,000（税別・税込 ¥140,800）、ブランドフィルム（60秒・ASK）が298,000円〜（税別・税込 ¥327,800〜・個別見積もり）、SNSの継続発信とショートドラマは月¥74,800（税別・税込 ¥82,280）からです。税別価格と消費税10%を含む税込総額を併記しています。'],
         ['AI映像制作に撮影費や出演費は別にかかりますか。', 'AI映像制作ではかかりません。撮影費・出演費・ロケ費・機材費は0円です。初期費用も0円です。'],
         ['納品までどれくらいですか。', 'どのメニューも初稿のお渡しまで約1週間です。'],
-        ['修正は何回までですか。', 'AI映像制作の全プラン共通で無償の修正は1回です。2回目以降は1回¥5,500（税別・税込 ¥6,050）で承ります。1回は「いただいたご指示をまとめて1回」と数えるため、1通のご連絡に10箇所のご指摘が含まれていても1回です。'],
+        ...revisionFaq,
         ['納品した映像の権利はどうなりますか。', '貴社へ譲渡します。広告への二次利用もSTANDARD以上は込みです。'],
         ['本当に撮影せずに作れるのですか。', 'はい。掲載している映像はすべてAIで制作しており、撮影はしていません。企画・脚本・ディレクション・仕上げまで当社が一貫して担当します。'],
       ]),
@@ -515,7 +516,7 @@ PAGES.push(
             <ul>
               <li>撮影費・出演費・ロケ費 … <strong>0円</strong></li>
               <li>初期費用 … <strong>0円</strong></li>
-              <li>修正 … 1回（2回目以降は1回 ¥5,500（税別・税込 ¥6,050））</li>
+              <li>修正 … ${revisionSummary}</li>
               <li>納品物の権利 … <strong>貴社へ譲渡</strong></li>
               <li>広告への二次利用 … 込み（STANDARD以上）</li>
               <li>最低契約期間 … なし（月額プラン）</li>
@@ -547,7 +548,7 @@ PAGES.push(
   {
     file: 'studio-plans.html', theme: 'studio', url: `${STUDIO}/studio/plans`,
     title: 'ホームページ制作の料金 — 1ページ¥5万から4プラン | CORE Studio（神戸）',
-    description: '1ページのLPから、予約・決済を備えた企業サイトまで。Spark ¥5万（1ページ・2週間）／Core ¥10〜30万（5〜10ページ）／Pro ¥50〜100万（予約・決済・会員機能）／Signature ¥100万〜（ブランド戦略から統合）の4プラン。原稿と写真がなくても始められます。お見積り時に金額を確定し、以後の追加費用はいただきません。神戸の株式会社COREが制作します。',
+    description: '1ページのLPから、予約・決済を備えた企業サイトまで。Spark ¥5万（1ページ・2週間）／Core ¥10〜30万（5〜10ページ）／Pro ¥50〜100万（予約・決済・会員機能）／Signature ¥100万〜（ブランド戦略から統合）の4プラン。原稿と写真がなくても始められます。当初合意した制作範囲で金額を確定します。範囲の変更・追加は事前にお見積もりし、ご了承後に着手します。神戸の株式会社COREが制作します。',
     keywords: 'ホームページ制作 料金,LP制作,ウェブサイト制作 神戸,企業サイト 制作,予約システム 制作,Stripe 決済 サイト,コーポレートサイト 費用,CORE Studio',
     og: `${STUDIO}/og-studio-v4.png`,
     ld: [
@@ -563,7 +564,7 @@ PAGES.push(
       faq(`${STUDIO}/studio/plans`, [
         ['ホームページ制作はいくらからですか。', '1ページ完結のSparkが¥50,000（納期2週間）です。企業サイトの標準形Coreが¥10〜30万（5〜10ページ・2〜4週間）、予約・決済・会員機能を備えたProが¥50〜100万（1〜2ヶ月）、ブランド戦略から統合するSignatureが¥100万〜（2ヶ月〜）です。'],
         ['原稿や写真がなくても依頼できますか。', 'できます。ヒアリングをもとに当社で原稿を作成します。写真も素材選定から対応しますので、お手元に何もない状態からで問題ありません。'],
-        ['見積り後に追加費用は発生しますか。', '発生しません。お見積り時に金額を確定し、以後の追加費用はいただきません。'],
+        ['見積り後に追加費用は発生しますか。', '当初合意した制作範囲で金額を確定します。範囲の変更・追加は事前にお見積もりし、ご了承後に着手します。'],
         ['既存サイトのリニューアルにも対応できますか。', '対応します。現行サイトの状態を確認したうえで、構成とプランをご提案します。'],
         ['自社で更新できますか。', 'Coreプラン以上はお知らせ更新機能（CMS）が含まれるため、貴社側で更新できます。'],
         ['予約や決済を自社サイトに載せられますか。', 'Proプランで対応します。予約システム（カレンダー連携）とStripeによるオンライン決済を実装し、外部予約サービスへの手数料を貴社の利益に取り戻します。'],
@@ -573,7 +574,7 @@ PAGES.push(
     body: `
           <p class="k">WEBSITE</p>
           <h1>事業の顔を、成果から逆算してつくる。</h1>
-          <p class="lead">1ページのLPから、予約・決済を備えた企業サイトまで。<strong>原稿と写真がなくても始められます。</strong>金額はご契約時に確定し、以後の追加費用はいただきません。最短公開は2週間、公開中の実績は8件です。</p>
+          <p class="lead">1ページのLPから、予約・決済を備えた企業サイトまで。<strong>原稿と写真がなくても始められます。</strong>当初合意した制作範囲で金額を確定します。範囲の変更・追加は事前にお見積もりし、ご了承後に着手します。最短公開は2週間、公開中の実績は8件です。</p>
 
           <section>
             <h2>4つのプラン</h2>
@@ -606,7 +607,7 @@ PAGES.push(
             <ol>
               <li><strong>お問い合わせ</strong> — フォームまたはメールでご連絡ください。1営業日以内にご返信します。</li>
               <li><strong>ヒアリング・ご提案</strong> — 貴社の事業目標と課題を伺い、最適な構成とプランをご提案します。</li>
-              <li><strong>お見積り・ご契約</strong> — この時点で金額を確定します。以後の追加費用はありません。</li>
+              <li><strong>お見積り・ご契約</strong> — 当初合意した制作範囲で金額を確定します。範囲の変更・追加は事前にお見積もりし、ご了承後に着手します。</li>
               <li><strong>設計・デザイン</strong> — 情報設計とデザイン案を作成し、貴社に確認いただきながら進めます。</li>
               <li><strong>実装・検証</strong> — 全ページを実装し、スマートフォン実機を含む動作検証を行います。</li>
               <li><strong>公開・運用改善</strong> — 公開後もアクセスデータをもとに、継続的な改善をご提案します。</li>
@@ -888,7 +889,7 @@ const COMMERCIAL = JSON.parse(readFileSync(resolve(ROOT, 'src/data/commercialPri
 const money = n => `¥${n.toLocaleString('ja-JP')}`;
 const gross = n => money(Math.round(n * 1.1));
 const monthlyRows = COMMERCIAL.studio.monthly.map(p => `<tr><td>月${p.count}本</td><td><strong>税込 ${money(p.min)}</strong></td><td>税抜 ${money(Math.round(p.min / 1.1))}</td></tr>`).join('');
-const studioPricing = `<section><h2>AI映像制作の料金</h2>${COMMERCIAL.studio.oneOff.map(p => `<p>${p.seconds}秒1本 <strong>税込 ${money(p.gross)}${p.from ? "〜（個別見積り）" : ""}</strong>${p.net ? `（税抜 ${money(p.net)}${p.from ? "〜" : ""}）` : ""}</p>`).join('')}<table><thead><tr><th>月額プラン</th><th>税込総額</th><th>税抜</th></tr></thead><tbody>${monthlyRows}</tbody></table><p>月額2本・4本・8本・12本、1本あたり税込55,000円。最低契約期間3か月〜。修正1回。その他の尺・仕様は個別にご相談ください。お支払い額は税込総額です。</p><a href="https://lin.ee/XVR8ySP">制作内容・見積りを相談する</a></section>`;
+const studioPricing = `<section><h2>AI映像制作の料金</h2>${COMMERCIAL.studio.oneOff.map(p => `<p>${p.seconds}秒1本 <strong>税込 ${money(p.gross)}${p.from ? "〜（個別見積り）" : ""}</strong>${p.net ? `（税抜 ${money(p.net)}${p.from ? "〜" : ""}）` : ""}</p>`).join('')}<table><thead><tr><th>月額プラン</th><th>税込総額</th><th>税抜</th></tr></thead><tbody>${monthlyRows}</tbody></table><p>月額2本・4本・8本・12本、1本あたり税込55,000円。最低契約期間3か月〜。${revisionSummary}その他の尺・仕様は個別にご相談ください。お支払い額は税込総額です。</p><a href="https://lin.ee/XVR8ySP">制作内容・見積りを相談する</a></section>`;
 const intellPricing = `<section class="pricing" id="pricing"><div class="wrap section"><p class="eyebrow">CORE INTELLIGENCE / MONTHLY PLANS</p><h2>仕事と規模に合わせて、<br>必要な基盤から。</h2><p class="section-lead">AIエージェント・企業向けAI業務基盤。営業、顧客管理、情報管理、業務自動化、経営分析をつなぎます。</p><div class="price-grid" aria-label="月額料金の目安">${COMMERCIAL.intelligence.map((p, i) => `<article><p class="label">PLAN 0${i + 1} / ${p.name}</p><h3>${p.name[0] + p.name.slice(1).toLowerCase()}</h3><p class="plan-amount">${money(p.monthly)}${p.from ? '〜' : ''}<span> / 月</span></p><p class="tax">税込・消費税10%を含む</p></article>`).join('')}</div><p class="note">料金は目安です。企業規模・導入機能・個別開発の有無に応じて正式にお見積りします。個別開発・導入作業の範囲と費用は事前にご案内します。</p><a class="button primary" href="https://lin.ee/XVR8ySP">導入・見積りを相談する</a></div></section>`;
 const intellPath = resolve(ROOT, 'intelligence.html');
 const intellSource = readFileSync(intellPath, 'utf8');
@@ -896,9 +897,9 @@ writeFileSync(intellPath, intellSource.replace(/<!-- COMMERCIAL_PRICING_START --
 const studioFilm = PAGES.find(p => p.file === 'studio-film.html');
 if (studioFilm) {
   const retained = [...studioFilm.body.matchAll(/<section>[\s\S]*?<\/section>/g)].map(m => m[0]).filter(section => !/¥|円|料金/.test(section)).join('');
-  studioFilm.body = `<h1>撮影せずに、広告に出せる映像を。</h1><p>CORE Studio / AI映像・広告制作。商品PR、採用、SNS広告、ブランディング映像を制作します。</p>${studioPricing}${retained}${realFilmHtml}`;
-  studioFilm.updatedAt = COMMERCIAL.effectiveDate;
-  studioFilm.ld = [{ '@type': 'Service', name: 'CORE Studio AI映像制作', provider: { '@id': ORG }, offers: COMMERCIAL.studio.oneOff.map(p => ({ '@type': 'Offer', name: `${p.seconds}秒のAI映像${p.from ? '（個別見積り）' : ''}`, price: String(p.gross), priceCurrency: 'JPY', priceSpecification: { '@type': 'PriceSpecification', price: String(p.gross), priceCurrency: 'JPY', valueAddedTaxIncluded: true } })) }];
+  studioFilm.body = `<h1>撮影せずに、広告に出せる映像を。</h1><p>CORE Studio / AI映像・広告制作。商品PR、採用、SNS広告、ブランディング映像を制作します。</p>${studioPricing}${revisionHtml}<section><h2>修正についてのよくある質問</h2>${revisionFaq.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join('')}</section>${retained}${realFilmHtml}`;
+  studioFilm.updatedAt = '2026-12-09';
+  studioFilm.ld = [{ '@type': 'Service', name: 'CORE Studio AI映像制作', provider: { '@id': ORG }, offers: COMMERCIAL.studio.oneOff.map(p => ({ '@type': 'Offer', name: `${p.seconds}秒のAI映像${p.from ? '（個別見積り）' : ''}`, price: String(p.gross), priceCurrency: 'JPY', priceSpecification: { '@type': 'PriceSpecification', price: String(p.gross), priceCurrency: 'JPY', valueAddedTaxIncluded: true } })) }, faq(`${STUDIO}/studio/film`, revisionFaq)];
 }
 
 function render(page) {
@@ -996,3 +997,5 @@ for (const page of PAGES) {
   n++;
 }
 console.log(`OK  ルート別の入口HTMLを ${n} 枚生成しました（scripts/genRoutePages.mjs）`);
+
+syncStudioRevisionDocuments();

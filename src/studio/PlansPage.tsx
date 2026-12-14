@@ -37,7 +37,7 @@ export default function PlansPage({ go }: { go: Go }) {
         en="Website"
         size="compact"
         title={<>事業の顔を、<br />成果から逆算してつくる。</>}
-        lead="1ページのLPから、予約・決済を備えた企業サイトまで。原稿と写真がなくても始められます。金額はご契約時に確定し、以後の追加費用はいただきません。"
+        lead="1ページのLPから、予約・決済を備えた企業サイトまで。原稿と写真がなくても始められます。金額はご契約時に確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。"
         amb={deck[0]?.img}
         facts={[
           { v: String(PRODUCTION_PLANS.length), l: 'つのプラン' },
@@ -115,7 +115,7 @@ export default function PlansPage({ go }: { go: Go }) {
 
       {/* 工程 */}
       <Band wide pad="clamp(52px, 6vw, 84px) 0">
-        <H2 en="Process" sub="お見積り時に金額を確定し、以後の追加費用はいただきません。各工程の進捗は随時ご報告します。">ご契約から公開まで、6つの工程</H2>
+        <H2 en="Process" sub="お見積り時に金額を確定し、当初合意した制作範囲内の追加費用はありません。範囲の変更・追加は、事前のお見積もりとご了承のうえで進めます。各工程の進捗は随時ご報告します。">ご契約から公開まで、6つの工程</H2>
         <ol className="sp-tl">
           {PROCESS.map(s => (
             <li key={s.no}>

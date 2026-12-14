@@ -24,7 +24,8 @@ const PAGE_CSS = `
     filter: blur(70px) saturate(1.1) brightness(0.3); transform: scale(1.1); }
   .sp-hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(11,11,12,0.55) 0%, rgba(11,11,12,0.2) 45%, rgba(11,11,12,0.92) 100%); }
-  .sp-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 30px; padding: 40px 0 40px; }
+  /* Keep the horizontal gutters inherited from .st-inner at every breakpoint. */
+  .sp-hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; gap: 30px; padding-block: 40px; }
   .sp-hero-grid[data-solo="true"] { max-width: 820px; }
   .sp-h1 { font-family: ${SERIF}; font-size: clamp(30px, 4.6vw, 56px); font-weight: 700; line-height: 1.32;
     letter-spacing: 0.02em; color: #FFFFFF; margin: 14px 0 0; text-shadow: 0 2px 24px rgba(0,0,0,0.45); }
@@ -39,8 +40,8 @@ const PAGE_CSS = `
   .sp-visual { position: relative; min-width: 0; }
   @media (min-width: 960px) {
     .sp-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); align-items: center; column-gap: 48px;
-      min-height: min(calc(100dvh - 150px), 660px); padding: 56px 0 52px; }
-    .sp-hero-grid[data-solo="true"] { grid-template-columns: 1fr; min-height: 0; padding: 60px 0 48px; }
+      min-height: min(calc(100dvh - 150px), 660px); padding-block: 56px 52px; }
+    .sp-hero-grid[data-solo="true"] { grid-template-columns: 1fr; min-height: 0; padding-block: 60px 48px; }
     .sp-hero::before { background: linear-gradient(90deg, rgba(11,11,12,0.86) 0%, rgba(11,11,12,0.5) 50%, rgba(11,11,12,0.25) 100%); }
   }
   @media (min-width: 1200px) { .sp-facts { grid-template-columns: repeat(4, auto); justify-content: start; gap: 14px 40px; } }

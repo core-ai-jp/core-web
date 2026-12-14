@@ -656,7 +656,7 @@ function Footer() {
     <footer style={{ padding: '3rem 1.5rem', borderTop: '1px solid rgba(125,211,252,0.14)', textAlign: 'center' }}>
       <div style={{ display: 'flex', justifyContent: 'center', gap: 18, flexWrap: 'wrap', marginBottom: '1rem' }}>
         <a href="/corp" style={linkStyle}>CORE について</a>
-        <a href="/corp#security" style={linkStyle}>機密と安全</a>
+        <a href="/corp/security" style={linkStyle}>CORE Security</a>
         <a href="/privacy" style={linkStyle}>プライバシー</a>
         <a href="/terms" style={linkStyle}>利用規約</a>
         <a href="/tokushoho" style={linkStyle}>特定商取引法</a>

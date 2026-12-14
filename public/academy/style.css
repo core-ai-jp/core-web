@@ -98,3 +98,6 @@
 .academy-actions .text-link{display:inline-block;margin:6px 0 0;font-size:14px;color:var(--muted)}
 @media(max-width:899px){.academy-poster-hero{padding:48px 0 60px}.academy-general-grid{grid-template-columns:1fr;gap:34px;width:calc(100% - 40px)}.academy-poster-window{max-width:520px;margin-inline:auto;border-radius:16px}.academy-actions{max-width:none}}
 @media(max-width:600px){.academy-choice{margin-top:-18px;border-radius:20px 20px 0 0}.academy-poster-hero h2{font-size:28px}.academy-general-lead{font-size:15px;line-height:1.9}}
+
+@media(min-width:901px){.academy-plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.academy-plan-grid article{display:flex;flex-direction:column}.academy-plan-grid .plan-buy{margin-top:auto;align-self:stretch;text-align:center;justify-content:center;min-height:44px}

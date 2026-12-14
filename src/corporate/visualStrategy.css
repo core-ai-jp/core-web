@@ -165,3 +165,11 @@
 .cv-grid-six .cv-card-studio .cv-card-link{margin-top:13px}
 @media(max-width:900px){.cv-grid-six .cv-card-ventures{grid-column:auto;display:flex;background:#fff}}
 @media(max-width:600px){.cv-grid-six .cv-card-studio,.cv-grid-six .cv-card-ventures{display:grid;grid-template-columns:104px minmax(0,1fr)}.cv-grid-six .cv-card-studio .cv-card-body{padding:14px 16px 16px 8px}.cv-grid-six .cv-card-studio h2{font-size:19px}}
+
+/* Consistent, prominent service identity alongside all six numbers. */
+.cv-grid-six .cv-card .cv-card-top{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;align-self:stretch;justify-self:stretch;width:100%;grid-column:1/-1;padding:20px 22px 0;gap:10px;min-height:88px}
+.cv-card-heading{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-width:0}
+.cv-grid-six .cv-number{flex:0 0 22px;color:#234b75;font-size:13px;font-weight:650}
+.cv-service-name{display:flex;align-items:center;gap:7px;margin:0;color:#073a83;font-size:19px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.cv-service-name svg{flex-shrink:0}.cv-grid-six .cv-status{margin-left:34px;font-size:10px;max-width:calc(100% - 34px)}
+@media(max-width:600px){.cv-grid-six .cv-card .cv-card-top{padding:18px 18px 0;min-height:88px}.cv-service-name{font-size:18px}.cv-grid-six .cv-card .cv-art{margin-top:8px}}
