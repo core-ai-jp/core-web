@@ -79,13 +79,13 @@ if ('IntersectionObserver' in window && !reduce) {
     w = cv!.clientWidth; h = cv!.clientHeight;
     cv!.width = Math.round(w * dpr); cv!.height = Math.round(h * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(140, (w * h) / 9000));
+    const n = Math.round(Math.min(190, (w * h) / 7000));
     ps = Array.from({ length: n }, () => spawn(true));
   }
   function spawn(any: boolean): P {
     return {
       x: Math.random() * w, y: any ? Math.random() * h : h + 10,
-      r: Math.random() * 1.6 + 0.3, vx: (Math.random() - 0.5) * 0.18, vy: -(Math.random() * 0.35 + 0.08),
+      r: Math.random() * 2 + 0.3, vx: (Math.random() - 0.5) * 0.22, vy: -(Math.random() * 0.45 + 0.1),
       c: COLORS[(Math.random() * COLORS.length) | 0], a: Math.random() * 0.6 + 0.2, t: Math.random() * 6.28,
     };
   }
@@ -110,6 +110,35 @@ if ('IntersectionObserver' in window && !reduce) {
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   // 最初の描画（LCP）を邪魔しないよう、落ち着いてから始める
   (window.requestIdleCallback || ((f: () => void) => setTimeout(f, 600)))(() => start());
+})();
+
+// ---------- ヒーロー背景の奥行き（ポインターとスクロールで少しだけ動く） ----------
+(function heroDepth() {
+  const hero = $<HTMLElement>('.im-hero');
+  const media = $<HTMLElement>('.im-hero-media');
+  if (!hero || !media || reduce) return;
+  let raf = 0, mx = 0, my = 0, sy = 0;
+  const apply = () => {
+    raf = 0;
+    media.style.setProperty('--mx', mx.toFixed(3));
+    media.style.setProperty('--my', my.toFixed(3));
+    media.style.setProperty('--sy', `${sy.toFixed(1)}px`);
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(apply); };
+  if (window.matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', e => {
+      const r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width * 2 - 1;
+      my = (e.clientY - r.top) / r.height * 2 - 1;
+      queue();
+    }, { passive: true });
+    hero.addEventListener('pointerleave', () => { mx = 0; my = 0; queue(); });
+  }
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (y > window.innerHeight * 1.2) return;
+    sy = y * 0.18; queue();
+  }, { passive: true });
 })();
 
 // ---------- 季節の切り替え ----------

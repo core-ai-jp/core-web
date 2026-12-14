@@ -550,12 +550,14 @@ export default function StudioSite() {
           {TABS.map(t => (
             <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>
           ))}
-          {/* 空間演出は別ページ (/immersive)。タブではないので a で開く */}
-          <a className="st-tab st-tab-link" href="/immersive">空間演出 IMMERSIVE</a>
         </nav>
       </header>
 
       <main>
+        {/* 空間演出はLPをそのままタブの中に表示する (別ページに飛ばさない) */}
+        {tab === 'immersive' && (
+          <iframe src="/immersive" title="CORE IMMERSIVE" style={{ display: 'block', width: '100%', height: 'calc(100dvh - 104px)', border: 0, background: '#050505' }} />
+        )}
         {tab === 'home' && <HomeTab go={go} />}
         {tab === 'film' && (
           <Suspense fallback={<div style={{ background: D.bg, minHeight: '60dvh' }} />}>
