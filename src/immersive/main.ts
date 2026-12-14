@@ -189,6 +189,8 @@ const sendbox = $<HTMLElement>('#im-sendbox')!;
 const mailBtn = $<HTMLAnchorElement>('#im-send-mail')!;
 const preview = $<HTMLElement>('#im-preview')!;
 const copyStatus = $<HTMLElement>('#im-copy-status')!;
+const doneBox = $<HTMLElement>('#im-done')!;
+const submitBtn = $<HTMLButtonElement>('#im-submit')!;
 const field = <T extends HTMLElement = HTMLInputElement>(n: string) => form.elements.namedItem(n) as unknown as T;
 const openMore = () => { const d = $<HTMLDetailsElement>('.im-more', form); if (d) d.open = true; };
 
@@ -284,15 +286,64 @@ form.addEventListener('submit', e => {
   const agree = field<HTMLInputElement>('agree');
   if (!agree.checked) return showError('プライバシーポリシーへの同意にチェックを入れてください。', agree);
 
+  void submitInquiry();
+});
+
+function showBox(box: HTMLElement) {
+  form.hidden = true;
+  box.hidden = false;
+  box.focus();
+  box.scrollIntoView({ behavior: 'auto', block: 'center' });
+}
+
+// サーバーが受け付けた時だけ「受け付けました」。それ以外は送れていないと伝え、メール／LINEで送る手段に切り替える。
+function showFallback(why: string) {
   const { subject, body } = buildBody();
   mailBtn.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   preview.textContent = body;
   copyStatus.textContent = '';
-  form.hidden = true;
-  sendbox.hidden = false;
-  sendbox.focus();
-  sendbox.scrollIntoView({ behavior: 'auto', block: 'center' });
-});
+  $('#im-sendbox-why')!.textContent = why;
+  showBox(sendbox);
+}
+
+let sending = false;
+async function submitInquiry() {
+  if (sending) return;
+  sending = true;
+  submitBtn.disabled = true;
+  submitBtn.textContent = '送信しています…';
+  const fd = new FormData(form);
+  const payload: Record<string, unknown> = { agree: field<HTMLInputElement>('agree').checked };
+  for (const n of ['company', 'name', 'email', 'phone', 'purpose', 'area', 'scale', 'date', 'budget', 'usage', 'message', 'website']) payload[n] = clean(String(fd.get(n) || ''), n === 'message' ? 2000 : 200);
+  const svcSel = field<HTMLSelectElement>('service');
+  payload.service = svcSel.value ? svcSel.options[svcSel.selectedIndex].text : '';
+  let res: Response | null = null;
+  let data: { ok?: boolean; id?: string; error?: string; field?: string } = {};
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 20000);
+    res = await fetch('/api/immersive-inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+    clearTimeout(timer);
+    data = await res.json().catch(() => ({}));
+  } catch { res = null; }
+  sending = false;
+  submitBtn.disabled = false;
+  submitBtn.textContent = '相談を送信する';
+  if (res && res.ok && data.ok && data.id) {
+    $('#im-done-id')!.textContent = data.id;
+    track('immersive_form_submit_success', { via: 'server' });
+    showBox(doneBox);
+    return;
+  }
+  if (res && res.status === 400 && data.field) {
+    const map: Record<string, string> = { email: 'メールアドレスの形を確かめてください（例：name@example.co.jp）。', message: 'ご相談の内容を、もう少しだけ詳しくお書きください。', agree: 'プライバシーポリシーへの同意にチェックを入れてください。' };
+    return showError(map[data.field] || '入力内容を確かめてください。', field(data.field));
+  }
+  track('immersive_form_submit_error', { reason: `server_${res ? res.status : 'network'}` });
+  showFallback(res && res.status === 429
+    ? '短い時間に何度も送信されたため、受け付けを止めています。お手数ですが、下のどちらかでお送りください。'
+    : '送信できませんでした（通信またはサーバーの不具合）。お手数ですが、下のどちらかでお送りください。');
+}
 
 mailBtn.addEventListener('click', () => track('immersive_form_submit_success', { via: 'mail_app_opened' }));
 $('#im-send-line')!.addEventListener('click', async () => {
