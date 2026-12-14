@@ -2,11 +2,12 @@
 // CORE Studio — タブの定義 (StudioSite と下層ページが共有する)
 // 2026-09-04: 下層5ページを別ファイルに分けた際、TabId を両側から参照するために切り出した。
 // ============================================================
-export type TabId = 'home' | 'film' | 'plans' | 'dev' | 'care' | 'works' | 'about' | 'contact';
+export type TabId = 'home' | 'film' | 'immersive' | 'plans' | 'dev' | 'care' | 'works' | 'about' | 'contact';
 
 export const TABS: Array<{ id: TabId; label: string }> = [
   { id: 'home', label: 'ホーム' },
   { id: 'film', label: '映像制作' },
+  { id: 'immersive', label: 'Immersive' },
   { id: 'plans', label: 'サイト制作' },
   { id: 'dev', label: '受託開発' },
   { id: 'care', label: '運用' },

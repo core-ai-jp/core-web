@@ -547,17 +547,17 @@ export default function StudioSite() {
           <a href="/corp" style={{ fontSize: 12, color: C.mute, textDecoration: 'none', letterSpacing: '0.05em', minHeight: 44, display: 'inline-flex', alignItems: 'center' }}>CORE公式サイト</a>
         </div>
         <nav className="st-tabbar" style={{ maxWidth: 1160, margin: '0 auto' }} aria-label="スタジオ内メニュー">
-          {/* 空間演出は別ページ (/immersive)。映像制作の右隣に置く */}
-          {TABS.flatMap(t => {
-            const tabButton = <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>;
-            return t.id === 'film'
-              ? [tabButton, <a key="immersive" className="st-tab st-tab-link" href="/immersive">Immersive</a>]
-              : [tabButton];
-          })}
+          {TABS.map(t => (
+            <button key={t.id} className="st-tab" data-on={tab === t.id} onClick={() => go(t.id)}>{t.label}</button>
+          ))}
         </nav>
       </header>
 
       <main>
+        {/* 空間演出はLPをそのままタブの中に表示する (別ページに飛ばさない) */}
+        {tab === 'immersive' && (
+          <iframe src="/immersive" title="CORE IMMERSIVE" style={{ display: 'block', width: '100%', height: 'calc(100dvh - 104px)', border: 0, background: '#050505' }} />
+        )}
         {tab === 'home' && <HomeTab go={go} />}
         {tab === 'film' && (
           <Suspense fallback={<div style={{ background: D.bg, minHeight: '60dvh' }} />}>
