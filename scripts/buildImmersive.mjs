@@ -134,13 +134,17 @@ const industries = INDUSTRIES.map(x => `
 
 const entry = ENTRY.map(e => `
           <article class="im-entry${e.id === 'poc' ? ' is-key' : ''}" id="${e.id === 'poc' ? 'trial' : 'content-only'}">
-            <p class="im-entry-en">${e.en}</p>
+            <div class="im-entry-head">
+              <p class="im-entry-en">${e.en}</p>
+              ${e.id === 'poc' ? '<span class="im-entry-badge">はじめての方に</span>' : ''}
+            </div>
             <h3>${e.ja}</h3>
             <p class="im-entry-lead">${e.lead}</p>
-            <p class="im-entry-price"><strong>${yen(e.price)}〜</strong><span class="im-tax">税別</span></p>
-            <ul>${e.items.map(t => `<li>${t}</li>`).join('')}</ul>
-            <p class="im-entry-ex">${e.excludes}</p>
-            <a class="im-btn${e.id === 'poc' ? '' : ' im-btn-ghost'}" href="#contact" data-service="${e.id}" data-cta="entry-${e.id}">${e.id === 'poc' ? 'トライアルを相談する' : '映像制作だけを相談する'} ${arrow}</a>
+            <p class="im-entry-price"><span class="im-entry-price-label">参考開始価格</span><strong>${e.price.toLocaleString('ja-JP')}</strong><span class="im-entry-yen">円〜</span><span class="im-tax">税別</span></p>
+            <p class="im-entry-sub">${e.id === 'poc' ? 'ご提供内容' : '対応範囲'}</p>
+            <ul class="im-entry-list">${e.items.map(t => `<li>${t}</li>`).join('')}</ul>
+            <p class="im-entry-ex"><span>含まれないもの</span>${e.excludes}</p>
+            <a class="im-btn${e.id === 'poc' ? '' : ' im-btn-ghost'}" href="#contact" data-service="${e.id}" data-cta="entry-${e.id}">${e.id === 'poc' ? 'トライアルについて相談する' : '映像制作について相談する'} ${arrow}</a>
           </article>`).join('');
 
 const seasons = `
@@ -250,8 +254,8 @@ const html = `<!doctype html>
   <link rel="preload" as="image" href="/immersive/hero-1280.webp" imagesrcset="/immersive/hero-768.webp 768w, /immersive/hero-1280.webp 1280w, /immersive/hero-1600.webp 1600w" imagesizes="100vw" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Noto+Serif+JP:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Noto+Serif+JP:wght@500;600&family=Noto+Sans+JP:wght@400;500&display=swap" /></noscript>
   <style>html,body{margin:0;background:#050505;color:#F5F5F5}</style>
   ${ld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n  ')}
 </head>
@@ -302,10 +306,10 @@ const html = `<!doctype html>
         <p class="im-hero-kicker">A CREATIVE DIVISION OF CORE STUDIO</p>
         <h1 id="im-hero-title"><span class="im-hero-brand">CORE IMMERSIVE</span><span class="im-hero-tag">Beyond the Screen.</span><span class="im-hero-main">空間に、生命を。</span></h1>
         <p class="im-hero-concept">現実空間を、メディアに変える。<span>AI × ART × SPACE</span></p>
-        <p class="im-hero-sub">AIが映像を創り、光が空間を変え、芸術が人の心を動かす。<br>店舗やホテルの壁1面から、商品の発表会、コンサート、観光施設まで。<br class="im-br-pc">AI映像とプロジェクションマッピングで、その場所だけの体験をつくります。</p>
+        <p class="im-hero-sub">株式会社COREによる、AI映像とプロジェクションマッピングの空間演出サービス。<br class="im-br-pc">店舗・ホテルの壁面1面から、商品発表会、コンサート、観光施設まで。<br class="im-br-pc">企画・映像制作・投影設計・運用まで一貫してお引き受けします。</p>
         <div class="im-hero-cta">
           ${btnPrimary('hero')}
-          <a class="im-btn im-btn-ghost" href="#trial" data-cta="hero-trial">空間演出トライアルを見る</a>
+          <a class="im-btn im-btn-ghost" href="#trial" data-cta="hero-trial">トライアルプランを見る</a>
         </div>
         <p class="im-hero-links"><a href="#simulator" data-cta="hero-budget">概算予算を確認する</a><a href="#gallery" data-cta="hero-gallery">演出イメージを見る</a></p>
       </div>
@@ -340,7 +344,7 @@ const html = `<!doctype html>
       <div class="im-wrap">
         ${label('02', 'OUR EXPERIENCES')}
         <h2 id="exp-h" class="im-h2 im-reveal">あらゆる空間を、<br class="im-br-sp">唯一無二の体験へ。</h2>
-        <p class="im-intro im-reveal">商品ひとつから、建築まるごとまで。6つの領域で、目的と場所に合わせた演出をご提案します。</p>
+        <p class="im-intro im-reveal">商品ひとつから建築物全体まで。6つの領域で、導入目的と空間の条件に合わせた演出をご提案します。</p>
       </div>
       <div class="im-svc-list">${services}
       </div>
@@ -350,7 +354,7 @@ const html = `<!doctype html>
       <div class="im-wrap">
         ${label('03', 'BEFORE / AFTER')}
         <h2 id="ba-h" class="im-h2 im-reveal">同じ空間が、<br class="im-br-sp">光ひとつで変わる。</h2>
-        <p class="im-intro im-reveal">建物も、家具も、カメラの位置も同じまま。変わるのは、投影した光と映像だけです。</p>
+        <p class="im-intro im-reveal">建物・家具・撮影位置はすべて同一です。違いは、投影した光と映像のみ。内装工事を伴わずに、空間の印象を変えられます。</p>
         ${compare}
       </div>
     </section>
@@ -358,8 +362,8 @@ const html = `<!doctype html>
     <section class="im-sec" id="industries" aria-labelledby="ind-h">
       <div class="im-wrap">
         ${label('04', 'VALUE BY INDUSTRY')}
-        <h2 id="ind-h" class="im-h2 im-reveal">空間演出を、<br class="im-br-sp">消費ではなく投資にする。</h2>
-        <p class="im-intro im-reveal">何を映すかより先に、何を良くしたいかを伺います。業種ごとの課題と、導入の前後で測れる指標の例です。</p>
+        <h2 id="ind-h" class="im-h2 im-reveal">空間演出を、<br class="im-br-sp">経費ではなく投資に。</h2>
+        <p class="im-intro im-reveal">私たちは「何を映すか」より先に、「何を改善したいか」を伺います。以下は業種ごとの代表的な課題と、導入前後で比較できる指標の例です。</p>
         <div class="im-inds">${industries}
         </div>
         <div class="im-roai" id="roai">
@@ -390,7 +394,7 @@ const html = `<!doctype html>
       <div class="im-wrap">
         ${label('05', 'EXPERIENCE GALLERY')}
         <h2 id="gal-h" class="im-h2 im-reveal">想像を超える<br class="im-br-sp">空間体験。</h2>
-        <p class="im-intro">ここに並ぶのは、生成AIでつくった演出のイメージです。実際の施工事例ではありません。押すと大きく表示します。</p>
+        <p class="im-intro">掲載画像は、生成AIで制作した演出イメージです（実際の施工事例ではありません）。画像を選ぶと拡大表示します。</p>
         <ul class="im-gal">${galleryConcept.map(galleryItem).join('')}</ul>
         ${galleryCases.length ? `<h3 class="im-h3">施工事例</h3><ul class="im-gal">${galleryCases.map(galleryItem).join('')}</ul>` : ''}
       </div>
@@ -405,8 +409,8 @@ const html = `<!doctype html>
     <section class="im-sec" id="trial-sec" aria-labelledby="trial-h">
       <div class="im-wrap">
         ${label('06', 'START SMALL')}
-        <h2 id="trial-h" class="im-h2 im-reveal">いきなり大きく、<br class="im-br-sp">始めなくていい。</h2>
-        <p class="im-intro im-reveal">本格的な導入の前に、自社の空間で何ができるか、いくらかかるかを確かめる。安さのためではなく、判断の迷いを小さくするための入口です。</p>
+        <h2 id="trial-h" class="im-h2 im-reveal">まずは小さく検証し、<br>確かな判断で導入へ。</h2>
+        <p class="im-intro im-reveal">本格導入の前に、貴社の空間で実現できる演出と必要な費用を、小規模に確認いただけます。社内でのご検討・稟議に必要な材料を揃えるための、最初のステップです。</p>
         <div class="im-entries">${entry}
         </div>
       </div>
@@ -415,8 +419,8 @@ const html = `<!doctype html>
     <section class="im-sec im-invest" id="investment" aria-labelledby="inv-h">
       <div class="im-wrap">
         ${label('07', 'INVESTMENT')}
-        <h2 id="inv-h" class="im-h2 im-reveal">空間の可能性に、<br class="im-br-sp">投資する。</h2>
-        <p class="im-intro">表示は参考開始価格（税別）です。何が含まれ、何が別になるかを先にお伝えします。</p>
+        <h2 id="inv-h" class="im-h2 im-reveal">料金と、その内訳を<br class="im-br-sp">明確に。</h2>
+        <p class="im-intro">表示はすべて参考開始価格（税別）です。料金に含まれるもの・別途となるものを、ご契約前にすべて明示します。</p>
         <div class="im-table-scroll" tabindex="0" role="region" aria-label="料金表（横にスクロールできます）">
           <table class="im-table im-table-wide">
             <caption>サービス別の参考開始価格（税別）</caption>
@@ -433,7 +437,7 @@ const html = `<!doctype html>
       <div class="im-wrap">
         ${label('08', 'LIVING SPACE')}
         <h2 id="living-h" class="im-h2 im-reveal">空間は、何度でも<br class="im-br-sp">生まれ変わる。</h2>
-        <p class="im-intro im-reveal">同じレストラン、同じ家具、同じ視点のまま。投影する映像だけを替えると、空間の印象はここまで変わります。季節を選んでみてください。</p>
+        <p class="im-intro im-reveal">同じレストラン、同じ家具、同じ視点のまま。投影する映像を替えるだけで、空間の印象はここまで変わります。季節を選んでご覧ください。</p>
         ${seasons}
         <p class="im-living-note">内装工事を繰り返すことなく、映像で空間の印象を更新します。季節、イベント、新商品、キャンペーンに合わせて、空間を育て続けられます。</p>
       </div>
@@ -444,7 +448,7 @@ const html = `<!doctype html>
         ${label('09', 'CONTINUOUS EXPERIENCE')}
         <h2 id="cont-h" class="im-h2 im-reveal">空間を、<br class="im-br-sp">継続的にアップデートする。</h2>
         <p class="im-en-sub">CORE IMMERSIVE / CONTINUOUS EXPERIENCE</p>
-        <p class="im-intro im-reveal">一度きりの演出で終わらせず、店舗や施設の映像を毎月更新するサービスです。お店ごとに、1年の演出カレンダーをご提案します。</p>
+        <p class="im-intro im-reveal">一度きりの演出で終わらせず、店舗・施設の映像を毎月更新する月額サービスです。施設ごとに、年間の演出カレンダーをご提案します。</p>
         <ol class="im-cal" aria-label="年間の演出カレンダーの例">${CALENDAR.map(c => `<li><span class="m">${c.m}</span><span class="t">${c.t}</span></li>`).join('')}</ol>
         <div class="im-plans">${plans}
         </div>
@@ -467,7 +471,7 @@ const html = `<!doctype html>
     <section class="im-sec" id="why" aria-labelledby="why-h">
       <div class="im-wrap">
         ${label('11', 'WHY CORE')}
-        <h2 id="why-h" class="im-h2 im-reveal">AIだけでは生まれない、<br class="im-br-sp">体験を。</h2>
+        <h2 id="why-h" class="im-h2 im-reveal">AIの技術と、人の感性。<br>その両方で、体験をつくる。</h2>
         <ol class="im-why">${strengths.map(([en, ja, body], i) => `<li class="im-reveal"><span class="im-why-no">${String(i + 1).padStart(2, '0')}</span><p class="im-why-en">${en}</p><h3>${ja}</h3><p>${body}</p></li>`).join('')}</ol>
         <h3 class="im-h3" id="technology">映像技術とAIが、現実を拡張する。</h3>
         <ul class="im-tech-list">${tech.map(([en, ja]) => `<li><span class="en">${en}</span><span class="ja">${ja}</span></li>`).join('')}</ul>
@@ -493,8 +497,8 @@ const html = `<!doctype html>
     <section class="im-sec im-sim" id="simulator" aria-labelledby="sim-h">
       <div class="im-wrap">
         ${label('13', 'BUDGET SIMULATION')}
-        <h2 id="sim-h" class="im-h2 im-reveal">あなたの空間なら、<br class="im-br-sp">どんな体験が生まれるか。</h2>
-        <p class="im-intro">4つを選ぶと、合うサービスと参考開始価格が出ます。正式な金額は、条件を伺ってからのお見積もりです。</p>
+        <h2 id="sim-h" class="im-h2 im-reveal">貴社の空間に合う<br class="im-br-sp">プランを確認する。</h2>
+        <p class="im-intro">4つの項目を選ぶと、適したサービスと参考開始価格を表示します。正式な金額は、条件を伺ったうえでお見積もりします。</p>
         <form class="im-sim-form" id="im-sim" novalidate>
           ${radios('purpose', SIM.purpose, '1. 利用目的')}
           ${radios('scale', SIM.scale, '2. 空間の規模')}
@@ -559,7 +563,7 @@ const html = `<!doctype html>
       <div class="im-final-copy im-wrap">
         <p class="im-final-en">Every Space Has a Story.</p>
         <h2 id="final-h" class="im-final-h">その空間だけの物語を。</h2>
-        <p class="im-final-sub">構想の段階でも構いません。空間の写真や図面、ご予算、実現したいイメージをもとに、合う演出をご提案します。ご相談からお見積もりのご提示までは無料です。</p>
+        <p class="im-final-sub">構想段階のご相談も歓迎しています。空間の写真や図面、ご予算、実現したいイメージをもとに、最適な演出をご提案します。ご相談からお見積もりのご提示までは無料です。</p>
         <div class="im-hero-cta">
           ${btnPrimary('final')}
           <a class="im-btn im-btn-ghost" href="${SITE.bookingUrl}" target="_blank" rel="noopener" data-cta="booking" data-booking="1">オンラインで打ち合わせする</a>
@@ -572,7 +576,7 @@ const html = `<!doctype html>
       <div class="im-wrap im-narrow">
         <p class="im-label">CONTACT</p>
         <h2 id="contact-h" class="im-h2">無料で空間演出を相談する</h2>
-        <p class="im-intro">入力は5項目だけです。図面や施工の条件は、打ち合わせでお聞きします。最後に「メールで送る」か「LINEで送る」を選んでお送りください。</p>
+        <p class="im-intro">必須の入力は5項目です。図面や施工条件の詳細は、お打ち合わせの際に伺います。最後に「メールで送る」または「LINEで送る」を選んで送信してください。</p>
         <form class="im-form" id="im-form" novalidate>
           <div class="im-form-grid">
             <label class="im-field"><span>会社名 <b>必須</b></span><input name="company" required maxlength="120" autocomplete="organization"></label>
