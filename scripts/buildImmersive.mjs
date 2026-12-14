@@ -573,7 +573,7 @@ const html = `<!doctype html>
         <p class="im-label">CONTACT</p>
         <h2 id="contact-h" class="im-h2">無料で空間演出を相談する</h2>
         <p class="im-intro">入力は5項目だけです。図面や施工の条件は、打ち合わせでお聞きします。「相談を送信する」を押すと、そのまま担当者に届きます。</p>
-        <form class="im-form" id="im-form" novalidate>
+        <form class="im-form" id="im-form" method="post" novalidate>
           <div class="im-form-grid">
             <label class="im-field"><span>会社名 <b>必須</b></span><input name="company" required maxlength="120" autocomplete="organization"></label>
             <label class="im-field"><span>ご担当者名 <b>必須</b></span><input name="name" required maxlength="80" autocomplete="name"></label>
@@ -597,15 +597,17 @@ const html = `<!doctype html>
           <input class="im-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="im-check"><input type="checkbox" name="agree" required><span><a href="${SITE.privacyUrl}" target="_blank" rel="noopener">プライバシーポリシー（別タブ）</a>に同意します <b>必須</b></span></label>
           <p class="im-form-error" id="im-form-error" role="alert" hidden></p>
-          <button class="im-btn im-btn-wide" type="submit" id="im-submit">相談を送信する</button>
+          <p class="im-form-attach">送信した内容は当社で180日間保存し、担当者へメールで通知します。迷惑送信を防ぐため、IPアドレスを約1時間保存します（いずれも Cloudflare 社のサービスを利用します）。</p>
+          <noscript><p class="im-form-attach">このフォームは JavaScript が必要です。お手数ですが <a href="mailto:${SITE.email}">${SITE.email}</a> か <a href="${SITE.lineUrl}">LINE</a> でご連絡ください。</p></noscript>
+          <button class="im-btn im-btn-wide" type="submit" id="im-submit" disabled>相談を送信する</button>
         </form>
-        <div class="im-sendbox" id="im-done" hidden tabindex="-1">
-          <p class="im-sendbox-h">ご相談を受け付けました</p>
+        <div class="im-sendbox" id="im-done" hidden tabindex="-1" role="region" aria-labelledby="im-done-h">
+          <p class="im-sendbox-h" id="im-done-h">ご相談を受け付けました</p>
           <p>担当者が内容を確認し、ご入力のメールアドレスにご連絡します。写真や図面は、そのメールへの返信でお送りいただけます。</p>
           <p class="im-sendbox-copy">受付番号：<span id="im-done-id"></span></p>
         </div>
-        <div class="im-sendbox" id="im-sendbox" hidden tabindex="-1">
-          <p class="im-sendbox-h">まだ送信されていません</p>
+        <div class="im-sendbox" id="im-sendbox" hidden tabindex="-1" role="region" aria-labelledby="im-sendbox-h">
+          <p class="im-sendbox-h" id="im-sendbox-h">まだ送信されていません</p>
           <p id="im-sendbox-why">送信できませんでした。お手数ですが、下のどちらかでお送りください。</p>
           <p>下のどちらかで送ると、ご相談が届きます。メールはお使いのメールアプリが開き、本文は入力済みです。最後に送信ボタンを押してください。</p>
           <div class="im-sendbox-btns">

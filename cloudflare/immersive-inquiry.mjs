@@ -10,7 +10,7 @@ const FROM = { email: 'immersive@core-ai.jp', name: 'CORE IMMERSIVE 相談フォ
 const MAX_BODY = 16 * 1024;
 const KEEP_SECONDS = 180 * 24 * 60 * 60; // 保存は180日
 const IP_LIMIT = 5; // 1時間あたり
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 
 const FIELDS = [
   ['company', '会社名', 120, true],
@@ -32,8 +32,9 @@ const json = (status, body) => new Response(JSON.stringify(body), {
   headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
 });
 // 1行の値は改行と制御文字を落とす（件名・ヘッダーへの差し込み対策）。本文だけ改行を残す。
-const oneLine = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
-const multiLine = (v, max) => String(v ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
+const str = (v) => (typeof v === 'string' ? v : ''); // 文字列以外は未記入扱い
+const oneLine = (v, max) => str(v).replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+const multiLine = (v, max) => str(v).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '').trim().slice(0, max);
 
 export function validateInquiry(raw) {
   if (!raw || typeof raw !== 'object') return { error: 'bad_request' };
@@ -64,9 +65,15 @@ export function buildMail(v, id, origin) {
 async function overLimit(env, ip) {
   if (!env.IMMERSIVE_INQUIRIES || !ip) return false;
   const key = `rl:${ip}:${Math.floor(Date.now() / 3600000)}`;
-  const n = Number(await env.IMMERSIVE_INQUIRIES.get(key)) || 0;
-  if (n >= IP_LIMIT) return true;
-  await env.IMMERSIVE_INQUIRIES.put(key, String(n + 1), { expirationTtl: 3700 });
+  // KV は厳密な回数制限ではない。同じキーへの連続書き込みは拒否されることがあるので、
+  // 制限の失敗でお客さまの相談を落とさない。
+  try {
+    const n = Number(await env.IMMERSIVE_INQUIRIES.get(key)) || 0;
+    if (n >= IP_LIMIT) return true;
+    await env.IMMERSIVE_INQUIRIES.put(key, String(n + 1), { expirationTtl: 3700 });
+  } catch (e) {
+    console.error('immersive inquiry rate limit failed', e?.message);
+  }
   return false;
 }
 
@@ -75,8 +82,9 @@ export async function handleInquiry(request, env) {
   const origin = request.headers.get('Origin') || '';
   if (!ALLOWED_ORIGINS.has(origin)) return json(403, { ok: false, error: 'forbidden' });
   if (!(request.headers.get('Content-Type') || '').toLowerCase().startsWith('application/json')) return json(415, { ok: false, error: 'unsupported' });
+  if (Number(request.headers.get('Content-Length')) > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
   const text = await request.text();
-  if (text.length > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
+  if (new TextEncoder().encode(text).length > MAX_BODY) return json(413, { ok: false, error: 'too_large' });
   let raw;
   try { raw = JSON.parse(text); } catch { return json(400, { ok: false, error: 'bad_request' }); }
   if (raw && typeof raw.website === 'string' && raw.website.trim()) return json(200, { ok: true, id: 'accepted' }); // 自動投稿は黙って捨てる
@@ -89,18 +97,21 @@ export async function handleInquiry(request, env) {
 
   const now = new Date();
   const id = `IM-${now.toISOString().slice(0, 10).replace(/-/g, '')}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
-  const record = { id, at: now.toISOString(), origin, value: checked.value, mail: 'pending' };
-  const store = (r) => env.IMMERSIVE_INQUIRIES?.put(`inq:${r.at}:${id}`, JSON.stringify(r), { expirationTtl: KEEP_SECONDS });
-  let stored = false;
-  try { await store(record); stored = true; } catch (e) { console.error('immersive inquiry store failed', e?.message); }
+  const at = now.toISOString();
+  // 相談本体と通知の結果は別キー。同じキーを続けて書くと KV に拒否されることがある。
+  const put = async (key, data) => {
+    if (!env.IMMERSIVE_INQUIRIES) return;
+    try { await env.IMMERSIVE_INQUIRIES.put(key, JSON.stringify(data), { expirationTtl: KEEP_SECONDS }); } catch (e) { console.error('immersive inquiry store failed', key.split(':')[0], e?.message); }
+  };
+  await put(`inq:${at}:${id}`, { id, at, origin, value: checked.value });
 
   try {
     const sent = await env.IMMERSIVE_MAIL.send(buildMail(checked.value, id, origin));
-    if (stored) { try { await store({ ...record, mail: 'sent', messageId: sent?.messageId || '' }); } catch { /* 送信は済んでいる */ } }
+    await put(`mail:${at}:${id}`, { id, mail: 'sent', messageId: sent?.messageId || '' });
     return json(200, { ok: true, id });
   } catch (e) {
     console.error('immersive inquiry mail failed', e?.code, e?.message);
-    if (stored) { try { await store({ ...record, mail: 'failed', error: String(e?.code || e?.message || '').slice(0, 120) }); } catch { /* 記録だけ */ } }
+    await put(`mail:${at}:${id}`, { id, mail: 'failed', error: String(e?.code || e?.message || '').slice(0, 120) });
     return json(502, { ok: false, error: 'mail_failed' });
   }
 }

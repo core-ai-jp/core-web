@@ -236,7 +236,7 @@ $$<HTMLAnchorElement>('a[data-cta="line"]').forEach(a => a.addEventListener('cli
 let formStarted = false;
 form.addEventListener('input', () => { if (!formStarted) { formStarted = true; track('immersive_form_start'); } }, { once: false });
 
-const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+const EMAIL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
 const clean = (v: string, max: number) => v.replace(/\u0000/g, '').trim().slice(0, max);
 
 function buildBody(): { subject: string; body: string } {
@@ -275,7 +275,8 @@ form.addEventListener('submit', e => {
   e.preventDefault();
   errBox.hidden = true;
   $$('[aria-invalid]', form).forEach(el => el.removeAttribute('aria-invalid'));
-  if (field('website').value) return; // 自動投稿（人には見えない欄に値がある）は黙って止める
+  // 人には見えない欄に値がある＝自動投稿か、ブラウザの自動入力。黙って止めず、別の手段を出す。
+  if (field('website').value) return showFallback('このフォームから送信できませんでした。お手数ですが、下のどちらかでお送りください。');
   const need: Array<[string, string]> = [['company', '会社名'], ['name', 'ご担当者名'], ['email', 'メールアドレス'], ['service', '用途'], ['message', 'ご相談の内容']];
   for (const [n, label] of need) {
     const el = field(n);
@@ -297,7 +298,8 @@ function showBox(box: HTMLElement) {
 }
 
 // サーバーが受け付けた時だけ「受け付けました」。それ以外は送れていないと伝え、メール／LINEで送る手段に切り替える。
-function showFallback(why: string) {
+function showFallback(why: string, heading = 'まだ送信されていません') {
+  $('#im-sendbox-h')!.textContent = heading;
   const { subject, body } = buildBody();
   mailBtn.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   preview.textContent = body;
@@ -323,8 +325,8 @@ async function submitInquiry() {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 20000);
     res = await fetch('/api/immersive-inquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
-    clearTimeout(timer);
     data = await res.json().catch(() => ({}));
+    clearTimeout(timer);
   } catch { res = null; }
   sending = false;
   submitBtn.disabled = false;
@@ -340,10 +342,14 @@ async function submitInquiry() {
     return showError(map[data.field] || '入力内容を確かめてください。', field(data.field));
   }
   track('immersive_form_submit_error', { reason: `server_${res ? res.status : 'network'}` });
-  showFallback(res && res.status === 429
+  // 応答が受け取れなかった場合は、届いている可能性があるので「未送信」と言い切らない。
+  if (!res) return showFallback('通信が途切れ、送信できたかを確認できませんでした。お急ぎの場合は、下のどちらかでお送りください。', '送信を確認できませんでした');
+  showFallback(res.status === 429
     ? '短い時間に何度も送信されたため、受け付けを止めています。お手数ですが、下のどちらかでお送りください。'
-    : '送信できませんでした（通信またはサーバーの不具合）。お手数ですが、下のどちらかでお送りください。');
+    : '送信できませんでした（サーバーの不具合）。お手数ですが、下のどちらかでお送りください。');
 }
+// ここまで読み込めて初めて送信ボタンを押せるようにする（それまでは素の送信をさせない）
+submitBtn.disabled = false;
 
 mailBtn.addEventListener('click', () => track('immersive_form_submit_success', { via: 'mail_app_opened' }));
 $('#im-send-line')!.addEventListener('click', async () => {
