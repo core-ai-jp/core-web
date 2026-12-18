@@ -16,7 +16,7 @@ import { CORE_BRAND_FILM } from '../data/coreBrandFilm';
 //   減らしたい時に触るのは、この分割ではなく vite の chunk 分割設定。
 // ============================================================
 
-export type StudioProjectCategory = 'SHORT DRAMA' | 'BRAND FILM' | 'PRODUCT' | 'ARTIST' | 'SOCIAL' | 'EVENT BRANDING';
+export type StudioProjectCategory = 'SHORT DRAMA' | 'BRAND FILM' | 'PRODUCT' | 'ORIGINAL ANIME' | 'ARTIST' | 'SOCIAL' | 'EVENT BRANDING';
 
 // ------------------------------------------------------------
 // 制作実績 (/studio/film の「制作実績」セクションで使用)
@@ -84,6 +84,16 @@ export const FILM_WORKS: FilmWork[] = [
     videoUrl: '/studio/film/laguna-beaute.mp4',
     url: 'https://lagunabeaute.jp/',
   },
+  // 2026-12-18 追加: オーナー指示。自社オリジナル縦型アニメのパイロット映像（約90秒）。成果の数字は書かない。
+  {
+    id: 'work-rebow-01',
+    client: '株式会社CORE（自社）｜Rebow 反逆のチェリスト',
+    category: 'ORIGINAL ANIME',
+    purpose: 'オリジナル縦型アニメ『Rebow 反逆のチェリスト』のパイロット映像（約90秒）。AIが音楽を消した2500年を舞台に、企画から映像づくりまで自社で制作しました。',
+    poster: '/studio/film/rebow.jpg',
+    videoUrl: '/studio/film/rebow.mp4',
+    url: 'https://rebow.core-ai.jp/',
+  },
   // 2026-09-04 追加: 当社自身の企業紹介映像（/corp トップに掲載中）。
   //   外部クライアントではなく自社の実績として、映像がこの品質で作れることの証拠に置く。
   {
@@ -149,6 +159,7 @@ export const FILM_WORKS: FilmWork[] = [
 // Shared featured order for the works and film pages.
 const FEATURED_FILM_IDS = [
   BLANCALE_FILM.id,
+  'work-rebow-01',
   'work-laguna-beaute-01',
   'work-toai-bal-utao-01',
   'work-kitano-medium-pearl-01',
